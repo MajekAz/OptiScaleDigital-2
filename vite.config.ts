@@ -15,6 +15,10 @@ export default defineConfig(({ mode }) => {
         host: '0.0.0.0',
       },
       plugins: [react()],
+      build: {
+        // Same browsers as Vite 6. Vite 7's newer default would drop some older ones.
+        target: ['es2020', 'edge88', 'firefox78', 'chrome87', 'safari14'],
+      },
       define: {
         // Never add server-side secrets (such as GEMINI_API_KEY) here: values
         // in "define" are compiled into the public JavaScript bundle.
