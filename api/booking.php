@@ -1,34 +1,30 @@
 <?php
-include 'db_connect.php';
+require_once 'db_connect.php';
 
-$data = json_decode(file_get_contents("php://input"));
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    send_json(405, ['success' => false, 'message' => 'Method not allowed']);
+}
+rate_limit('form', 10, 900);
 
-if ($data && isset($data->email) && isset($data->date) && isset($data->time)) {
-    $name = $conn->real_escape_string($data->name);
-    $email = $conn->real_escape_string($data->email);
-    $service = $conn->real_escape_string($data->service);
-    $b_date = $conn->real_escape_string($data->date);
-    $b_time = $conn->real_escape_string($data->time);
+$data = read_json_body();
+$name = text_field($data, 'name', 255);
+$email = text_field($data, 'email', 255);
+$service = text_field($data, 'service', 100);
+$b_date = text_field($data, 'date', 10);
+$b_time = text_field($data, 'time', 20);
+$parsed = DateTime::createFromFormat('!Y-m-d', (string) $b_date);
 
-    $sql = "INSERT INTO bookings (name, email, service, booking_date, booking_time) 
-            VALUES ('$name', '$email', '$service', '$b_date', '$b_time')";
-
-    if ($conn->query($sql) === TRUE) {
-        // Email Notification
-        $to = "info@optiscaledigital.co.uk";
-        $subject = "New Consultation Booking: $name";
-        $body = "Client: $name\nEmail: $email\nTopic: $service\nDate: $b_date\nTime: $b_time";
-        mail($to, $subject, $body);
-
-        echo json_encode(["success" => true, "message" => "Booking confirmed"]);
-    } else {
-        http_response_code(500);
-        echo json_encode(["success" => false, "message" => "Error processing booking"]);
-    }
-} else {
-    http_response_code(400);
-    echo json_encode(["success" => false, "message" => "Missing booking details"]);
+if (!$name || !$email || $service === null || !$b_time
+    || !filter_var($email, FILTER_VALIDATE_EMAIL)
+    || !$parsed || $parsed->format('Y-m-d') !== $b_date) {
+    send_json(400, ['success' => false, 'message' => 'Missing or invalid booking details']);
 }
 
-$conn->close();
-?>
+$stmt = db()->prepare('INSERT INTO bookings (name, email, service, booking_date, booking_time) VALUES (?, ?, ?, ?, ?)');
+$stmt->bind_param('sssss', $name, $email, $service, $b_date, $b_time);
+$stmt->execute();
+
+$body = 'Client: ' . one_line($name) . "\nEmail: $email\nTopic: " . one_line($service) . "\nDate: $b_date\nTime: " . one_line($b_time);
+mail('info@optiscaledigital.co.uk', 'New Consultation Booking: ' . one_line($name), $body);
+
+echo json_encode(['success' => true, 'message' => 'Booking confirmed']);

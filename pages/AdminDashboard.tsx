@@ -82,13 +82,29 @@ export const AdminDashboard: React.FC = () => {
     date: new Date().toISOString().split('T')[0]
   });
 
-  const checkAuth = () => {
-    if (apiKey === 'secret123') {
-      setIsAuthenticated(true);
-      fetchAllData();
-    } else {
+  // The key is checked by the server and never stored in this bundle.
+  const checkAuth = async () => {
+    if (!apiKey) {
       alert('Invalid Key');
+      return;
     }
+    try {
+      const res = await fetch('/api/admin_data.php', { headers: { 'X-Admin-Key': apiKey } });
+      if (res.status === 401 || res.status === 403) {
+        alert('Invalid Key');
+        return;
+      }
+      const isJson = (res.headers.get('content-type') || '').includes('application/json');
+      if (!res.ok || !isJson) throw new Error('Admin service unavailable');
+    } catch {
+      // Demo data is a development aid only.
+      if (!import.meta.env.DEV) {
+        alert('The admin service is not available on this server.');
+        return;
+      }
+    }
+    setIsAuthenticated(true);
+    fetchAllData();
   };
 
   const fetchAllData = async () => {
@@ -96,13 +112,13 @@ export const AdminDashboard: React.FC = () => {
     setIsDemoMode(false);
     try {
       // 1. Fetch Posts
-      const postRes = await fetch(`./api/blog.php?key=${apiKey}`);
+      const postRes = await fetch('/api/blog.php', { headers: { 'X-Admin-Key': apiKey } });
       if (!postRes.ok) throw new Error();
       const postData = await postRes.json();
       if (Array.isArray(postData)) setPosts(postData);
 
       // 2. Fetch All Leads (Contacts, Bookings, Subscribers combined via admin_data.php)
-      const leadRes = await fetch(`./api/admin_data.php?key=${apiKey}`);
+      const leadRes = await fetch('/api/admin_data.php', { headers: { 'X-Admin-Key': apiKey } });
       if (!leadRes.ok) throw new Error();
       const leadData = await leadRes.json();
       if (leadData.success) {
@@ -131,9 +147,9 @@ export const AdminDashboard: React.FC = () => {
     const postToSave = { ...currentPost, status: overrideStatus || currentPost.status };
     try {
       const method = postToSave.id ? 'PUT' : 'POST';
-      const res = await fetch(`./api/blog.php?key=${apiKey}`, {
+      const res = await fetch('/api/blog.php', {
         method,
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', 'X-Admin-Key': apiKey },
         body: JSON.stringify(postToSave)
       });
       const data = await res.json();
@@ -190,6 +206,7 @@ export const AdminDashboard: React.FC = () => {
           console.log(`Attempting upload to: ${endpoint}`);
           const attempt = await fetch(endpoint, {
             method: 'POST',
+            headers: { 'X-Admin-Key': apiKey },
             body: formData,
           });
           
@@ -243,7 +260,7 @@ export const AdminDashboard: React.FC = () => {
   const handleDelete = (type: 'post' | 'lead', id: any) => {
     if (!window.confirm("Confirm deletion?")) return;
     if (type === 'post') {
-      fetch(`./api/blog.php?key=${apiKey}&id=${id}`, { method: 'DELETE' }).then(() => fetchAllData());
+      fetch(`/api/blog.php?id=${encodeURIComponent(id)}`, { method: 'DELETE', headers: { 'X-Admin-Key': apiKey } }).then(() => fetchAllData());
     } else {
       setLeads(leads.filter(l => l.id !== id));
     }
@@ -287,7 +304,7 @@ export const AdminDashboard: React.FC = () => {
           <SidebarLink active={activeView === 'all-posts'} onClick={() => setActiveView('all-posts')} icon={<FileText size={20} />} label="Blog Posts" />
           <SidebarLink active={activeView === 'create'} onClick={() => { setActiveView('create'); setCurrentPost({ title: '', excerpt: '', content: '', author: 'OptiScale Team', category: 'Web Design', image: '', status: 'published', scheduled_at: '', date: new Date().toISOString().split('T')[0] }); }} icon={<Plus size={20} />} label="New Post" />
         </nav>
-        <button onClick={() => setIsAuthenticated(false)} className="p-6 text-slate-500 hover:text-rose-400 flex items-center gap-3 transition-colors">
+        <button onClick={() => { setIsAuthenticated(false); setApiKey(''); }} className="p-6 text-slate-500 hover:text-rose-400 flex items-center gap-3 transition-colors">
           <LogOut size={20} /> Logout
         </button>
       </aside>

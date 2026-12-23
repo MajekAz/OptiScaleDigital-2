@@ -1,19 +1,18 @@
 <?php
-include 'db_connect.php';
+require_once 'db_connect.php';
 
 $method = $_SERVER['REQUEST_METHOD'];
-$key = $_GET['key'] ?? '';
 
 // Allow GET for public blog viewing, protect everything else
-if ($method !== 'GET' && $key !== 'secret123') {
-    http_response_code(403);
-    die(json_encode(["error" => "Forbidden"]));
+if ($method !== 'GET') {
+    require_admin();
 }
+$conn = db();
 
 switch($method) {
     case 'GET':
         $sql = "SELECT * FROM blog_posts ";
-        if ($key !== 'secret123') {
+        if (!is_admin()) {
             $sql .= "WHERE (status = 'published') OR (status = 'scheduled' AND scheduled_at <= NOW()) ";
         }
         $sql .= "ORDER BY created_at DESC";
@@ -26,6 +25,9 @@ switch($method) {
 
     case 'POST':
         $data = json_decode(file_get_contents("php://input"));
+        if (!is_object($data) || !isset($data->title, $data->status, $data->date)) {
+            send_json(400, ["success" => false, "error" => "Invalid input"]);
+        }
         $scheduled_at = ($data->status === 'scheduled' && !empty($data->scheduled_at)) ? str_replace('T', ' ', $data->scheduled_at) : null;
         
         $stmt = $conn->prepare("INSERT INTO blog_posts (title, excerpt, content, author, category, created_at, image, status, scheduled_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)");
@@ -36,6 +38,9 @@ switch($method) {
 
     case 'PUT':
         $data = json_decode(file_get_contents("php://input"));
+        if (!is_object($data) || !isset($data->title, $data->status, $data->date)) {
+            send_json(400, ["success" => false, "error" => "Invalid input"]);
+        }
         $scheduled_at = ($data->status === 'scheduled' && !empty($data->scheduled_at)) ? str_replace('T', ' ', $data->scheduled_at) : null;
 
         $stmt = $conn->prepare("UPDATE blog_posts SET title=?, excerpt=?, content=?, author=?, category=?, created_at=?, image=?, status=?, scheduled_at=? WHERE id=?");

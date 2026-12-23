@@ -8,18 +8,24 @@ Follow these steps to connect your forms and go live.
 3. Create a new database. Note down the **DB Name**, **Username**, and **Password**.
 
 ## 2. Configure PHP Connection
-1. Open `api/db_connect.php` in your code editor.
-2. Replace the placeholders with the details from Step 1:
+1. Never write credentials into files in this repository: it is public.
+2. Set `DB_HOST`, `DB_USER`, `DB_PASS`, `DB_NAME` and `ADMIN_API_KEY` as server
+   environment variables, or create `optiscale-config.php` **one level above**
+   `public_html/`, where it cannot be downloaded:
    ```php
-   $user = "u123456789_optiscale"; // Your DB Username
-   $pass = "YourSecurePassword";   // Your DB Password
-   $db   = "u123456789_db";         // Your DB Name
+   <?php
+   return [
+     'DB_HOST' => 'localhost',
+     'DB_USER' => '...',
+     'DB_PASS' => '...',
+     'DB_NAME' => '...',
+     'ADMIN_API_KEY' => '...', // long and random, e.g. openssl rand -hex 32
+   ];
    ```
-3. Save the file.
 
 ## 3. Upload and Auto-Setup
 1. Upload the entire `api/` folder to your Hostinger `public_html/` directory.
-2. Open your browser and visit: `https://yourdomain.com/api/setup.php`
+2. Run `php api/setup.php` over SSH. It refuses to run from a browser.
 3. The screen should show "✓ Table ready" for all 4 tables.
 4. **Important**: Delete `api/setup.php` from your server after this step for security.
 
@@ -69,6 +75,6 @@ The `api/setup.php` script automatically creates the following tables.
 ---
 
 ## Admin Dashboard
-- **URL**: `https://yourdomain.com/#/admin`
-- **Security Key**: `secret123`
+- **URL**: `https://yourdomain.com/admin`
+- **Security Key**: the value of `ADMIN_API_KEY` on the server (never commit it)
 - **Features**: Real-time Lead tracking, Newsletter list management, and Article Scheduling.
