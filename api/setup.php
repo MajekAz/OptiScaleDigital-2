@@ -2,7 +2,13 @@
 /**
  * OptiScale Database Auto-Setup
  */
-include 'db_connect.php';
+if (PHP_SAPI !== 'cli') {
+    http_response_code(404);
+    exit;
+}
+$_SERVER['REQUEST_METHOD'] = 'CLI';
+require_once 'db_connect.php';
+$conn = db();
 
 echo "<h1>OptiScale Database Setup</h1>";
 

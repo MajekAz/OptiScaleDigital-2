@@ -1,11 +1,7 @@
 <?php
-include 'db_connect.php';
-
-$key = $_GET['key'] ?? '';
-if ($key !== 'secret123') {
-    http_response_code(403);
-    die(json_encode(["success" => false, "message" => "Unauthorized"]));
-}
+require_once 'db_connect.php';
+require_admin();
+$conn = db();
 
 $leads = [];
 

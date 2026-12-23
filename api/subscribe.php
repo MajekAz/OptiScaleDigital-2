@@ -1,24 +1,19 @@
 <?php
-include 'db_connect.php';
+require_once 'db_connect.php';
 
-$data = json_decode(file_get_contents("php://input"));
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    send_json(405, ['success' => false, 'message' => 'Method not allowed']);
+}
+rate_limit('form', 10, 900);
 
-if ($data && isset($data->email)) {
-    $email = $conn->real_escape_string($data->email);
-
-    // INSERT IGNORE prevents duplicates
-    $sql = "INSERT IGNORE INTO subscribers (email) VALUES ('$email')";
-
-    if ($conn->query($sql) === TRUE) {
-        echo json_encode(["success" => true, "message" => "Subscribed"]);
-    } else {
-        http_response_code(500);
-        echo json_encode(["success" => false, "message" => "Database error"]);
-    }
-} else {
-    http_response_code(400);
-    echo json_encode(["success" => false, "message" => "Email required"]);
+$email = text_field(read_json_body(), 'email', 255);
+if (!$email || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    send_json(400, ['success' => false, 'message' => 'A valid email is required']);
 }
 
-$conn->close();
-?>
+// INSERT IGNORE prevents duplicates
+$stmt = db()->prepare('INSERT IGNORE INTO subscribers (email) VALUES (?)');
+$stmt->bind_param('s', $email);
+$stmt->execute();
+
+echo json_encode(['success' => true, 'message' => 'Subscribed']);

@@ -16,8 +16,8 @@ export default defineConfig(({ mode }) => {
       },
       plugins: [react()],
       define: {
-        'process.env.API_KEY': JSON.stringify(env.GEMINI_API_KEY),
-        'process.env.GEMINI_API_KEY': JSON.stringify(env.GEMINI_API_KEY),
+        // Never add server-side secrets (such as GEMINI_API_KEY) here: values
+        // in "define" are compiled into the public JavaScript bundle.
         'import.meta.env.VITE_GA_MEASUREMENT_ID': JSON.stringify(gaMeasurementId),
         'import.meta.env.VITE_META_PIXEL_ID': JSON.stringify(metaPixelId),
       },

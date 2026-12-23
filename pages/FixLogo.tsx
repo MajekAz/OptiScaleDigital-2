@@ -16,6 +16,9 @@ export const FixLogo: React.FC = () => {
   const handleUpload = async () => {
     if (!file) return;
 
+    const adminKey = window.prompt('Enter the admin security key to replace the logo:');
+    if (!adminKey) return;
+
     setStatus('uploading');
     const formData = new FormData();
     formData.append('logo', file);
@@ -23,6 +26,7 @@ export const FixLogo: React.FC = () => {
     try {
       const response = await fetch(`${window.location.origin}/api/v1/fix-logo-unique?t=${Date.now()}`, {
         method: 'POST',
+        headers: { 'X-Admin-Key': adminKey },
         body: formData,
       });
 

@@ -1,5 +1,6 @@
 
 import React, { useEffect, useState } from 'react';
+import DOMPurify from 'dompurify';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Calendar, User, Loader2, Share2, Clock, CheckCircle, Facebook, Linkedin, Twitter, Link2 } from 'lucide-react';
 import { SEO } from '../components/SEO';
@@ -136,7 +137,7 @@ export const BlogPostPage: React.FC = () => {
       <section className="mt-16 lg:mt-24">
         <div className="container article-width">
           <article className="prose-custom">
-             <div dangerouslySetInnerHTML={{ __html: post.content || post.excerpt }} />
+             <div dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(post.content || post.excerpt, { ADD_ATTR: ['referrerpolicy'] }) }} />
           </article>
 
           <div id="share-section" className="mt-16 pt-10 border-t border-gray-100">

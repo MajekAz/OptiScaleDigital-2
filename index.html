@@ -89,7 +89,41 @@
         debug_mode: isGaDebug
       });
     </script>
-    <script async src="https://www.googletagmanager.com/gtag/js?id=%VITE_GA_MEASUREMENT_ID%"></script>
+        <style>
+      #cookie-btn-accept-all,#cookie-btn-reject-non-essential{background:#1648ad!important;color:white!important;box-shadow:none!important;border:1px solid #9fcbff!important;padding:11px 16px!important;font-weight:600!important;flex:1 1 auto;min-width:165px}
+      #cookie-btn-accept-all:hover,#cookie-btn-reject-non-essential:hover{background:#123985!important}
+    </style>
+    <script>
+      (()=>{
+        let loaded=false,previous=null;
+        function sync(){
+          let allowed=false;
+          try{allowed=JSON.parse(localStorage.getItem('optiscale_consent_preferences')||'{}')?.analytics===true}catch(e){}
+          if(allowed===previous)return;previous=allowed;const ids=['%VITE_GA_MEASUREMENT_ID%','G-V4SM3069P2'];
+          ids.forEach(id=>window['ga-disable-'+id]=!allowed);
+          if(!allowed){
+            if(loaded){
+              gtag('consent','update',{analytics_storage:'denied'});
+              document.cookie.split(';').forEach(c=>{
+                const key=c.trim().split('=')[0];
+                if(/^_ga(_[A-Za-z0-9]+)?$/.test(key))for(const scope of ['',';Domain=optiscaledigital.co.uk'])document.cookie=key+'=;Path=/;Max-Age=0;Secure'+scope;
+              });
+            }
+            return;
+          }
+          if(loaded){gtag('consent','update',{analytics_storage:'granted'});return;}
+          loaded=true;
+          if(initialAnalytics==='denied'){
+            for(let i=dataLayer.length-1;i>=0;i--) if(dataLayer[i]?.[0]==='event'||dataLayer[i]?.event)dataLayer.splice(i,1);
+          }
+          gtag('consent','update',{analytics_storage:'granted'});
+          const tag=document.createElement('script');tag.async=true;tag.src='https://www.googletagmanager.com/gtag/js?id='+ids[0];document.head.appendChild(tag);
+        }
+        sync();
+        window.addEventListener('storage',e=>{if(!e.key||e.key==='optiscale_consent_preferences')sync()});
+        document.addEventListener('click',e=>{if(e.target.closest('button'))setTimeout(sync,100)},true);
+      })();
+    </script>
 
     <!-- Favicon Configuration -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -255,6 +289,65 @@
     <script>
       console.log("Index.html script running");
     </script>
+    <!-- OptiScale storefront navigation -->
+    <style>
+      @media(min-width:768px) and (max-width:1120px){
+        header nav .os-book-row{gap:clamp(5px,calc(9vw - 65px),24px);font-size:13px}
+        header nav .os-book-row a{font-size:clamp(12px,1.4vw,14px);white-space:nowrap}
+      }
+    </style>
+    <script>
+      (() => {
+        function linkBooks(){
+          document.querySelectorAll('header a[href="/contact"], footer a[href="/contact"]').forEach(contact=>{
+            const item=contact.parentElement, row=item.parentElement;
+            if (!row || !item.matches('li,div')) return;
+            let added=row.querySelector(':scope > [data-os-books]');
+            if(!added){
+              added=document.createElement(item.localName);
+              added.dataset.osBooks='true';
+              const link=document.createElement('a');
+              link.href='https://shop.optiscaledigital.co.uk/e-books/';
+              link.textContent='E-book Shop';
+              link.className=contact.closest('footer')?'hover:text-white transition-colors':contact.closest('nav')?'text-sm font-medium transition-colors text-gray-600 hover:text-brand-blue':'text-4xl md:text-5xl font-black py-4 transition-all hover:scale-105 active:scale-95 text-white';
+              added.append(link);
+              row.insertBefore(added,item);
+            }
+            if(added.className!==item.className) added.className=item.className;
+            if(contact.closest('nav') && !row.classList.contains('os-book-row')) row.classList.add('os-book-row');
+          });
+        }
+        const root=document.getElementById('root');
+        if(root){linkBooks();new MutationObserver(linkBooks).observe(root,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});}
+      })();
+    </script>
+<style>
+#os-library{background:radial-gradient(ellipse at 85% 100%,#183b70,transparent 68%),#0f172a;color:white;padding:clamp(42px,6vw,90px) 6%}
+#os-library .os-grid{display:grid;grid-template-columns:1fr 1.65fr;gap:5%;align-items:center;margin:auto;max-width:1152px}
+#os-library h2{font:800 clamp(32px,3.6vw,52px)/1.1 'Plus Jakarta Sans',sans-serif;color:white;letter-spacing:-.04em;margin:16px 0}
+#os-library p{font:400 17px/1.65 Inter,sans-serif;color:#d5e1f4;margin-bottom:26px}
+#os-library small{letter-spacing:.15em;font-size:12px;color:#70e4fa;font-weight:700}
+#os-library .os-all{display:inline-block;padding:13px 19px;background:#7de7f3;color:#081e3d;font-weight:700;border-radius:12px}
+#os-library .os-books{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,32px)}
+#os-library .os-title{font-size:clamp(14px,1.1vw,17px);line-height:1.35;font-weight:700;color:white;display:block}
+#os-library img{width:100%;height:auto;aspect-ratio: .7;object-fit:contain;margin-bottom:18px;filter:drop-shadow(0 14px 13px #02081966)}
+#os-library a:hover{text-decoration:underline}#os-library a:focus-visible{outline:3px solid #89f8fb;outline-offset:5px}
+@media(max-width:850px){#os-library .os-grid{grid-template-columns:1fr;gap:36px}#os-library .os-books{max-width:620px}}
+@media(max-width:520px){#os-library .os-books{grid-template-columns:1fr;gap:18px}#os-library .os-title{display:flex;align-items:center;gap:20px;font-size:17px}#os-library img{width:88px;flex:none;margin:0}}
+</style>
+<template id="os-book-feature"><section id="os-library" aria-labelledby="os-heading"><div class="os-grid"><div><small>OPTISCALE DIGITAL BOOKS</small><h2 id="os-heading">Pick your next practical guide</h2><p>Try your first AI project, build a WordPress website or cook a Nigerian favourite. Browse e-books by Azeez Majekodunmi and download your guide as a PDF.</p><a class="os-all" href="https://shop.optiscaledigital.co.uk/e-books/">Explore all e-books →</a></div><div class="os-books"><a class="os-title" href="https://shop.optiscaledigital.co.uk/product/learn-to-use-ai-from-scratch-in-7-days/"><img loading="lazy" src="https://shop.optiscaledigital.co.uk/wp-content/uploads/2026/12/optiscale-ai-Front-768x1086.jpg" alt="" width="180" height="256"><span>Learn to Use AI from Scratch in 7 Days</span></a><a class="os-title" href="https://shop.optiscaledigital.co.uk/product/mastering-wordpress-a-step-by-step-guide-to-designing-beautiful-websites/"><img loading="lazy" src="https://shop.optiscaledigital.co.uk/wp-content/uploads/2026/12/OSD-WP-2026-cover-768x1102.png" alt="" width="180" height="256"><span>Mastering WordPress</span></a><a class="os-title" href="https://shop.optiscaledigital.co.uk/product/delicious-nigerian-cuisine-50-authentic-recipes-for-restaurants-and-hotels/"><img loading="lazy" src="https://shop.optiscaledigital.co.uk/wp-content/uploads/2026/12/OSD-FOOD-2026-cover-768x1102.png" alt="" width="180" height="256"><span>Delicious Nigerian Cuisine</span></a></div></div></section></template>
+<script>
+(()=>{
+ function shelf(){
+  const current=document.getElementById('os-library');
+  if(location.pathname!=='/'){if(current)current.remove();return;}
+  if(current)return;
+  const anchor=Array.from(document.querySelectorAll('main section h2')).find(h=>h.textContent.trim()==='Our Core Scaling Pillars')?.closest('section');
+  if(anchor)anchor.after(document.getElementById('os-book-feature').content.cloneNode(true));
+ }
+ const host=document.getElementById('root');if(host){shelf();new MutationObserver(shelf).observe(host,{childList:true,subtree:true});}
+})();
+</script>
     <script type="module" src="/index.tsx"></script>
 </body>
 </html>

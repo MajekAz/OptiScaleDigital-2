@@ -1,48 +1,35 @@
 <?php
-header('Access-Control-Allow-Origin: *');
-header('Access-Control-Allow-Methods: POST, GET, OPTIONS');
-header('Access-Control-Allow-Headers: Content-Type');
-header('Content-Type: application/json');
-
-if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
-    exit;
-}
+require_once __DIR__ . '/security.php';
+send_api_headers();
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    http_response_code(405);
-    echo json_encode(['error' => 'Method not allowed']);
-    exit;
+    send_json(405, ['error' => 'Method not allowed']);
+}
+require_admin();
+
+$file = $_FILES['image'] ?? null;
+if (!$file || is_array($file['error']) || $file['error'] !== UPLOAD_ERR_OK) {
+    send_json(400, ['error' => 'No file uploaded']);
+}
+if ($file['size'] > 5 * 1024 * 1024) {
+    send_json(413, ['error' => 'File is too large (5 MB maximum)']);
 }
 
-if (!isset($_FILES['image'])) {
-    http_response_code(400);
-    echo json_encode(['error' => 'No file uploaded', 'debug' => $_FILES]);
-    exit;
+// The type comes from the file contents, never from the name the browser sent.
+$types = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp', 'image/gif' => 'gif'];
+$info = @getimagesize($file['tmp_name']);
+$ext = $types[$info['mime'] ?? ''] ?? null;
+if (!$ext) {
+    send_json(400, ['error' => 'Only JPG, PNG, WebP and GIF images are accepted']);
 }
 
-$file = $_FILES['image'];
-$uploadDir = '../public/uploads/';
-
-if (!is_dir($uploadDir)) {
-    if (!mkdir($uploadDir, 0777, true)) {
-        http_response_code(500);
-        echo json_encode(['error' => 'Failed to create upload directory']);
-        exit;
-    }
+$uploadDir = __DIR__ . '/../public/uploads/';
+if (!is_dir($uploadDir) && !mkdir($uploadDir, 0755, true)) {
+    send_json(500, ['error' => 'Failed to store the file']);
+}
+$fileName = time() . '-' . bin2hex(random_bytes(8)) . '.' . $ext;
+if (!move_uploaded_file($file['tmp_name'], $uploadDir . $fileName)) {
+    send_json(500, ['error' => 'Failed to store the file']);
 }
 
-$ext = pathinfo($file['name'], PATHINFO_EXTENSION);
-$fileName = time() . '-' . uniqid() . '.' . $ext;
-$targetFile = $uploadDir . $fileName;
-
-if (move_uploaded_file($file['tmp_name'], $targetFile)) {
-    echo json_encode([
-        'success' => true,
-        'url' => '/uploads/' . $fileName,
-        'name' => $file['name']
-    ]);
-} else {
-    http_response_code(500);
-    echo json_encode(['error' => 'Failed to move uploaded file', 'tmp' => $file['tmp_name'], 'target' => $targetFile]);
-}
-?>
+echo json_encode(['success' => true, 'url' => '/uploads/' . $fileName, 'name' => basename($file['name'])]);

@@ -55,8 +55,6 @@ export const Contact: React.FC = () => {
       consent: formData.consent === true
     };
 
-    console.log("CONTACT FORM PAYLOAD:", payload);
-
     try {
       await fetch("https://script.google.com/macros/s/AKfycbwH5UNssa1lJV0_xeGx2D4Wh9j3_dkzhdT7qddjyrKrYE5Uv2lHvAjxzDWo81eGHdCCpA/exec", {
         method: "POST",

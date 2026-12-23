@@ -1,29 +1,22 @@
 <?php
 /**
  * OptiScale Digital - Database Connection
- * Replace placeholders with your Hostinger MySQL credentials.
+ * Credentials are read by app_config(); see README.md. Do not write them here.
  */
-header("Access-Control-Allow-Origin: *");
-header("Access-Control-Allow-Headers: Content-Type, Authorization");
-header("Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS");
-header("Content-Type: application/json; charset=UTF-8");
+require_once __DIR__ . '/security.php';
+send_api_headers();
 
-if ($_SERVER['REQUEST_METHOD'] == 'OPTIONS') {
-    exit;
+mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
+set_exception_handler(function ($e) {
+    error_log('OptiScale API error: ' . get_class($e) . ' code ' . $e->getCode());
+    send_json(500, ['success' => false, 'message' => 'Server error. Please try again later.']);
+});
+
+function db() {
+    static $conn = null;
+    if ($conn === null) {
+        $conn = new mysqli(app_config('DB_HOST') ?: 'localhost', app_config('DB_USER'), app_config('DB_PASS'), app_config('DB_NAME'));
+        $conn->set_charset('utf8mb4');
+    }
+    return $conn;
 }
-
-// --- UPDATE THESE DETAILS FROM HOSTINGER hPANEL ---
-$host = "localhost";
-$user = "DB_USER_HERE";     // e.g., u123456789_user
-$pass = "DB_PASSWORD_HERE"; // e.g., YourSecretPassword123!
-$db   = "DB_NAME_HERE";     // e.g., u123456789_optiscale
-// --------------------------------------------------
-
-$conn = new mysqli($host, $user, $pass, $db);
-
-if ($conn->connect_error) {
-    http_response_code(500);
-    echo json_encode(["success" => false, "message" => "Database Connection Failed: " . $conn->connect_error]);
-    exit;
-}
-?>
