@@ -22,7 +22,7 @@ export const ServiceAI: React.FC = () => {
       />
 
       {/* HERO SECTION */}
-      <section className="relative py-24 lg:py-32 bg-brand-secondary text-white overflow-hidden">
+      <section className="relative py-14 sm:py-20 lg:py-28 bg-brand-secondary text-white overflow-hidden">
         <div className="absolute inset-0 z-0 opacity-20">
           <img 
             src={IMAGES.services.aiHero} 
@@ -30,28 +30,28 @@ export const ServiceAI: React.FC = () => {
             className="w-full h-full object-cover"
             referrerPolicy="no-referrer"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-brand-secondary via-brand-secondary/80 to-transparent"></div>
+          <div className="absolute inset-0 bg-gradient-to-r from-brand-secondary via-brand-secondary/85 to-transparent"></div>
         </div>
 
         <div className="container relative z-10">
           <div className="max-w-4xl">
-            <h1 className="text-h1 mb-6 leading-tight">
+            <h1 className="text-h1 mb-5 leading-tight">
               AI Automation Solutions That <span className="text-brand-accent">Streamline Your Business</span>
             </h1>
-            <p className="text-xl md:text-2xl font-medium text-white/90 mb-8">
+            <p className="text-lg sm:text-xl md:text-2xl font-medium text-white/95 mb-5">
               We design intelligent automation systems using AI and Google Workspace to eliminate repetitive tasks, improve efficiency, and help your business scale faster.
             </p>
-            <p className="text-lg text-brand-textGrey mb-12 max-w-3xl leading-relaxed">
+            <p className="text-base sm:text-lg text-slate-200 mb-8 max-w-3xl leading-relaxed">
               At OptiScale Digital LTD, we build powerful automation systems using tools such as Google Sheets, Google Forms, Google Docs, Google Drive, Gmail automation, and AI integrations. Our solutions help businesses manage leads, automate workflows, improve communication, and operate more efficiently without relying on expensive monthly software subscriptions.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4">
-              <Link to="/contact">
-                <Button variant="primary" className="px-8 py-4 text-lg bg-brand-accent hover:bg-emerald-600 text-brand-secondary border-none shadow-lg">
+            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
+              <Link to="/contact" className="w-full sm:w-auto">
+                <Button variant="primary" className="w-full sm:w-auto px-7 py-4 text-base sm:text-lg min-h-[48px] bg-brand-accent hover:bg-emerald-600 text-brand-secondary border-none shadow-lg">
                   Book a Free Automation Consultation
                 </Button>
               </Link>
-              <a href="#services">
-                <Button variant="outline" className="px-8 py-4 text-lg border-white text-white hover:bg-white/10">
+              <a href="#services" className="w-full sm:w-auto">
+                <Button variant="outline" className="w-full sm:w-auto px-7 py-4 text-base sm:text-lg min-h-[48px] border-white text-white hover:bg-white/10">
                   Explore Automation Services
                 </Button>
               </a>
@@ -91,7 +91,7 @@ export const ServiceAI: React.FC = () => {
             <p className="text-brand-textGrey mt-4 max-w-2xl mx-auto">Custom-built solutions designed to save you time and money.</p>
           </div>
 
-          <div className="grid gap-12">
+          <div className="grid gap-8 lg:gap-12">
             {/* SERVICE 1 */}
             <ServiceCard 
               icon={<Database size={48} />}
@@ -295,14 +295,14 @@ export const ServiceAI: React.FC = () => {
       </section>
 
       {/* FINAL CTA */}
-      <section className="py-24 bg-brand-accent text-brand-secondary text-center">
+      <section className="py-16 sm:py-24 bg-brand-accent text-brand-secondary text-center">
         <div className="container">
-          <h2 className="text-h2 mb-6">Ready to Automate Your Business?</h2>
-          <p className="text-xl mb-12 max-w-3xl mx-auto">
+          <h2 className="text-h2 mb-5">Ready to Automate Your Business?</h2>
+          <p className="text-base sm:text-xl mb-9 max-w-3xl mx-auto">
             Stop wasting hours on repetitive tasks. Let OptiScale build intelligent automation systems powered by AI and Google Workspace so you can focus on growing your business.
           </p>
-          <Link to="/contact">
-            <Button variant="secondary" className="px-12 py-5 text-lg font-bold">
+          <Link to="/contact" className="inline-block w-full sm:w-auto">
+            <Button variant="secondary" className="w-full sm:w-auto px-10 py-4 text-base sm:text-lg min-h-[48px] font-bold">
               Book Your Free Automation Strategy Call
             </Button>
           </Link>
@@ -315,14 +315,14 @@ export const ServiceAI: React.FC = () => {
 const ServiceCard = ({ 
   icon, title, subheading, description, workspaceUsage, features, benefits, ctaText, reverse = false 
 }: any) => (
-  <div className={`flex flex-col lg:flex-row gap-12 items-start p-8 md:p-12 bg-white rounded-[2.5rem] border border-brand-borderGrey shadow-sm hover:shadow-md transition-shadow ${reverse ? 'lg:flex-row-reverse' : ''}`}>
+  <div className={`flex flex-col lg:flex-row gap-8 lg:gap-12 items-start p-6 sm:p-8 lg:p-12 bg-white rounded-3xl sm:rounded-[2.5rem] border border-brand-borderGrey shadow-sm hover:shadow-md transition-shadow ${reverse ? 'lg:flex-row-reverse' : ''}`}>
     <div className="w-full lg:w-1/2">
-      <div className="text-brand-accent mb-6">{icon}</div>
+      <div className="text-brand-accent mb-5">{icon}</div>
       <h3 className="text-h3 text-brand-secondary mb-2">{title}</h3>
-      <p className="text-lg font-bold text-brand-primary mb-4">{subheading}</p>
-      <p className="text-brand-textGrey mb-8 leading-relaxed">{description}</p>
+      <p className="text-base sm:text-lg font-bold text-brand-primary mb-4">{subheading}</p>
+      <p className="text-brand-textGrey mb-6 leading-relaxed">{description}</p>
       
-      <div className="mb-8 p-6 bg-brand-lightGrey rounded-2xl border border-brand-accent/10">
+      <div className="mb-7 p-5 sm:p-6 bg-brand-lightGrey rounded-2xl border border-brand-accent/10">
         <h4 className="font-bold text-brand-secondary mb-4 flex items-center gap-2">
           <CheckCircle2 className="text-brand-accent" size={20} />
           How Google Workspace Powers This

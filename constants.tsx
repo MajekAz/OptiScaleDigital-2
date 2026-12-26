@@ -8,6 +8,8 @@ export const COMPANY_PHONE = "+447440323065";
 export const COMPANY_LINKEDIN = "https://www.linkedin.com/company/optiscale-digital/";
 export const CRM_ENDPOINT = "https://script.google.com/macros/s/AKfycbx4TWt0eQ6myK6sC7cjU0e067qUSNFNT-a2HBQqgZ6oXT2zL2yCQgg4mGGGlP-xV-Hw/exec";
 
+export const EBOOK_SHOP_URL = "https://shop.optiscaledigital.co.uk/e-books/";
+
 export const NAV_LINKS: NavLink[] = [
   { label: 'Home', path: '/' },
   { label: 'About Us', path: '/about' },
@@ -23,6 +25,7 @@ export const NAV_LINKS: NavLink[] = [
   },
   { label: 'Portfolio', path: '/portfolio' },
   { label: 'Blog', path: '/blog' },
+  { label: 'E-book Shop', path: EBOOK_SHOP_URL, external: true },
   { label: 'Contact', path: '/contact' },
 ];
 

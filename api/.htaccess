@@ -1,0 +1,23 @@
+# Protect internal configuration, libraries, CLI helpers, and data files
+Options -Indexes
+
+<FilesMatch "^(config\.php|config\.example\.php|bootstrap\.php|db_connect\.php|sanitizer\.php|generate_password_hash\.php|.*\.sql|.*\.log|.*\.json)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# Disable direct HTTP execution of setup.php by default (delete after initial setup)
+<Files "setup.php">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</Files>

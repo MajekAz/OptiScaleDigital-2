@@ -1,20 +1,19 @@
-import React, { useState, useEffect, useRef, useMemo } from 'react';
+import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
+import { Link } from 'react-router-dom';
 import { BlogPost } from '../types';
 import { Button } from '../components/Button';
-import { 
-  Trash2, Edit, Plus, Save, X, Loader2, Lock, LogOut, 
-  LayoutDashboard, FileText, Image as ImageIcon, ExternalLink, 
-  CheckCircle2, Clock, MoreVertical, Search, MessageSquare, 
-  Calendar as CalendarIcon, TrendingUp, Users, Upload, ImagePlus,
-  Send, CalendarDays, AlertTriangle, Database, Info, Mail,
-  RefreshCw, BarChart, PieChart as PieChartIcon, Activity,
-  ArrowUpRight, ArrowDownRight, ChevronRight
+import {
+  Trash2, Edit, Plus, Save, X, Loader2, Lock, LogOut,
+  LayoutDashboard, FileText, Image as ImageIcon, ExternalLink,
+  MessageSquare, Calendar as CalendarIcon, Users, Upload, ImagePlus,
+  AlertTriangle, Database, Info, Mail,
+  RefreshCw, Activity, ArrowUpRight, ArrowDownRight, ChevronRight
 } from 'lucide-react';
 import { SEO } from '../components/SEO';
-import { 
-  LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, 
-  ResponsiveContainer, AreaChart, Area, BarChart as ReBarChart, 
-  Bar, Cell, PieChart, Pie 
+import {
+  XAxis, YAxis, CartesianGrid, Tooltip,
+  ResponsiveContainer, AreaChart, Area,
+  Cell, PieChart, Pie
 } from 'recharts';
 
 type AdminView = 'dashboard' | 'all-posts' | 'create' | 'leads' | 'media';
@@ -38,37 +37,57 @@ interface Lead {
 }
 
 export const AdminDashboard: React.FC = () => {
+  const [isCheckingSession, setIsCheckingSession] = useState(true);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [apiKey, setApiKey] = useState('');
+  const [adminUsername, setAdminUsername] = useState('');
+  const [csrfToken, setCsrfToken] = useState('');
+  const [loginUsername, setLoginUsername] = useState('');
+  const [loginPassword, setLoginPassword] = useState('');
+  const [loginError, setLoginError] = useState<string | null>(null);
+  const [isLoggingIn, setIsLoggingIn] = useState(false);
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
+  const [backendUnavailable, setBackendUnavailable] = useState<string | null>(null);
+  const [notice, setNotice] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
+  const [pendingDelete, setPendingDelete] = useState<{ type: 'post' | 'lead'; id: string | number; leadType?: Lead['type']; label: string } | null>(null);
+
   const [activeView, setActiveView] = useState<AdminView>('dashboard');
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const scheduleInputRef = useRef<HTMLInputElement>(null);
-  
+
   // Data State
   const [posts, setPosts] = useState<BlogPost[]>([]);
   const [leads, setLeads] = useState<Lead[]>([]);
   const [isLoading, setIsLoading] = useState(false);
-  const [isDemoMode, setIsDemoMode] = useState(false);
   const [mediaFiles, setMediaFiles] = useState<MediaFile[]>([]);
   const [isUploading, setIsUploading] = useState(false);
 
-  // Mock Analytics Data
-  const analyticsData = useMemo(() => [
-    { name: 'Mon', leads: 4, traffic: 240, conversion: 2.4 },
-    { name: 'Tue', leads: 7, traffic: 300, conversion: 2.8 },
-    { name: 'Wed', leads: 5, traffic: 280, conversion: 2.1 },
-    { name: 'Thu', leads: 12, traffic: 450, conversion: 3.5 },
-    { name: 'Fri', leads: 9, traffic: 390, conversion: 3.0 },
-    { name: 'Sat', leads: 3, traffic: 150, conversion: 1.8 },
-    { name: 'Sun', leads: 6, traffic: 210, conversion: 2.2 },
-  ], []);
+  // Derived charts from real authenticated server records (zero fake leads)
+  const serviceDistribution = useMemo(() => {
+    const counts: Record<string, number> = {};
+    leads.forEach((lead) => {
+      const key = (lead.service || (lead.type === 'subscriber' ? 'Newsletter' : 'General')).trim() || 'General';
+      counts[key] = (counts[key] || 0) + 1;
+    });
+    const palette = ['#3b82f6', '#10b981', '#a855f7', '#06b6d4', '#f59e0b'];
+    const entries = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 5);
+    if (entries.length === 0) {
+      return [{ name: 'No enquiries yet', value: 1, color: '#334155' }];
+    }
+    return entries.map(([name, value], idx) => ({ name, value, color: palette[idx % palette.length] }));
+  }, [leads]);
 
-  const serviceDistribution = useMemo(() => [
-    { name: 'Web Design', value: 45, color: '#3b82f6' },
-    { name: 'Marketing', value: 30, color: '#a855f7' },
-    { name: 'AI Automation', value: 25, color: '#10b981' },
-  ], []);
-  
+  const analyticsData = useMemo(() => {
+    const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    const buckets: Record<string, number> = { Mon: 0, Tue: 0, Wed: 0, Thu: 0, Fri: 0, Sat: 0, Sun: 0 };
+    leads.forEach((lead) => {
+      const d = new Date(lead.created_at);
+      if (!Number.isNaN(d.getTime())) {
+        const idx = (d.getDay() + 6) % 7;
+        buckets[days[idx]] += 1;
+      }
+    });
+    return days.map((name) => ({ name, leads: buckets[name] }));
+  }, [leads]);
+
   // Edit/Create State
   const [currentPost, setCurrentPost] = useState<BlogPost>({
     title: '',
@@ -77,112 +96,257 @@ export const AdminDashboard: React.FC = () => {
     author: 'OptiScale Team',
     category: 'Web Design',
     image: '',
-    status: 'published',
+    status: 'draft',
     scheduled_at: '',
     date: new Date().toISOString().split('T')[0]
   });
 
-  // The key is checked by the server and never stored in this bundle.
-  const checkAuth = async () => {
-    if (!apiKey) {
-      alert('Invalid Key');
-      return;
-    }
-    try {
-      const res = await fetch('/api/admin_data.php', { headers: { 'X-Admin-Key': apiKey } });
-      if (res.status === 401 || res.status === 403) {
-        alert('Invalid Key');
-        return;
-      }
-      const isJson = (res.headers.get('content-type') || '').includes('application/json');
-      if (!res.ok || !isJson) throw new Error('Admin service unavailable');
-    } catch {
-      // Demo data is a development aid only.
-      if (!import.meta.env.DEV) {
-        alert('The admin service is not available on this server.');
-        return;
-      }
-    }
-    setIsAuthenticated(true);
-    fetchAllData();
-  };
+  const showNotice = useCallback((type: 'success' | 'error', text: string) => {
+    setNotice({ type, text });
+  }, []);
 
-  const fetchAllData = async () => {
+  const clearAuthState = useCallback(() => {
+    setIsAuthenticated(false);
+    setAdminUsername('');
+    setCsrfToken('');
+    setPosts([]);
+    setLeads([]);
+    setMediaFiles([]);
+  }, []);
+
+  const fetchAllData = useCallback(async () => {
     setIsLoading(true);
-    setIsDemoMode(false);
     try {
-      // 1. Fetch Posts
-      const postRes = await fetch('/api/blog.php', { headers: { 'X-Admin-Key': apiKey } });
-      if (!postRes.ok) throw new Error();
-      const postData = await postRes.json();
-      if (Array.isArray(postData)) setPosts(postData);
+      const [postRes, leadRes] = await Promise.all([
+        fetch('/api/blog.php', { credentials: 'include', cache: 'no-store' }),
+        fetch('/api/admin_data.php', { credentials: 'include', cache: 'no-store' }),
+      ]);
 
-      // 2. Fetch All Leads (Contacts, Bookings, Subscribers combined via admin_data.php)
-      const leadRes = await fetch('/api/admin_data.php', { headers: { 'X-Admin-Key': apiKey } });
-      if (!leadRes.ok) throw new Error();
+      if (postRes.status === 401 || leadRes.status === 401) {
+        clearAuthState();
+        setLoginError('Your session has expired. Please sign in again.');
+        return;
+      }
+
+      if (!postRes.ok) {
+        throw new Error('Could not load blog posts from the server.');
+      }
+      const postData = await postRes.json();
+      setPosts(Array.isArray(postData) ? postData : []);
+
+      if (!leadRes.ok) {
+        throw new Error('Could not load enquiries from the server.');
+      }
       const leadData = await leadRes.json();
-      if (leadData.success) {
+      if (leadData && leadData.success && Array.isArray(leadData.data)) {
         setLeads(leadData.data);
+      } else {
+        setLeads([]);
       }
     } catch (e) {
-      console.warn("Using demo data due to connection issues.");
-      setIsDemoMode(true);
-      // Demo fallback data
-      setPosts([
-        { id: '1', title: 'Future of AI', excerpt: 'Demo data...', date: '2023-10-15', author: 'OptiScale', category: 'AI Automation', status: 'published' }
-      ]);
-      setLeads([
-        { id: 1, name: 'Demo Contact', email: 'demo@optiscale.uk', message: 'Hello from demo!', created_at: '2023-11-20', type: 'contact' },
-        { id: 2, name: 'Demo Booking', email: 'book@optiscale.uk', service: 'AI Audit', booking_date: '2023-12-05', booking_time: '14:30', created_at: '2023-11-21', type: 'booking' },
-        { id: 3, name: 'Newsletter Member', email: 'news@optiscale.uk', created_at: '2023-11-22', type: 'subscriber' }
-      ]);
+      showNotice('error', e instanceof Error ? e.message : 'Unable to load dashboard data.');
     } finally {
       setIsLoading(false);
     }
+  }, [clearAuthState, showNotice]);
+
+  // Verify existing HttpOnly server session on mount and detect whether the PHP backend is available
+  useEffect(() => {
+    let active = true;
+    const UNAVAILABLE_MSG =
+      'The PHP/MySQL administrator backend is not available on this Node.js/static host. Administrator sign-in, enquiries, blog CMS, and image uploads require deploying api/ to a separate PHP/MySQL environment.';
+
+    const checkSession = async () => {
+      try {
+        const res = await fetch('/api/auth.php?action=me', {
+          credentials: 'include',
+          cache: 'no-store',
+        });
+        const ct = res.headers.get('content-type') || '';
+
+        // 404/405/501 or non-JSON HTML fallback indicates PHP endpoints are not served here
+        if (
+          res.status === 404 ||
+          res.status === 405 ||
+          res.status === 501 ||
+          !ct.includes('application/json')
+        ) {
+          if (active) setBackendUnavailable(UNAVAILABLE_MSG);
+          return;
+        }
+
+        const data = await res.json();
+        if (data?.phpBackendAvailable === false) {
+          if (active) setBackendUnavailable(data.message || UNAVAILABLE_MSG);
+          return;
+        }
+
+        if (!res.ok) {
+          if (active && res.status === 503) {
+            setBackendUnavailable(
+              data?.message || 'The administrator backend is temporarily unavailable or not yet configured.'
+            );
+          }
+          return;
+        }
+
+        if (active) {
+          setBackendUnavailable(null);
+          if (data.authenticated) {
+            setIsAuthenticated(true);
+            setAdminUsername(String(data.username || 'admin'));
+            setCsrfToken(String(data.csrfToken || ''));
+          }
+        }
+      } catch {
+        if (active) {
+          setBackendUnavailable(UNAVAILABLE_MSG);
+        }
+      } finally {
+        if (active) setIsCheckingSession(false);
+      }
+    };
+    checkSession();
+    return () => { active = false; };
+  }, []);
+
+  useEffect(() => {
+    if (isAuthenticated) {
+      fetchAllData();
+    }
+  }, [isAuthenticated, fetchAllData]);
+
+  const handleLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (backendUnavailable) return;
+    setLoginError(null);
+    if (!loginUsername.trim() || !loginPassword) {
+      setLoginError('Please enter both username and password.');
+      return;
+    }
+
+    setIsLoggingIn(true);
+    try {
+      const res = await fetch('/api/auth.php?action=login', {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          username: loginUsername.trim(),
+          password: loginPassword,
+        }),
+      });
+      const ct = res.headers.get('content-type') || '';
+      if (
+        res.status === 404 ||
+        res.status === 405 ||
+        res.status === 501 ||
+        !ct.includes('application/json')
+      ) {
+        const msg =
+          'The PHP/MySQL administrator backend is not available in this environment. Deploy api/ to a PHP/MySQL host to enable admin sign-in.';
+        setBackendUnavailable(msg);
+        setLoginError(null);
+        return;
+      }
+      const data = await res.json();
+      if (data?.phpBackendAvailable === false) {
+        setBackendUnavailable(
+          data.message ||
+            'The PHP/MySQL administrator backend is not available in this environment.'
+        );
+        setLoginError(null);
+        return;
+      }
+      if (!res.ok || !data.authenticated) {
+        setLoginError(data.message || 'Invalid username or password.');
+        return;
+      }
+      setLoginPassword('');
+      setAdminUsername(String(data.username || loginUsername.trim()));
+      setCsrfToken(String(data.csrfToken || ''));
+      setIsAuthenticated(true);
+    } catch {
+      setLoginError('Unable to reach the authentication server. Please try again.');
+    } finally {
+      setIsLoggingIn(false);
+    }
   };
 
-  const handleSave = async (e: React.FormEvent, overrideStatus?: any) => {
+  const handleLogout = async () => {
+    if (isLoggingOut) return;
+    setIsLoggingOut(true);
+    setNotice(null);
+    try {
+      const res = await fetch('/api/auth.php?action=logout', {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'X-CSRF-Token': csrfToken },
+      });
+
+      // If the server confirms the session is already invalid, clear local state cleanly
+      if (res.status === 401) {
+        clearAuthState();
+        setLoginError(null);
+        return;
+      }
+
+      const contentType = res.headers.get('content-type') || '';
+      if (!res.ok || !contentType.includes('application/json')) {
+        throw new Error('Server did not confirm logout.');
+      }
+
+      const data = await res.json();
+      if (data?.success !== true || data?.authenticated !== false) {
+        throw new Error(data?.message || 'Server did not confirm logout.');
+      }
+
+      clearAuthState();
+      setNotice(null);
+      setLoginError(null);
+    } catch {
+      showNotice(
+        'error',
+        'Logout could not be confirmed by the server. Your session may still be active — please retry.'
+      );
+    } finally {
+      setIsLoggingOut(false);
+    }
+  };
+
+  const handleSave = async (e: React.FormEvent, overrideStatus?: BlogPost['status']) => {
     e.preventDefault();
     setIsLoading(true);
+    setNotice(null);
     const postToSave = { ...currentPost, status: overrideStatus || currentPost.status };
     try {
       const method = postToSave.id ? 'PUT' : 'POST';
       const res = await fetch('/api/blog.php', {
         method,
-        headers: { 'Content-Type': 'application/json', 'X-Admin-Key': apiKey },
-        body: JSON.stringify(postToSave)
+        credentials: 'include',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-CSRF-Token': csrfToken,
+        },
+        body: JSON.stringify(postToSave),
       });
+      if (res.status === 401) {
+        clearAuthState();
+        setLoginError('Your session has expired. Please sign in again.');
+        return;
+      }
       const data = await res.json();
-      if (data.success) {
-        fetchAllData();
+      if (res.ok && data.success) {
+        showNotice('success', postToSave.id ? 'Article updated successfully.' : 'Article saved successfully.');
+        await fetchAllData();
         setActiveView('all-posts');
       } else {
-        throw new Error(data.error || 'Failed to save');
-      }
-    } catch (e) {
-      alert("Operation failed. Ensure database tables are created via api/setup.php");
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  const testAPI = async () => {
-    try {
-      console.log("Testing API Connection...");
-      const res = await fetch('/api-v1/health');
-      const contentType = res.headers.get("content-type");
-      if (contentType && contentType.includes("application/json")) {
-        const data = await res.json();
-        console.log("API Health Check Success:", data);
-        alert(`API is working! Status: ${data.status}, Env: ${data.env}`);
-      } else {
-        const text = await res.text();
-        console.error("API Health Check failed (Non-JSON):", text.substring(0, 500));
-        alert(`API Health Check failed: Server returned HTML instead of JSON. Status: ${res.status}. This usually means the API routes are being intercepted by the frontend catch-all.`);
+        throw new Error(data.message || 'Failed to save article.');
       }
     } catch (err) {
-      console.error("API Health Check Error:", err);
-      alert("API Health Check failed: Could not connect to server. Check if the server is running.");
+      showNotice('error', err instanceof Error ? err.message : 'Unable to save article.');
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -190,99 +354,168 @@ export const AdminDashboard: React.FC = () => {
     const file = e.target.files?.[0];
     if (!file) return;
 
+    const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
+    if (!allowedTypes.includes(file.type)) {
+      showNotice('error', 'Only JPG, PNG, and WebP images are permitted.');
+      if (fileInputRef.current) fileInputRef.current.value = '';
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      showNotice('error', 'Image must be 5 MB or smaller.');
+      if (fileInputRef.current) fileInputRef.current.value = '';
+      return;
+    }
+
     setIsUploading(true);
+    setNotice(null);
     const formData = new FormData();
     formData.append('image', file);
 
     try {
-      // Use absolute paths for both attempts
-      const apiEndpoints = ['/api-v1/upload', '/api/upload.php'];
-      let res: Response | null = null;
-      let success = false;
-      let errors: string[] = [];
+      const res = await fetch('/api/upload.php', {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'X-CSRF-Token': csrfToken },
+        body: formData,
+      });
 
-      for (const endpoint of apiEndpoints) {
-        try {
-          console.log(`Attempting upload to: ${endpoint}`);
-          const attempt = await fetch(endpoint, {
-            method: 'POST',
-            headers: { 'X-Admin-Key': apiKey },
-            body: formData,
-          });
-          
-          const contentType = attempt.headers.get("content-type");
-          if (attempt.ok && contentType && contentType.includes("application/json")) {
-            res = attempt;
-            success = true;
-            break;
-          } else {
-            const text = await attempt.text();
-            const errorMsg = `${endpoint} failed. Status: ${attempt.status}, Type: ${contentType}. Start: ${text.substring(0, 50)}`;
-            console.warn(errorMsg);
-            errors.push(errorMsg);
-          }
-        } catch (err) {
-          const errorMsg = `${endpoint} connection error: ${err instanceof Error ? err.message : 'Unknown'}`;
-          console.warn(errorMsg);
-          errors.push(errorMsg);
-        }
+      if (res.status === 401) {
+        clearAuthState();
+        setLoginError('Your session has expired. Please sign in again.');
+        return;
       }
 
-      if (!success || !res) {
-        throw new Error(`Upload failed on all endpoints:\n- ${errors.join('\n- ')}`);
+      const contentType = res.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) {
+        throw new Error('Upload endpoint did not return a valid JSON response.');
       }
 
       const data = await res.json();
-      if (data.url || data.success) {
-        const finalUrl = data.url;
+      if (res.ok && data.success && data.url) {
         const newMedia = {
-          url: finalUrl,
-          name: file.name,
-          date: new Date().toLocaleDateString()
+          url: String(data.url),
+          name: String(data.name || file.name),
+          date: new Date().toLocaleDateString('en-GB'),
         };
-        setMediaFiles(prev => [newMedia, ...prev]);
-        // If we're in the create view, automatically set the image
+        setMediaFiles((prev) => [newMedia, ...prev]);
         if (activeView === 'create') {
-          setCurrentPost(prev => ({ ...prev, image: finalUrl }));
+          setCurrentPost((prev) => ({ ...prev, image: newMedia.url }));
         }
+        showNotice('success', 'Image uploaded securely.');
       } else {
-        throw new Error(data.error || 'Upload failed');
+        throw new Error(data.message || 'Upload failed.');
       }
     } catch (err) {
-      console.error("Upload Error Details:", err);
-      alert(err instanceof Error ? err.message : 'Unknown upload error');
+      showNotice('error', err instanceof Error ? err.message : 'Unable to upload image.');
     } finally {
       setIsUploading(false);
       if (fileInputRef.current) fileInputRef.current.value = '';
     }
   };
 
-  const handleDelete = (type: 'post' | 'lead', id: any) => {
-    if (!window.confirm("Confirm deletion?")) return;
-    if (type === 'post') {
-      fetch(`/api/blog.php?id=${encodeURIComponent(id)}`, { method: 'DELETE', headers: { 'X-Admin-Key': apiKey } }).then(() => fetchAllData());
-    } else {
-      setLeads(leads.filter(l => l.id !== id));
+  const confirmDelete = async () => {
+    if (!pendingDelete) return;
+    const target = pendingDelete;
+    setPendingDelete(null);
+    setIsLoading(true);
+    setNotice(null);
+
+    try {
+      const url = target.type === 'post'
+        ? `/api/blog.php?id=${encodeURIComponent(String(target.id))}`
+        : `/api/admin_data.php?type=${encodeURIComponent(target.leadType || '')}&id=${encodeURIComponent(String(target.id))}`;
+
+      const res = await fetch(url, {
+        method: 'DELETE',
+        credentials: 'include',
+        headers: { 'X-CSRF-Token': csrfToken },
+      });
+
+      if (res.status === 401) {
+        clearAuthState();
+        setLoginError('Your session has expired. Please sign in again.');
+        return;
+      }
+
+      const data = await res.json();
+      if (res.ok && data.success) {
+        showNotice('success', 'Record deleted.');
+        await fetchAllData();
+      } else {
+        throw new Error(data.message || 'Delete failed.');
+      }
+    } catch (err) {
+      showNotice('error', err instanceof Error ? err.message : 'Unable to delete record.');
+    } finally {
+      setIsLoading(false);
     }
   };
+
+  if (isCheckingSession) {
+    return (
+      <div className="min-h-screen bg-brand-dark flex items-center justify-center p-6">
+        <SEO title="Admin Login" description="Restricted access" />
+        <Loader2 className="animate-spin text-brand-cyan" size={36} />
+      </div>
+    );
+  }
 
   if (!isAuthenticated) {
     return (
       <div className="min-h-screen bg-brand-dark flex items-center justify-center p-6">
         <SEO title="Admin Login" description="Restricted access" />
-        <div className="bg-brand-navy p-8 rounded-3xl shadow-2xl w-full max-w-md text-center border border-slate-800">
-          <div className="flex justify-center mb-6 text-brand-cyan"><Lock size={40} /></div>
-          <h1 className="text-2xl font-bold text-white mb-8">Admin Portal</h1>
-          <input 
-            type="password"
-            placeholder="Security Key"
-            className="w-full px-5 py-4 rounded-xl border border-slate-700 mb-6 bg-slate-900/50 text-white focus:border-brand-cyan outline-none"
-            value={apiKey}
-            onChange={(e) => setApiKey(e.target.value)}
-            onKeyDown={(e) => e.key === 'Enter' && checkAuth()}
-          />
-          <Button onClick={checkAuth} fullWidth>Verify Access</Button>
-        </div>
+        <form onSubmit={handleLogin} className="bg-brand-navy p-8 rounded-3xl shadow-2xl w-full max-w-md border border-slate-800">
+          <div className="flex justify-center mb-5 text-brand-cyan"><Lock size={40} /></div>
+          <h1 className="text-2xl font-bold text-white text-center mb-2">Admin Portal</h1>
+          <p className="text-slate-400 text-xs text-center mb-7">Sign in with your administrator account.</p>
+
+          {backendUnavailable && (
+            <div role="status" className="mb-5 p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-xs leading-relaxed flex items-start gap-2.5">
+              <Info size={16} className="shrink-0 mt-0.5 text-amber-300" />
+              <span>{backendUnavailable}</span>
+            </div>
+          )}
+
+          {loginError && !backendUnavailable && (
+            <div role="alert" className="mb-5 p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-sm flex items-start gap-2.5">
+              <AlertTriangle size={16} className="shrink-0 mt-0.5" />
+              <span>{loginError}</span>
+            </div>
+          )}
+
+          <div className="space-y-4 mb-6">
+            <div>
+              <label htmlFor="admin-username" className="block text-xs font-semibold text-slate-300 mb-1.5">Username</label>
+              <input
+                id="admin-username"
+                type="text"
+                autoComplete="username"
+                required
+                disabled={Boolean(backendUnavailable)}
+                className="w-full px-4 py-3.5 rounded-xl border border-slate-700 bg-slate-900/60 text-white focus:border-brand-cyan outline-none disabled:opacity-50 disabled:cursor-not-allowed"
+                value={loginUsername}
+                onChange={(e) => setLoginUsername(e.target.value)}
+              />
+            </div>
+            <div>
+              <label htmlFor="admin-password" className="block text-xs font-semibold text-slate-300 mb-1.5">Password</label>
+              <input
+                id="admin-password"
+                type="password"
+                autoComplete="current-password"
+                required
+                disabled={Boolean(backendUnavailable)}
+                className="w-full px-4 py-3.5 rounded-xl border border-slate-700 bg-slate-900/60 text-white focus:border-brand-cyan outline-none disabled:opacity-50 disabled:cursor-not-allowed"
+                value={loginPassword}
+                onChange={(e) => setLoginPassword(e.target.value)}
+              />
+            </div>
+          </div>
+
+          <Button type="submit" fullWidth disabled={isLoggingIn || Boolean(backendUnavailable)}>
+            {isLoggingIn ? <Loader2 className="animate-spin mx-auto" size={20} /> : backendUnavailable ? 'Backend Unavailable' : 'Sign In Securely'}
+          </Button>
+        </form>
       </div>
     );
   }
@@ -304,22 +537,79 @@ export const AdminDashboard: React.FC = () => {
           <SidebarLink active={activeView === 'all-posts'} onClick={() => setActiveView('all-posts')} icon={<FileText size={20} />} label="Blog Posts" />
           <SidebarLink active={activeView === 'create'} onClick={() => { setActiveView('create'); setCurrentPost({ title: '', excerpt: '', content: '', author: 'OptiScale Team', category: 'Web Design', image: '', status: 'published', scheduled_at: '', date: new Date().toISOString().split('T')[0] }); }} icon={<Plus size={20} />} label="New Post" />
         </nav>
-        <button onClick={() => { setIsAuthenticated(false); setApiKey(''); }} className="p-6 text-slate-500 hover:text-rose-400 flex items-center gap-3 transition-colors">
-          <LogOut size={20} /> Logout
+        <button type="button" onClick={handleLogout} disabled={isLoggingOut} className="p-6 text-slate-400 hover:text-rose-400 disabled:opacity-50 flex items-center gap-3 transition-colors">
+          {isLoggingOut ? <Loader2 size={20} className="animate-spin" /> : <LogOut size={20} />}
+          {isLoggingOut ? 'Logging out...' : 'Logout'}
         </button>
       </aside>
 
       {/* Main Content */}
       <main className="flex-1 min-w-0">
-        <header className="h-16 border-b border-slate-800 bg-brand-navy/50 px-8 flex items-center justify-between sticky top-0 z-40">
-          <h2 className="text-lg font-bold text-white capitalize">{activeView.replace('-', ' ')}</h2>
-          <div className="flex items-center gap-4">
-             {isDemoMode && <span className="text-[10px] bg-amber-500/10 text-amber-500 px-2 py-1 rounded-full font-bold uppercase tracking-widest border border-amber-500/20">Demo Mode</span>}
-             <button onClick={fetchAllData} className="p-2 text-slate-400 hover:text-white"><RefreshCw size={18} className={isLoading ? 'animate-spin' : ''} /></button>
+        <header className="min-h-16 border-b border-slate-800 bg-brand-navy/50 px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3 sticky top-0 z-40">
+          <h2 className="text-base sm:text-lg font-bold text-white capitalize truncate">{activeView.replace('-', ' ')}</h2>
+          <div className="flex items-center gap-2 sm:gap-4 shrink-0">
+             {adminUsername && <span className="hidden sm:inline text-xs text-slate-400 font-medium">{adminUsername}</span>}
+             <button onClick={fetchAllData} aria-label="Refresh data" className="p-2 text-slate-400 hover:text-white min-h-[40px] min-w-[40px] flex items-center justify-center"><RefreshCw size={18} className={isLoading ? 'animate-spin' : ''} /></button>
+             <button type="button" onClick={handleLogout} disabled={isLoggingOut} aria-label="Logout" className="lg:hidden p-2 text-slate-400 hover:text-rose-400 disabled:opacity-50 min-h-[40px] min-w-[40px] flex items-center justify-center">{isLoggingOut ? <Loader2 size={18} className="animate-spin" /> : <LogOut size={18} />}</button>
           </div>
         </header>
 
-        <div className="p-8 max-w-6xl mx-auto">
+        {/* Mobile / Tablet Navigation Tabs */}
+        <nav aria-label="Admin sections" className="lg:hidden flex items-center gap-2 overflow-x-auto border-b border-slate-800 bg-brand-navy px-4 py-2.5">
+          {([
+            { id: 'dashboard', label: 'Overview' },
+            { id: 'leads', label: 'Enquiries' },
+            { id: 'media', label: 'Media' },
+            { id: 'all-posts', label: 'Posts' },
+            { id: 'create', label: 'New Post' },
+          ] as { id: AdminView; label: string }[]).map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => {
+                if (tab.id === 'create') {
+                  setCurrentPost({ title: '', excerpt: '', content: '', author: 'OptiScale Team', category: 'Web Design', image: '', status: 'draft', scheduled_at: '', date: new Date().toISOString().split('T')[0] });
+                }
+                setActiveView(tab.id);
+              }}
+              className={`shrink-0 px-3.5 py-2 rounded-lg text-xs font-bold whitespace-nowrap min-h-[38px] transition-colors ${
+                activeView === tab.id ? 'bg-brand-blue text-white' : 'bg-slate-800/70 text-slate-300 hover:text-white'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </nav>
+
+        <div className="p-4 sm:p-6 lg:p-8 max-w-6xl mx-auto">
+          {notice && (
+            <div
+              role="status"
+              className={`mb-6 p-4 rounded-xl border flex items-center justify-between gap-3 text-sm ${
+                notice.type === 'success'
+                  ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300'
+                  : 'bg-rose-500/10 border-rose-500/30 text-rose-300'
+              }`}
+            >
+              <span>{notice.text}</span>
+              <button type="button" onClick={() => setNotice(null)} aria-label="Dismiss notification" className="opacity-70 hover:opacity-100">
+                <X size={16} />
+              </button>
+            </div>
+          )}
+
+          {pendingDelete && (
+            <div role="dialog" aria-modal="true" className="fixed inset-0 z-[200] bg-black/70 flex items-center justify-center p-4">
+              <div className="bg-brand-navy border border-slate-700 rounded-2xl p-6 max-w-sm w-full shadow-2xl">
+                <h3 className="text-white font-bold text-lg mb-2">Confirm Deletion</h3>
+                <p className="text-slate-300 text-sm mb-6">Permanently delete <strong className="text-white">{pendingDelete.label}</strong>?</p>
+                <div className="flex justify-end gap-3">
+                  <button type="button" onClick={() => setPendingDelete(null)} className="px-4 py-2 rounded-lg text-sm font-semibold border border-slate-700 text-slate-300 hover:bg-slate-800">Cancel</button>
+                  <button type="button" onClick={confirmDelete} className="px-4 py-2 rounded-lg text-sm font-semibold bg-rose-600 text-white hover:bg-rose-500">Delete</button>
+                </div>
+              </div>
+            </div>
+          )}
           {activeView === 'dashboard' && (
             <div className="space-y-8 animate-fade-in">
               {/* Stats Grid */}
@@ -498,17 +788,25 @@ export const AdminDashboard: React.FC = () => {
                     <div className="grid grid-cols-1 gap-3">
                       <QuickActionBtn onClick={() => setActiveView('create')} icon={<Plus size={18} />} label="New Blog Post" color="bg-brand-blue" />
                       <QuickActionBtn onClick={() => setActiveView('leads')} icon={<Users size={18} />} label="Review Leads" color="bg-brand-cyan" />
-                      <QuickActionBtn onClick={() => window.open('/', '_blank')} icon={<ExternalLink size={18} />} label="View Live Site" color="bg-slate-700" />
+                      <Link to="/" className="flex items-center justify-between p-4 rounded-xl bg-slate-900/50 border border-slate-800 hover:border-slate-700 transition-all group w-full">
+                        <div className="flex items-center gap-3">
+                          <div className="w-8 h-8 rounded-lg bg-slate-700 flex items-center justify-center text-white">
+                            <ExternalLink size={18} />
+                          </div>
+                          <span className="text-sm font-bold text-slate-300 group-hover:text-white">View Live Site</span>
+                        </div>
+                        <ChevronRight size={16} className="text-slate-600 group-hover:text-white transition-transform group-hover:translate-x-1" />
+                      </Link>
                     </div>
                   </div>
 
                   <div className="bg-gradient-to-br from-brand-blue to-brand-cyan p-6 rounded-2xl shadow-xl text-white relative overflow-hidden group">
                     <div className="relative z-10">
                       <h4 className="font-black text-lg mb-2">Need Support?</h4>
-                      <p className="text-white/80 text-xs leading-relaxed mb-4">Our engineering team is available 24/7 for technical assistance.</p>
-                      <button className="bg-white text-brand-navy px-4 py-2 rounded-lg text-xs font-black uppercase tracking-widest hover:bg-brand-navy hover:text-white transition-all">
-                        Contact Devs
-                      </button>
+                      <p className="text-white/80 text-xs leading-relaxed mb-4">Our engineering team is available for technical assistance.</p>
+                      <Link to="/contact" className="inline-block bg-white text-brand-navy px-4 py-2 rounded-lg text-xs font-black uppercase tracking-widest hover:bg-brand-navy hover:text-white transition-all">
+                        Contact Team
+                      </Link>
                     </div>
                     <Database size={120} className="absolute -bottom-10 -right-10 text-white/10 group-hover:scale-110 transition-transform duration-500" />
                   </div>
@@ -519,24 +817,20 @@ export const AdminDashboard: React.FC = () => {
 
           {activeView === 'media' && (
             <div className="space-y-8 animate-fade-in">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <h1 className="text-3xl font-black text-white">Media Library</h1>
-                  <p className="text-slate-500 mt-2">Upload and manage your brand assets.</p>
+                  <h1 className="text-2xl sm:text-3xl font-black text-white">Media Library</h1>
+                  <p className="text-slate-400 mt-1 text-sm">Upload JPG, PNG, or WebP assets (max 5 MB).</p>
                 </div>
-                <div className="flex gap-4">
-                  <Button onClick={testAPI} variant="outline" className="flex items-center gap-2 border-slate-700 text-slate-400 hover:text-white">
-                    <Activity size={18} />
-                    Test API
-                  </Button>
-                  <input 
-                    type="file" 
-                    ref={fileInputRef} 
-                    className="hidden" 
-                    accept="image/*"
+                <div className="flex flex-wrap gap-3">
+                  <input
+                    type="file"
+                    ref={fileInputRef}
+                    className="hidden"
+                    accept="image/jpeg,image/png,image/webp"
                     onChange={handleFileUpload}
                   />
-                  <Button onClick={() => fileInputRef.current?.click()} className="flex items-center gap-2">
+                  <Button onClick={() => fileInputRef.current?.click()} className="flex items-center gap-2" disabled={isUploading}>
                     {isUploading ? <Loader2 className="animate-spin" size={18} /> : <Upload size={18} />}
                     Upload Image
                   </Button>
@@ -554,20 +848,22 @@ export const AdminDashboard: React.FC = () => {
                       <p className="text-[10px] text-slate-500 mt-1">{file.date}</p>
                     </div>
                     <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-3">
-                      <button 
+                      <button
+                        type="button"
                         onClick={() => {
                           navigator.clipboard.writeText(window.location.origin + file.url);
-                          alert('URL copied to clipboard!');
+                          showNotice('success', 'Media URL copied to clipboard.');
                         }}
                         className="bg-white text-brand-navy px-4 py-2 rounded-lg text-[10px] font-black uppercase tracking-widest hover:bg-brand-blue hover:text-white transition-all"
                       >
                         Copy URL
                       </button>
-                      <button 
+                      <button
+                        type="button"
                         onClick={() => setMediaFiles(mediaFiles.filter((_, i) => i !== idx))}
-                        className="text-rose-500 text-[10px] font-bold uppercase hover:underline"
+                        className="text-rose-400 text-[10px] font-bold uppercase hover:underline"
                       >
-                        Delete
+                        Remove
                       </button>
                     </div>
                   </div>
@@ -584,8 +880,8 @@ export const AdminDashboard: React.FC = () => {
           )}
           {activeView === 'leads' && (
             <div className="space-y-6">
-              <div className="bg-brand-navy rounded-2xl border border-slate-800 overflow-hidden shadow-xl">
-                <table className="w-full text-left">
+              <div className="bg-brand-navy rounded-2xl border border-slate-800 overflow-x-auto shadow-xl">
+                <table className="w-full min-w-[640px] text-left">
                   <thead className="bg-slate-900/50 text-slate-400 text-xs font-bold uppercase tracking-widest border-b border-slate-800">
                     <tr><th className="px-6 py-4">Lead Source</th><th className="px-6 py-4">Type</th><th className="px-6 py-4">Details</th><th className="px-6 py-4">Date</th><th className="px-6 py-4 text-right">Action</th></tr>
                   </thead>
@@ -606,7 +902,14 @@ export const AdminDashboard: React.FC = () => {
                         </td>
                         <td className="px-6 py-5 text-sm text-slate-500">{new Date(lead.created_at).toLocaleDateString()}</td>
                         <td className="px-6 py-5 text-right">
-                          <button onClick={() => handleDelete('lead', lead.id)} className="text-rose-500 p-2 hover:bg-rose-500/10 rounded-lg"><Trash2 size={16} /></button>
+                          <button
+                            type="button"
+                            onClick={() => setPendingDelete({ type: 'lead', leadType: lead.type, id: lead.id, label: `${lead.type}: ${lead.name || lead.email}` })}
+                            className="text-rose-500 p-2 hover:bg-rose-500/10 rounded-lg"
+                            aria-label="Delete enquiry"
+                          >
+                            <Trash2 size={16} />
+                          </button>
                         </td>
                       </tr>
                     ))}
@@ -619,15 +922,15 @@ export const AdminDashboard: React.FC = () => {
           {/* ... Other views (all-posts, create) follow existing pattern ... */}
           {activeView === 'all-posts' && (
             <div className="space-y-6">
-              <div className="flex justify-between items-center">
-                <h1 className="text-2xl font-bold text-white">Post Management</h1>
+              <div className="flex flex-wrap justify-between items-center gap-3">
+                <h1 className="text-xl sm:text-2xl font-bold text-white">Post Management</h1>
                 <Button onClick={() => {
                   setCurrentPost({ title: '', excerpt: '', content: '', author: 'OptiScale Team', category: 'Web Design', image: '', status: 'published', scheduled_at: '', date: new Date().toISOString().split('T')[0] });
                   setActiveView('create');
                 }} className="flex items-center gap-2"><Plus size={18} /> New Article</Button>
               </div>
-              <div className="bg-brand-navy rounded-2xl border border-slate-800 overflow-hidden shadow-xl">
-                <table className="w-full text-left">
+              <div className="bg-brand-navy rounded-2xl border border-slate-800 overflow-x-auto shadow-xl">
+                <table className="w-full min-w-[520px] text-left">
                   <thead className="bg-slate-900/50 text-slate-400 text-xs font-bold uppercase tracking-widest border-b border-slate-800">
                     <tr><th className="px-6 py-4">Title</th><th className="px-6 py-4">Status</th><th className="px-6 py-4">Date</th><th className="px-6 py-4 text-right">Actions</th></tr>
                   </thead>
@@ -643,7 +946,14 @@ export const AdminDashboard: React.FC = () => {
                         <td className="px-6 py-5 text-sm text-slate-500">{post.date}</td>
                         <td className="px-6 py-5 text-right flex justify-end gap-2">
                           <button onClick={() => { setCurrentPost(post); setActiveView('create'); }} className="text-brand-blue p-2 hover:bg-brand-blue/10 rounded-lg"><Edit size={16}/></button>
-                          <button onClick={() => handleDelete('post', post.id)} className="text-rose-500 p-2 hover:bg-rose-500/10 rounded-lg"><Trash2 size={16}/></button>
+                          <button
+                            type="button"
+                            onClick={() => setPendingDelete({ type: 'post', id: post.id || '', label: `post "${post.title}"` })}
+                            className="text-rose-500 p-2 hover:bg-rose-500/10 rounded-lg"
+                            aria-label="Delete post"
+                          >
+                            <Trash2 size={16}/>
+                          </button>
                         </td>
                       </tr>
                     ))}
@@ -655,15 +965,15 @@ export const AdminDashboard: React.FC = () => {
 
           {activeView === 'create' && (
             <div className="space-y-8 animate-fade-in">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <h1 className="text-3xl font-black text-white">{currentPost.id ? 'Edit Article' : 'Craft New Article'}</h1>
-                  <p className="text-slate-500 mt-2">Publish high-performance insights to your audience.</p>
+                  <h1 className="text-2xl sm:text-3xl font-black text-white">{currentPost.id ? 'Edit Article' : 'Craft New Article'}</h1>
+                  <p className="text-slate-400 mt-1 text-sm">Publish high-performance insights to your audience.</p>
                 </div>
-                <div className="flex gap-4">
+                <div className="flex flex-wrap gap-3">
                   <button 
                     onClick={() => setActiveView('all-posts')}
-                    className="px-6 py-3 rounded-xl border border-slate-800 text-slate-400 hover:text-white hover:bg-slate-800 transition-all font-bold text-sm"
+                    className="px-5 py-2.5 rounded-xl border border-slate-800 text-slate-300 hover:text-white hover:bg-slate-800 transition-all font-bold text-sm"
                   >
                     Discard
                   </button>
@@ -782,14 +1092,14 @@ export const AdminDashboard: React.FC = () => {
                       </div>
                       
                       <div className="grid grid-cols-1 gap-3">
-                        <input 
-                          type="file" 
-                          ref={fileInputRef} 
-                          className="hidden" 
-                          accept="image/*"
+                        <input
+                          type="file"
+                          ref={fileInputRef}
+                          className="hidden"
+                          accept="image/jpeg,image/png,image/webp"
                           onChange={handleFileUpload}
                         />
-                        <button 
+                        <button
                           type="button"
                           onClick={() => fileInputRef.current?.click()}
                           className="w-full py-3 rounded-xl border border-slate-800 bg-slate-900/50 text-slate-300 text-xs font-bold flex items-center justify-center gap-2 hover:border-brand-blue hover:text-white transition-all"
@@ -797,21 +1107,21 @@ export const AdminDashboard: React.FC = () => {
                           {isUploading ? <Loader2 className="animate-spin" size={14} /> : <Upload size={14} />}
                           Upload from Computer
                         </button>
-                        
+
                         <div className="relative">
                           <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                             <ExternalLink size={12} className="text-slate-600" />
                           </div>
-                          <input 
+                          <input
                             type="text"
-                            placeholder="Or paste external URL..."
+                            placeholder="Or paste https:// image URL..."
                             className="w-full bg-slate-900/50 border border-slate-800 rounded-xl pl-10 pr-4 py-3 text-xs text-white focus:border-brand-blue outline-none transition-all"
                             value={currentPost.image}
                             onChange={e => setCurrentPost({...currentPost, image: e.target.value})}
                           />
                         </div>
                       </div>
-                      <p className="text-[10px] text-slate-600">Images are saved to /public/uploads/ on the server.</p>
+                      <p className="text-[10px] text-slate-500">JPG, PNG, or WebP up to 5 MB. Stored safely with script execution disabled.</p>
                     </div>
                   </div>
 

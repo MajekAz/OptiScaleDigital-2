@@ -1,6 +1,5 @@
 
 import React, { useEffect, useState } from 'react';
-import DOMPurify from 'dompurify';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Calendar, User, Loader2, Share2, Clock, CheckCircle, Facebook, Linkedin, Twitter, Link2 } from 'lucide-react';
 import { SEO } from '../components/SEO';
@@ -9,6 +8,7 @@ import { Button } from '../components/Button';
 import { NewsletterForm } from '../components/NewsletterForm';
 import { IMAGES } from '../assets';
 
+import DOMPurify from 'dompurify';
 import { BLOG_POSTS } from '../data/blogPosts';
 
 export const BlogPostPage: React.FC = () => {
@@ -48,25 +48,63 @@ export const BlogPostPage: React.FC = () => {
   ];
 
   useEffect(() => {
+    let active = true;
     const fetchPost = async () => {
-      try {
-        const response = await fetch('./api/blog.php');
-        const data: BlogPost[] = await response.json();
-        const foundPost = Array.isArray(data) ? data.find(p => String(p.id) === id) : null;
-        if (foundPost) { 
-          setPost(foundPost); 
-        } else {
-          throw new Error('Post not found');
+      if (!id) {
+        if (active) {
+          setPost(null);
+          setIsLoading(false);
         }
-      } catch (err) {
-        console.warn("Using fallback post data");
-        const foundFallback = BLOG_POSTS.find(p => String(p.id) === id);
-        setPost(foundFallback || BLOG_POSTS[0]);
-      } finally { 
-        setIsLoading(false); 
+        return;
+      }
+
+      setIsLoading(true);
+      setPost(null);
+
+      try {
+        const response = await fetch(`/api/blog.php?id=${encodeURIComponent(id)}`, {
+          cache: 'no-store',
+        });
+
+        // Genuine 404 from PHP API -> article does not exist (never show an unrelated fallback)
+        if (response.status === 404) {
+          if (active) setPost(null);
+          return;
+        }
+
+        const contentType = response.headers.get('content-type') || '';
+        if (!response.ok || !contentType.includes('application/json')) {
+          throw new Error('API unavailable');
+        }
+
+        const data = await response.json();
+        const foundPost = Array.isArray(data)
+          ? data.find((p: BlogPost) => String(p.id) === id) || null
+          : data && typeof data === 'object' && String((data as BlogPost).id) === id
+            ? (data as BlogPost)
+            : null;
+
+        if (active) {
+          setPost(foundPost);
+        }
+      } catch {
+        // Fallback only when PHP API is unreachable (e.g. static dev preview),
+        // and strictly match the requested ID — never show BLOG_POSTS[0] for unknown IDs.
+        if (active) {
+          const foundFallback = BLOG_POSTS.find((p) => String(p.id) === id) || null;
+          setPost(foundFallback);
+        }
+      } finally {
+        if (active) {
+          setIsLoading(false);
+        }
       }
     };
-    if (id) { fetchPost(); }
+
+    fetchPost();
+    return () => {
+      active = false;
+    };
   }, [id]);
 
   if (isLoading) {
@@ -79,9 +117,18 @@ export const BlogPostPage: React.FC = () => {
 
   if (!post) {
     return (
-      <div className="container py-20 text-center">
-        <h1 className="text-h2 mb-4">Post Not Found</h1>
-        <Button onClick={() => navigate('/blog')}>Back to Blog</Button>
+      <div className="w-full bg-white min-h-[70vh] flex items-center justify-center px-4 py-20">
+        <SEO
+          title="Article Not Found | OptiScale Insights"
+          description="The requested article could not be found."
+        />
+        <div className="max-w-md text-center">
+          <h1 className="text-h2 text-brand-navy mb-4">Post Not Found</h1>
+          <p className="text-gray-600 mb-8">
+            The article you are looking for does not exist or is no longer published.
+          </p>
+          <Button onClick={() => navigate('/blog')}>Back to Blog</Button>
+        </div>
       </div>
     );
   }
@@ -94,37 +141,38 @@ export const BlogPostPage: React.FC = () => {
         image={post.image}
       />
 
-      <section className="relative w-full overflow-hidden bg-brand-navy pt-16 lg:pt-20">
+      <section className="relative w-full overflow-hidden bg-brand-navy pt-8 sm:pt-12 lg:pt-16">
         <div className="absolute inset-0 z-0">
           <img 
             src={post.image || IMAGES.blog.heroBg}
             alt={post.title}
-            className="w-full h-full object-cover opacity-40"
+            className="w-full h-full object-cover opacity-35"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-brand-navy/80 via-brand-navy/60 to-brand-navy"></div>
+          <div className="absolute inset-0 bg-gradient-to-b from-brand-navy/85 via-brand-navy/70 to-brand-navy"></div>
         </div>
         
-        <div className="container relative z-10 py-20 lg:py-32">
+        <div className="container relative z-10 py-12 sm:py-16 lg:py-24">
           <div className="article-width text-center">
-            <Link to="/blog" className="inline-flex items-center text-brand-cyan hover:text-white mb-12 transition-colors font-semibold group">
+            <Link to="/blog" className="inline-flex items-center text-brand-cyan hover:text-white mb-8 transition-colors font-semibold group min-h-[44px]">
               <ArrowLeft size={16} className="mr-2 group-hover:-translate-x-1 transition-transform" /> Back to Insights
             </Link>
 
-            <div className="space-y-6">
-              <span className="text-small font-bold uppercase tracking-[0.3em] text-brand-cyan block">
+            <div className="space-y-5">
+              <span className="text-small font-bold uppercase tracking-[0.25em] text-brand-cyan block">
                 {post.category}
               </span>
               <h1 className="text-h1 text-white leading-tight mx-auto text-balance">{post.title}</h1>
-              <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-4 text-gray-300 text-body pt-8 mt-8 border-t border-white/10 max-w-xl mx-auto">
-                <div className="flex items-center gap-2"><User size={18} className="text-brand-cyan" /> <span className="font-semibold text-white">{post.author}</span></div>
-                <div className="flex items-center gap-2"><Calendar size={18} className="text-brand-cyan" /> <span>{post.date}</span></div>
-                <div className="flex items-center gap-2"><Clock size={18} className="text-brand-cyan" /> <span>5 min read</span></div>
+              <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-slate-200 text-sm sm:text-base pt-6 mt-6 border-t border-white/15 max-w-xl mx-auto">
+                <div className="flex items-center gap-2"><User size={18} className="text-brand-cyan shrink-0" /> <span className="font-semibold text-white">{post.author}</span></div>
+                <div className="flex items-center gap-2"><Calendar size={18} className="text-brand-cyan shrink-0" /> <span>{post.date}</span></div>
+                <div className="flex items-center gap-2"><Clock size={18} className="text-brand-cyan shrink-0" /> <span>5 min read</span></div>
                 <button 
+                  type="button"
                   onClick={() => {
                     const shareSection = document.getElementById('share-section');
                     if (shareSection) shareSection.scrollIntoView({ behavior: 'smooth' });
                   }}
-                  className="flex items-center gap-2 text-brand-cyan hover:text-white transition-colors cursor-pointer"
+                  className="flex items-center gap-2 text-brand-cyan hover:text-white transition-colors cursor-pointer min-h-[44px]"
                 >
                   <Share2 size={18} /> <span>Share</span>
                 </button>
@@ -134,10 +182,18 @@ export const BlogPostPage: React.FC = () => {
         </div>
       </section>
 
-      <section className="mt-16 lg:mt-24">
+      <section className="mt-10 sm:mt-16 lg:mt-20">
         <div className="container article-width">
           <article className="prose-custom">
-             <div dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(post.content || post.excerpt, { ADD_ATTR: ['referrerpolicy'] }) }} />
+             <div
+               dangerouslySetInnerHTML={{
+                 __html: DOMPurify.sanitize(post.content || post.excerpt || '', {
+                   USE_PROFILES: { html: true },
+                   FORBID_TAGS: ['script', 'style', 'iframe', 'object', 'embed', 'svg', 'math', 'form', 'input'],
+                   FORBID_ATTR: ['onerror', 'onload', 'onclick', 'onmouseover', 'onfocus'],
+                 }),
+               }}
+             />
           </article>
 
           <div id="share-section" className="mt-16 pt-10 border-t border-gray-100">
@@ -185,11 +241,15 @@ export const BlogPostPage: React.FC = () => {
       </section>
 
       <style>{`
-        .prose-custom { color: #334155; line-height: 1.8; font-size: 1.125rem; }
-        .prose-custom p { margin-bottom: 2rem; }
-        .prose-custom h2 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 2.4rem; font-weight: 700; margin-top: 3.5rem; margin-bottom: 1.5rem; color: #0f172a; line-height: 1.2; }
-        .prose-custom h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.9rem; font-weight: 600; margin-top: 2.5rem; margin-bottom: 1.25rem; color: #0f172a; line-height: 1.2; }
-        @media (max-width: 767px) { .prose-custom h2 { font-size: 1.75rem; } .prose-custom h3 { font-size: 1.5rem; } .prose-custom { font-size: 1rem; } }
+        .prose-custom { color: #334155; line-height: 1.8; font-size: 1.0625rem; overflow-wrap: break-word; word-wrap: break-word; }
+        .prose-custom p { margin-bottom: 1.5rem; }
+        .prose-custom img, .prose-custom video, .prose-custom iframe { max-width: 100%; height: auto; border-radius: 1rem; }
+        .prose-custom table { display: block; width: 100%; overflow-x: auto; border-collapse: collapse; margin: 1.5rem 0; }
+        .prose-custom pre { overflow-x: auto; max-width: 100%; padding: 1rem; border-radius: 0.75rem; background: #0f172a; color: #f8fafc; }
+        .prose-custom code { overflow-wrap: anywhere; }
+        .prose-custom h2 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 700; margin-top: 2.75rem; margin-bottom: 1rem; color: #0f172a; line-height: 1.25; }
+        .prose-custom h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(1.25rem, 2.2vw, 1.75rem); font-weight: 600; margin-top: 2rem; margin-bottom: 0.875rem; color: #0f172a; line-height: 1.3; }
+        @media (max-width: 767px) { .prose-custom { font-size: 1rem; } }
       `}</style>
     </div>
   );

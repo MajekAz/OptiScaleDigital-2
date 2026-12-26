@@ -22,7 +22,7 @@ export const ServiceMarketing: React.FC = () => {
       />
 
       {/* 1. Hero with Service Promise */}
-      <section className="relative py-24 lg:py-48 bg-brand-secondary text-white overflow-hidden">
+      <section className="relative py-14 sm:py-20 lg:py-32 bg-brand-secondary text-white overflow-hidden">
         {/* Background Image with Overlay */}
         <div className="absolute inset-0 z-0">
           <img 
@@ -31,25 +31,25 @@ export const ServiceMarketing: React.FC = () => {
             className="w-full h-full object-cover opacity-20"
             referrerPolicy="no-referrer"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-brand-secondary/90 via-brand-secondary/70 to-brand-secondary"></div>
+          <div className="absolute inset-0 bg-gradient-to-b from-brand-secondary/90 via-brand-secondary/75 to-brand-secondary"></div>
         </div>
 
         <div className="container relative z-10 text-center">
-          <div className="inline-block px-4 py-1.5 rounded-full bg-brand-primary/10 border border-brand-primary/20 text-brand-primary text-xs font-bold uppercase tracking-widest mb-8">
+          <div className="inline-block px-4 py-1.5 rounded-full bg-brand-primary/15 border border-brand-primary/30 text-blue-200 text-xs font-bold uppercase tracking-widest mb-6">
             The Performance Growth Engine
           </div>
-          <h1 className="text-h1 mb-6 max-w-4xl mx-auto leading-tight">
+          <h1 className="text-h1 mb-5 max-w-4xl mx-auto leading-tight">
             Dominate Your <span className="text-brand-primary">Digital Market.</span>
           </h1>
-          <p className="text-2xl font-medium text-white/90 mb-6 max-w-3xl mx-auto">
+          <p className="text-lg sm:text-2xl font-medium text-white/95 mb-5 max-w-3xl mx-auto">
             Data-Driven Strategies. Measurable Revenue Growth.
           </p>
-          <p className="text-lg text-brand-textGrey mb-12 max-w-[65ch] mx-auto leading-relaxed">
+          <p className="text-base sm:text-lg text-slate-200 mb-9 max-w-[65ch] mx-auto leading-relaxed">
             We don't just generate "clicks"—we engineer high-intent marketing architectures that capture attention, build authority, and turn your digital presence into a consistent revenue engine.
           </p>
           <div className="flex justify-center">
-            <Link to="/booking">
-              <Button variant="primary" className="px-12 py-5 text-lg shadow-2xl shadow-brand-primary/20 hover:shadow-brand-primary/40 transition-all">
+            <Link to="/booking" className="w-full sm:w-auto">
+              <Button variant="primary" className="w-full sm:w-auto px-10 py-4 text-base sm:text-lg min-h-[48px] shadow-2xl shadow-brand-primary/20 hover:shadow-brand-primary/40 transition-all">
                 Claim Your Growth Audit
               </Button>
             </Link>
@@ -60,15 +60,15 @@ export const ServiceMarketing: React.FC = () => {
       {/* 2. Problem → Solution Narrative */}
       <section className="py-section bg-white">
         <div className="container max-w-5xl">
-          <div className="grid md:grid-cols-2 gap-20 items-center">
+          <div className="grid md:grid-cols-2 gap-10 lg:gap-16 items-center">
             <div>
               <span className="text-brand-primary font-bold uppercase tracking-widest text-xs">The Problem</span>
-              <h2 className="text-h3 text-brand-secondary mt-2 mb-6 max-w-md">Invisible to Your Ideal Customers.</h2>
+              <h2 className="text-h3 text-brand-secondary mt-2 mb-5 max-w-md">Invisible to Your Ideal Customers.</h2>
               <p className="text-brand-textGrey mb-6 leading-relaxed max-w-[65ch]">
                 Your brand is high-quality, but your digital footprint is silent. You're spending money on ads that generate "clicks" but zero measurable revenue. In the UK market, being second is being last.
               </p>
             </div>
-            <div className="bg-brand-lightGrey p-12 rounded-[2.5rem] border border-brand-primary/20 shadow-xl">
+            <div className="bg-brand-lightGrey p-6 sm:p-10 rounded-3xl sm:rounded-[2.5rem] border border-brand-primary/20 shadow-xl">
               <span className="text-brand-primary font-bold uppercase tracking-widest text-xs">The Scalable Solution</span>
               <h2 className="text-h3 text-brand-secondary mt-2 mb-6 max-w-md">Data-Backed Growth Frameworks.</h2>
               <p className="text-brand-textGrey mb-8 leading-relaxed max-w-[65ch]">
@@ -178,27 +178,27 @@ export const ServiceMarketing: React.FC = () => {
 };
 
 const Deliverable = ({ icon, title, desc }: any) => (
-  <div className="p-10 bg-white rounded-3xl border border-brand-borderGrey hover:border-brand-primary transition-all shadow-sm hover:shadow-xl group">
-    <div className="text-brand-primary mb-6 transition-transform group-hover:scale-110">{React.cloneElement(icon, { size: 36 })}</div>
-    <h4 className="text-xl font-bold mb-3 text-brand-secondary">{title}</h4>
+  <div className="p-6 sm:p-8 lg:p-10 bg-white rounded-3xl border border-brand-borderGrey hover:border-brand-primary transition-all shadow-sm hover:shadow-xl group">
+    <div className="text-brand-primary mb-5 transition-transform group-hover:scale-110">{React.cloneElement(icon, { size: 32 })}</div>
+    <h4 className="text-lg sm:text-xl font-bold mb-3 text-brand-secondary">{title}</h4>
     <p className="text-brand-textGrey text-sm leading-relaxed max-w-[65ch]">{desc}</p>
   </div>
 );
 
 const Step = ({ n, t, d }: any) => (
   <div className="text-center">
-    <div className="text-5xl font-black text-white/10 mb-6">{n}</div>
-    <h4 className="text-xl font-bold mb-3">{t}</h4>
-    <p className="text-sm text-gray-400 leading-relaxed">{d}</p>
+    <div className="text-5xl font-black text-white/15 mb-4">{n}</div>
+    <h4 className="text-xl font-bold mb-2">{t}</h4>
+    <p className="text-sm text-slate-300 leading-relaxed">{d}</p>
   </div>
 );
 
 const Benefit = ({ icon, title, desc }: any) => (
-  <div className="text-center p-8 bg-brand-lightGrey rounded-3xl border border-brand-borderGrey">
-    <div className="w-20 h-20 bg-white rounded-2xl flex items-center justify-center mx-auto mb-8 text-brand-primary shadow-md">
-      {React.cloneElement(icon, { size: 36 })}
+  <div className="text-center p-6 sm:p-8 bg-brand-lightGrey rounded-3xl border border-brand-borderGrey">
+    <div className="w-16 h-16 sm:w-20 sm:h-20 bg-white rounded-2xl flex items-center justify-center mx-auto mb-6 text-brand-primary shadow-md">
+      {React.cloneElement(icon, { size: 32 })}
     </div>
-    <h4 className="text-2xl font-bold mb-3 text-brand-secondary">{title}</h4>
-    <p className="text-brand-textGrey leading-relaxed max-w-[65ch]">{desc}</p>
+    <h4 className="text-xl sm:text-2xl font-bold mb-3 text-brand-secondary">{title}</h4>
+    <p className="text-brand-textGrey leading-relaxed max-w-[65ch] mx-auto">{desc}</p>
   </div>
 );

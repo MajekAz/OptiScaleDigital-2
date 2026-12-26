@@ -23,7 +23,7 @@ export const Services: React.FC = () => {
       />
 
       {/* 1. Hero Section */}
-      <section className="relative py-24 lg:py-40 bg-brand-secondary text-white overflow-hidden">
+      <section className="relative py-14 sm:py-20 lg:py-32 bg-brand-secondary text-white overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img 
             src={IMAGES.services.heroBg} 
@@ -33,21 +33,21 @@ export const Services: React.FC = () => {
           <div className="absolute inset-0 bg-gradient-to-b from-brand-secondary via-brand-secondary/90 to-brand-secondary"></div>
         </div>
         <div className="container relative z-10 text-center">
-          <div className="inline-block px-4 py-1.5 rounded-full bg-brand-primary/10 border border-brand-primary/20 text-brand-primary text-xs font-bold uppercase tracking-widest mb-8">
+          <div className="inline-block px-4 py-1.5 rounded-full bg-brand-primary/15 border border-brand-primary/30 text-blue-200 text-xs font-bold uppercase tracking-widest mb-6">
             Growth Infrastructure for UK Firms
           </div>
-          <h1 className="text-h1 mb-6 max-w-4xl mx-auto">
-            Strategic Solutions. <br /><span className="text-brand-primary">Measurable Growth.</span>
+          <h1 className="text-h1 mb-5 max-w-4xl mx-auto">
+            Strategic Solutions. <br className="hidden sm:block" /><span className="text-brand-primary">Measurable Growth.</span>
           </h1>
-          <p className="text-xl text-brand-textGrey mb-12 max-w-[65ch] mx-auto">
+          <p className="text-base sm:text-xl text-slate-200 mb-9 max-w-[65ch] mx-auto">
             We engineer high-performance digital assets that solve operational bottlenecks and maximize revenue. Our services are built to work in synergy.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link to="/contact" onClick={() => trackLeadGeneration('Get a Proposal', 'Services Hero')}>
-              <Button variant="primary" className="px-10 py-5 text-lg">Get a Proposal</Button>
+          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
+            <Link to="/contact" className="w-full sm:w-auto" onClick={() => trackLeadGeneration('Get a Proposal', 'Services Hero')}>
+              <Button variant="primary" className="w-full sm:w-auto px-8 py-4 text-base sm:text-lg min-h-[48px]">Get a Proposal</Button>
             </Link>
-            <Link to="/booking" onClick={() => trackLeadGeneration('Book a Discovery Call', 'Services Hero')}>
-              <Button variant="outline" className="px-10 py-5 text-lg border-white/20 text-white hover:bg-white/10 hover:border-white">
+            <Link to="/booking" className="w-full sm:w-auto" onClick={() => trackLeadGeneration('Book a Discovery Call', 'Services Hero')}>
+              <Button variant="outline" className="w-full sm:w-auto px-8 py-4 text-base sm:text-lg min-h-[48px] border-white/25 text-white hover:bg-white/10 hover:border-white">
                 Book a Discovery Call
               </Button>
             </Link>
@@ -90,24 +90,24 @@ export const Services: React.FC = () => {
       {/* 3. Website Design Section */}
       <section id="web-design" className="py-section bg-brand-lightGrey">
         <div className="container">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
+          <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
             <div>
               <span className="text-brand-primary font-bold uppercase tracking-widest text-xs">The Friction</span>
-              <h2 className="text-h2 text-brand-secondary mt-2 mb-6 max-w-md">Your Website is Leaking Revenue.</h2>
-              <p className="text-lg text-brand-textGrey mb-8 max-w-[65ch]">
+              <h2 className="text-h2 text-brand-secondary mt-2 mb-5 max-w-md">Your Website is Leaking Revenue.</h2>
+              <p className="text-base sm:text-lg text-brand-textGrey mb-7 max-w-[65ch]">
                 Most business sites are slow, cluttered, and fail to guide visitors toward a conversion. In the UK market, a 1-second delay in page load equals a 7% drop in conversions.
               </p>
-              <div className="space-y-4 mb-10">
+              <div className="space-y-3.5 mb-8">
                 <DeliverableItem text="Custom React & Next.js Development" />
                 <DeliverableItem text="Conversion Rate Optimisation (CRO)" />
                 <DeliverableItem text="Technical SEO Core Architecture" />
                 <DeliverableItem text="Bank-Grade Security & SSL" />
               </div>
-              <Link to="/services/web-design">
-                <Button variant="outline">Learn More About Web Design</Button>
+              <Link to="/services/web-design" className="inline-block w-full sm:w-auto">
+                <Button variant="outline" className="w-full sm:w-auto min-h-[48px]">Learn More About Web Design</Button>
               </Link>
             </div>
-            <div className="grid grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
               <DeliverableCard icon={<Monitor />} title="Blazing Speed" desc="Pages load in <1s." />
               <DeliverableCard icon={<Smartphone />} title="Mobile-First" desc="Native-like UX." />
               <DeliverableCard icon={<Search />} title="Search Ready" desc="Rank higher by default." />
@@ -120,7 +120,7 @@ export const Services: React.FC = () => {
       {/* 4. AI Automation Section */}
       <section id="ai-automation" className="py-section bg-white">
         <div className="container">
-          <div className="grid lg:grid-cols-2 gap-16 items-center flex-row-reverse">
+          <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
             <div className="order-2 lg:order-1">
               <div className="grid grid-cols-1 gap-6">
                 <OpportunityCard 
@@ -202,26 +202,26 @@ export const Services: React.FC = () => {
       {/* 6. Creative Services Section */}
       <section id="creative-services" className="py-section bg-white">
         <div className="container">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
+          <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
             <div className="order-2 lg:order-1">
-              <div className="grid grid-cols-2 gap-6">
-                <div className="p-6 bg-brand-lightGrey rounded-2xl border border-brand-borderGrey">
-                  <Palette className="text-brand-primary mb-4" size={32} />
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+                <div className="p-5 sm:p-6 bg-brand-lightGrey rounded-2xl border border-brand-borderGrey">
+                  <Palette className="text-brand-primary mb-4" size={30} />
                   <h4 className="font-bold text-brand-secondary mb-2">Brand Identity</h4>
                   <p className="text-xs text-brand-textGrey">Logos and full brand kits.</p>
                 </div>
-                <div className="p-6 bg-brand-lightGrey rounded-2xl border border-brand-borderGrey">
-                  <Zap className="text-brand-primary mb-4" size={32} />
+                <div className="p-5 sm:p-6 bg-brand-lightGrey rounded-2xl border border-brand-borderGrey">
+                  <Zap className="text-brand-primary mb-4" size={30} />
                   <h4 className="font-bold text-brand-secondary mb-2">Ad Creative</h4>
                   <p className="text-xs text-brand-textGrey">High-conversion display ads.</p>
                 </div>
-                <div className="p-6 bg-brand-lightGrey rounded-2xl border border-brand-borderGrey">
-                  <Instagram className="text-brand-primary mb-4" size={32} />
+                <div className="p-5 sm:p-6 bg-brand-lightGrey rounded-2xl border border-brand-borderGrey">
+                  <Instagram className="text-brand-primary mb-4" size={30} />
                   <h4 className="font-bold text-brand-secondary mb-2">Social Assets</h4>
                   <p className="text-xs text-brand-textGrey">Engaging posts & banners.</p>
                 </div>
-                <div className="p-6 bg-brand-lightGrey rounded-2xl border border-brand-borderGrey">
-                  <Presentation className="text-brand-primary mb-4" size={32} />
+                <div className="p-5 sm:p-6 bg-brand-lightGrey rounded-2xl border border-brand-borderGrey">
+                  <Presentation className="text-brand-primary mb-4" size={30} />
                   <h4 className="font-bold text-brand-secondary mb-2">Pitch Decks</h4>
                   <p className="text-xs text-brand-textGrey">Investor-ready presentations.</p>
                 </div>
@@ -272,14 +272,14 @@ export const Services: React.FC = () => {
               </div>
             </div>
             <div className="relative">
-              <div className="bg-brand-primary/10 border border-brand-primary/20 p-12 rounded-[3rem] text-center">
+              <div className="bg-brand-primary/10 border border-brand-primary/20 p-6 sm:p-10 lg:p-12 rounded-3xl sm:rounded-[3rem] text-center">
                 <div className="flex justify-center mb-6">
-                  <div className="w-20 h-20 bg-brand-primary rounded-full flex items-center justify-center shadow-xl">
-                    <Target size={40} className="text-white" />
+                  <div className="w-16 h-16 sm:w-20 sm:h-20 bg-brand-primary rounded-full flex items-center justify-center shadow-xl">
+                    <Target size={34} className="text-white" />
                   </div>
                 </div>
-                <h3 className="text-2xl font-bold mb-4">Unified Strategy</h3>
-                <p className="text-brand-textGrey leading-relaxed">
+                <h3 className="text-xl sm:text-2xl font-bold mb-4">Unified Strategy</h3>
+                <p className="text-slate-200 leading-relaxed">
                   Most businesses hire 3 different agencies for these tasks. We provide one unified technical strategy, reducing friction and maximizing ROI.
                 </p>
               </div>
@@ -289,21 +289,21 @@ export const Services: React.FC = () => {
       </section>
 
       {/* 7. Final CTA Section */}
-      <section className="py-24 bg-brand-primary relative overflow-hidden">
+      <section className="py-16 sm:py-24 bg-brand-primary relative overflow-hidden">
         <div className="container relative z-10 text-center">
-          <h2 className="text-h2 text-white mb-8 max-w-2xl mx-auto">Stop Leaving Revenue on the Table.</h2>
-          <p className="text-xl text-white/80 mb-12 max-w-[65ch] mx-auto">
+          <h2 className="text-h2 text-white mb-6 max-w-2xl mx-auto">Stop Leaving Revenue on the Table.</h2>
+          <p className="text-base sm:text-xl text-white/90 mb-9 max-w-[65ch] mx-auto">
             Our discovery calls aren't sales pitches—they're technical audits. Let's find the bottlenecks in your business today.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link to="/contact" onClick={() => trackLeadGeneration('Claim Your Free Audit', 'Services Final CTA')}>
-              <Button variant="secondary" className="px-12 py-5 text-lg">Claim Your Free Audit</Button>
+          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
+            <Link to="/contact" className="w-full sm:w-auto" onClick={() => trackLeadGeneration('Claim Your Free Audit', 'Services Final CTA')}>
+              <Button variant="secondary" className="w-full sm:w-auto px-10 py-4 text-base sm:text-lg min-h-[48px]">Claim Your Free Audit</Button>
             </Link>
-            <Link to="/booking" onClick={() => trackLeadGeneration('Schedule Call', 'Services Final CTA')}>
-              <Button variant="outline" className="px-12 py-5 text-lg border-white text-white hover:bg-white hover:text-brand-primary">Schedule Call</Button>
+            <Link to="/booking" className="w-full sm:w-auto" onClick={() => trackLeadGeneration('Schedule Call', 'Services Final CTA')}>
+              <Button variant="outline" className="w-full sm:w-auto px-10 py-4 text-base sm:text-lg min-h-[48px] border-white text-white hover:bg-white hover:text-brand-primary">Schedule Call</Button>
             </Link>
           </div>
-          <p className="mt-8 text-white/60 text-sm font-medium">
+          <p className="mt-7 text-white/80 text-sm font-medium">
             Join 150+ UK businesses scaling with OptiScale.
           </p>
         </div>

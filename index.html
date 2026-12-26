@@ -9,31 +9,35 @@
     <meta name="title" content="OptiScale Digital | UK Web Design, Marketing & AI Agency" />
     <meta name="description" content="OptiScale Digital helps startups and SMEs dominate their market through conversion-focused websites, strategic marketing, and smart AI automation." />
     
+    <link rel="canonical" href="https://optiscaledigital.co.uk/" />
+
     <!-- Schema.org for Google / WhatsApp -->
     <meta itemprop="name" content="OptiScale Digital | UK Web Design, Marketing & AI Agency">
     <meta itemprop="description" content="OptiScale Digital helps startups and SMEs dominate their market through conversion-focused websites, strategic marketing, and smart AI automation.">
-    <meta itemprop="image" content="https://ais-pre-6oprst6ycem5c452bbz72e-107205014740.europe-west2.run.app/images/logo/company-logo.svg">
+    <meta itemprop="image" content="https://optiscaledigital.co.uk/images/og/optiscale-og-1200x630.png">
 
     <!-- Open Graph / Facebook / LinkedIn / WhatsApp -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://ais-pre-6oprst6ycem5c452bbz72e-107205014740.europe-west2.run.app/">
+    <meta property="og:url" content="https://optiscaledigital.co.uk/">
     <meta property="og:site_name" content="OptiScale Digital">
+    <meta property="og:locale" content="en_GB">
     <meta property="og:title" content="OptiScale Digital | UK Web Design, Marketing & AI Agency">
     <meta property="og:description" content="OptiScale Digital helps startups and SMEs dominate their market through conversion-focused websites, strategic marketing, and smart AI automation.">
-    <meta property="og:image" content="https://ais-pre-6oprst6ycem5c452bbz72e-107205014740.europe-west2.run.app/images/logo/company-logo.svg">
-    <meta property="og:image:secure_url" content="https://ais-pre-6oprst6ycem5c452bbz72e-107205014740.europe-west2.run.app/images/logo/company-logo.svg">
-    <meta property="og:image:type" content="image/svg+xml">
+    <meta property="og:image" content="https://optiscaledigital.co.uk/images/og/optiscale-og-1200x630.png">
+    <meta property="og:image:secure_url" content="https://optiscaledigital.co.uk/images/og/optiscale-og-1200x630.png">
+    <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="OptiScale Digital Logo">
-    <link rel="image_src" href="https://ais-pre-6oprst6ycem5c452bbz72e-107205014740.europe-west2.run.app/images/logo/company-logo.svg">
+    <meta property="og:image:alt" content="OptiScale Digital — Web Design, Marketing & AI Automation">
+    <link rel="image_src" href="https://optiscaledigital.co.uk/images/og/optiscale-og-1200x630.png">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://ais-pre-6oprst6ycem5c452bbz72e-107205014740.europe-west2.run.app/">
+    <meta name="twitter:url" content="https://optiscaledigital.co.uk/">
     <meta name="twitter:title" content="OptiScale Digital | UK Web Design, Marketing & AI Agency">
     <meta name="twitter:description" content="OptiScale Digital helps startups and SMEs dominate their market through conversion-focused websites, strategic marketing, and smart AI automation.">
-    <meta name="twitter:image" content="https://ais-pre-6oprst6ycem5c452bbz72e-107205014740.europe-west2.run.app/images/logo/company-logo.svg">
+    <meta name="twitter:image" content="https://optiscaledigital.co.uk/images/og/optiscale-og-1200x630.png">
+    <meta name="twitter:image:alt" content="OptiScale Digital — Web Design, Marketing & AI Automation">
 
     <!-- Google Consent Mode v2 & Google Tag (gtag.js) -->
     <script>
@@ -89,265 +93,19 @@
         debug_mode: isGaDebug
       });
     </script>
-        <style>
-      #cookie-btn-accept-all,#cookie-btn-reject-non-essential{background:#1648ad!important;color:white!important;box-shadow:none!important;border:1px solid #9fcbff!important;padding:11px 16px!important;font-weight:600!important;flex:1 1 auto;min-width:165px}
-      #cookie-btn-accept-all:hover,#cookie-btn-reject-non-essential:hover{background:#123985!important}
-    </style>
-    <script>
-      (()=>{
-        let loaded=false,previous=null;
-        function sync(){
-          let allowed=false;
-          try{allowed=JSON.parse(localStorage.getItem('optiscale_consent_preferences')||'{}')?.analytics===true}catch(e){}
-          if(allowed===previous)return;previous=allowed;const ids=['%VITE_GA_MEASUREMENT_ID%','G-V4SM3069P2'];
-          ids.forEach(id=>window['ga-disable-'+id]=!allowed);
-          if(!allowed){
-            if(loaded){
-              gtag('consent','update',{analytics_storage:'denied'});
-              document.cookie.split(';').forEach(c=>{
-                const key=c.trim().split('=')[0];
-                if(/^_ga(_[A-Za-z0-9]+)?$/.test(key))for(const scope of ['',';Domain=optiscaledigital.co.uk'])document.cookie=key+'=;Path=/;Max-Age=0;Secure'+scope;
-              });
-            }
-            return;
-          }
-          if(loaded){gtag('consent','update',{analytics_storage:'granted'});return;}
-          loaded=true;
-          if(initialAnalytics==='denied'){
-            for(let i=dataLayer.length-1;i>=0;i--) if(dataLayer[i]?.[0]==='event'||dataLayer[i]?.event)dataLayer.splice(i,1);
-          }
-          gtag('consent','update',{analytics_storage:'granted'});
-          const tag=document.createElement('script');tag.async=true;tag.src='https://www.googletagmanager.com/gtag/js?id='+ids[0];document.head.appendChild(tag);
-        }
-        sync();
-        window.addEventListener('storage',e=>{if(!e.key||e.key==='optiscale_consent_preferences')sync()});
-        document.addEventListener('click',e=>{if(e.target.closest('button'))setTimeout(sync,100)},true);
-      })();
-    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=%VITE_GA_MEASUREMENT_ID%"></script>
 
     <!-- Favicon Configuration -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="apple-touch-icon" href="/favicon.svg">
     <meta name="theme-color" content="#0F172A">
 
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        darkMode: 'class',
-        theme: {
-          extend: {
-            colors: {
-              brand: {
-                primary: '#2563EB',
-                blue: '#2563EB',
-                hover: '#1D4ED8',
-                active: '#1E40AF',
-                secondary: '#0F172A',
-                navy: '#0F172A',
-                accent: '#22C55E',
-                cyan: '#22C55E',
-                white: '#FFFFFF',
-                lightGrey: '#F8FAFC',
-                light: '#F8FAFC',
-                borderGrey: '#E5E7EB',
-                textGrey: '#64748B',
-                darkText: '#1E293B',
-                dark: '#020617',
-              }
-            },
-            fontFamily: {
-              sans: ['Inter', 'system-ui', 'sans-serif'],
-              heading: ['Plus Jakarta Sans', 'sans-serif'],
-            }
-          },
-          container: {
-            center: true,
-            padding: {
-              DEFAULT: '1.5rem',
-              lg: '2rem',
-            },
-            screens: {
-              sm: '640px',
-              md: '768px',
-              lg: '1024px',
-              xl: '1200px',
-            }
-          }
-        }
-      }
-    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    <style>
-      :root {
-        --section-padding-mobile: 4rem; /* py-16 */
-        --section-padding-desktop: 6rem; /* py-24 */
-      }
-
-      body { 
-        font-family: 'Inter', sans-serif; 
-        color: #1E293B;
-      }
-
-      .text-h1 {
-        font-family: 'Plus Jakarta Sans', sans-serif;
-        font-size: 2.75rem;
-        line-height: 1.1;
-        font-weight: 800;
-        letter-spacing: -0.02em;
-      }
-
-      .text-h2 {
-        font-family: 'Plus Jakarta Sans', sans-serif;
-        font-size: 2.25rem;
-        line-height: 1.2;
-        font-weight: 700;
-        letter-spacing: -0.01em;
-      }
-
-      .text-h3 {
-        font-family: 'Plus Jakarta Sans', sans-serif;
-        font-size: 1.75rem;
-        line-height: 1.3;
-        font-weight: 700;
-      }
-
-      @media (min-width: 768px) {
-        .text-h1 { font-size: 4.5rem; }
-        .text-h2 { font-size: 3.5rem; }
-        .text-h3 { font-size: 2.5rem; }
-      }
-
-      .py-section {
-        padding-top: var(--section-padding-mobile);
-        padding-bottom: var(--section-padding-mobile);
-      }
-      @media (min-width: 1024px) {
-        .py-section {
-          padding-top: var(--section-padding-desktop);
-          padding-bottom: var(--section-padding-desktop);
-        }
-      }
-
-      .gradient-text {
-        background: linear-gradient(to right, #2563EB, #22C55E);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-      }
-
-      @keyframes slow-zoom {
-        0% { transform: scale(1.05); }
-        100% { transform: scale(1.15); }
-      }
-      .animate-slow-zoom {
-        animation: slow-zoom 20s ease-in-out infinite alternate;
-      }
-
-      @keyframes fade-in {
-        from { opacity: 0; }
-        to { opacity: 1; }
-      }
-      .animate-fade-in {
-        animation: fade-in 0.5s ease-out forwards;
-      }
-
-      @keyframes fade-in-up {
-        from {
-          opacity: 0;
-          transform: translateY(20px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-      .animate-fade-in-up {
-        animation: fade-in-up 0.6s ease-out forwards;
-      }
-    </style>
-  <script type="importmap">
-{
-  "imports": {
-    "react-router-dom": "https://esm.sh/react-router-dom@^7.13.0",
-    "lucide-react": "https://esm.sh/lucide-react@^0.563.0",
-    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
-    "react/": "https://esm.sh/react@^19.2.4/",
-    "react": "https://esm.sh/react@^19.2.4"
-  }
-}
-</script>
-<link rel="stylesheet" href="/index.css">
-</head>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  </head>
   <body class="bg-brand-lightGrey text-brand-darkText antialiased">
-    <!-- Debug: v1.3 -->
-    <div id="root">
-      <div style="display: flex; justify-content: center; align-items: center; height: 100vh; font-family: sans-serif;">
-        <p>Loading Social Sharing Fixer v1.3...</p>
-      </div>
-    </div>
-    <script>
-      console.log("Index.html script running");
-    </script>
-    <!-- OptiScale storefront navigation -->
-    <style>
-      @media(min-width:768px) and (max-width:1120px){
-        header nav .os-book-row{gap:clamp(5px,calc(9vw - 65px),24px);font-size:13px}
-        header nav .os-book-row a{font-size:clamp(12px,1.4vw,14px);white-space:nowrap}
-      }
-    </style>
-    <script>
-      (() => {
-        function linkBooks(){
-          document.querySelectorAll('header a[href="/contact"], footer a[href="/contact"]').forEach(contact=>{
-            const item=contact.parentElement, row=item.parentElement;
-            if (!row || !item.matches('li,div')) return;
-            let added=row.querySelector(':scope > [data-os-books]');
-            if(!added){
-              added=document.createElement(item.localName);
-              added.dataset.osBooks='true';
-              const link=document.createElement('a');
-              link.href='https://shop.optiscaledigital.co.uk/e-books/';
-              link.textContent='E-book Shop';
-              link.className=contact.closest('footer')?'hover:text-white transition-colors':contact.closest('nav')?'text-sm font-medium transition-colors text-gray-600 hover:text-brand-blue':'text-4xl md:text-5xl font-black py-4 transition-all hover:scale-105 active:scale-95 text-white';
-              added.append(link);
-              row.insertBefore(added,item);
-            }
-            if(added.className!==item.className) added.className=item.className;
-            if(contact.closest('nav') && !row.classList.contains('os-book-row')) row.classList.add('os-book-row');
-          });
-        }
-        const root=document.getElementById('root');
-        if(root){linkBooks();new MutationObserver(linkBooks).observe(root,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});}
-      })();
-    </script>
-<style>
-#os-library{background:radial-gradient(ellipse at 85% 100%,#183b70,transparent 68%),#0f172a;color:white;padding:clamp(42px,6vw,90px) 6%}
-#os-library .os-grid{display:grid;grid-template-columns:1fr 1.65fr;gap:5%;align-items:center;margin:auto;max-width:1152px}
-#os-library h2{font:800 clamp(32px,3.6vw,52px)/1.1 'Plus Jakarta Sans',sans-serif;color:white;letter-spacing:-.04em;margin:16px 0}
-#os-library p{font:400 17px/1.65 Inter,sans-serif;color:#d5e1f4;margin-bottom:26px}
-#os-library small{letter-spacing:.15em;font-size:12px;color:#70e4fa;font-weight:700}
-#os-library .os-all{display:inline-block;padding:13px 19px;background:#7de7f3;color:#081e3d;font-weight:700;border-radius:12px}
-#os-library .os-books{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,32px)}
-#os-library .os-title{font-size:clamp(14px,1.1vw,17px);line-height:1.35;font-weight:700;color:white;display:block}
-#os-library img{width:100%;height:auto;aspect-ratio: .7;object-fit:contain;margin-bottom:18px;filter:drop-shadow(0 14px 13px #02081966)}
-#os-library a:hover{text-decoration:underline}#os-library a:focus-visible{outline:3px solid #89f8fb;outline-offset:5px}
-@media(max-width:850px){#os-library .os-grid{grid-template-columns:1fr;gap:36px}#os-library .os-books{max-width:620px}}
-@media(max-width:520px){#os-library .os-books{grid-template-columns:1fr;gap:18px}#os-library .os-title{display:flex;align-items:center;gap:20px;font-size:17px}#os-library img{width:88px;flex:none;margin:0}}
-</style>
-<template id="os-book-feature"><section id="os-library" aria-labelledby="os-heading"><div class="os-grid"><div><small>OPTISCALE DIGITAL BOOKS</small><h2 id="os-heading">Pick your next practical guide</h2><p>Try your first AI project, build a WordPress website or cook a Nigerian favourite. Browse e-books by Azeez Majekodunmi and download your guide as a PDF.</p><a class="os-all" href="https://shop.optiscaledigital.co.uk/e-books/">Explore all e-books →</a></div><div class="os-books"><a class="os-title" href="https://shop.optiscaledigital.co.uk/product/learn-to-use-ai-from-scratch-in-7-days/"><img loading="lazy" src="https://shop.optiscaledigital.co.uk/wp-content/uploads/2026/12/optiscale-ai-Front-768x1086.jpg" alt="" width="180" height="256"><span>Learn to Use AI from Scratch in 7 Days</span></a><a class="os-title" href="https://shop.optiscaledigital.co.uk/product/mastering-wordpress-a-step-by-step-guide-to-designing-beautiful-websites/"><img loading="lazy" src="https://shop.optiscaledigital.co.uk/wp-content/uploads/2026/12/OSD-WP-2026-cover-768x1102.png" alt="" width="180" height="256"><span>Mastering WordPress</span></a><a class="os-title" href="https://shop.optiscaledigital.co.uk/product/delicious-nigerian-cuisine-50-authentic-recipes-for-restaurants-and-hotels/"><img loading="lazy" src="https://shop.optiscaledigital.co.uk/wp-content/uploads/2026/12/OSD-FOOD-2026-cover-768x1102.png" alt="" width="180" height="256"><span>Delicious Nigerian Cuisine</span></a></div></div></section></template>
-<script>
-(()=>{
- function shelf(){
-  const current=document.getElementById('os-library');
-  if(location.pathname!=='/'){if(current)current.remove();return;}
-  if(current)return;
-  const anchor=Array.from(document.querySelectorAll('main section h2')).find(h=>h.textContent.trim()==='Our Core Scaling Pillars')?.closest('section');
-  if(anchor)anchor.after(document.getElementById('os-book-feature').content.cloneNode(true));
- }
- const host=document.getElementById('root');if(host){shelf();new MutationObserver(shelf).observe(host,{childList:true,subtree:true});}
-})();
-</script>
+    <div id="root"></div>
     <script type="module" src="/index.tsx"></script>
-</body>
+  </body>
 </html>

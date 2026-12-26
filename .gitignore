@@ -27,3 +27,27 @@ dist-ssr
 .env
 .env.*
 !.env.example
+
+# Private server configuration & credentials (keep *.example.php templates)
+api/config.php
+optiscale_config.php
+optiscale-config.php
+*.pem
+*.key
+*.p12
+*.pfx
+*.sqlite
+*.db
+*.sql.gz
+
+# Generated release packages & archives
+releases/
+*.zip
+
+# Temporary / unreferenced build or QA artifacts
+public/assets/aistudio/
+tmp/
+*.tmp
+*.bak
+docs/qa-screenshots/
+

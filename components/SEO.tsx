@@ -10,12 +10,12 @@ interface SEOProps {
 
 export const SEO: React.FC<SEOProps> = ({ title, description, keywords, image }) => {
   const location = useLocation();
-  const baseUrl = window.location.origin; 
+  const baseUrl = 'https://optiscaledigital.co.uk';
   // Ensure no trailing slash for consistency
-  const canonicalUrl = `${baseUrl}${location.pathname === '/' ? '' : location.pathname.replace(/\/$/, '')}`;
-  const defaultImage = `${baseUrl}/images/logo/company-logo.svg`;
+  const canonicalUrl = `${baseUrl}${location.pathname === '/' ? '/' : location.pathname.replace(/\/$/, '')}`;
+  const defaultImage = `${baseUrl}/images/og/optiscale-og-1200x630.png`;
   let ogImage = image || defaultImage;
-  
+
   // Ensure ogImage is an absolute URL
   if (ogImage.startsWith('/')) {
     ogImage = `${baseUrl}${ogImage}`;

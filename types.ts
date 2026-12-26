@@ -25,6 +25,7 @@ export interface BlogPost {
 export interface NavLink {
   label: string;
   path: string;
+  external?: boolean;
   subLinks?: NavLink[];
 }
 

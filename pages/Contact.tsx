@@ -101,28 +101,30 @@ export const Contact: React.FC = () => {
       />
 
       {/* SECTION 1: Hero */}
-      <section className="relative py-24 lg:py-32 bg-brand-navy overflow-hidden">
+      <section className="relative py-14 sm:py-20 lg:py-28 bg-brand-navy overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <img 
-            src={IMAGES.contact.heroBg} 
-            alt="Contact Us Background" 
+          <img
+            src={IMAGES.contact.heroBg}
+            alt=""
+            aria-hidden="true"
+            referrerPolicy="no-referrer"
             className="w-full h-full object-cover opacity-20"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-brand-navy/90 via-brand-navy/80 to-brand-light/10 dark:to-brand-dark/10"></div>
+          <div className="absolute inset-0 bg-gradient-to-b from-brand-navy/90 via-brand-navy/80 to-brand-light/10"></div>
         </div>
-        <div className="container mx-auto px-6 relative z-10 text-center">
-          <h1 className="text-4xl lg:text-6xl font-bold text-white mb-6 tracking-tight max-w-4xl mx-auto">
+        <div className="container relative z-10 text-center">
+          <h1 className="text-h1 text-white mb-4 sm:mb-6 max-w-4xl mx-auto">
             Get in <span className="text-brand-cyan">Touch</span>
           </h1>
-          <p className="text-xl text-gray-200 max-w-[65ch] mx-auto leading-relaxed">
-            Ready to start your project? Let's discuss how we can help your business grow.
+          <p className="text-base sm:text-lg lg:text-xl text-gray-200 max-w-[60ch] mx-auto leading-relaxed">
+            Ready to start your project? Let&apos;s discuss how we can help your business grow.
           </p>
         </div>
       </section>
 
-      <section className="py-20 bg-brand-light dark:bg-brand-dark transition-colors duration-300">
-        <div className="container mx-auto px-6">
-          <div className="grid lg:grid-cols-2 gap-16">
+      <section className="py-section bg-brand-light transition-colors duration-300">
+        <div className="container">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16">
             {/* Contact Info */}
             <div>
               <h2 className="text-2xl font-bold text-brand-navy dark:text-white mb-8">Contact Information</h2>
@@ -142,10 +144,10 @@ export const Contact: React.FC = () => {
                   </div>
                   <div>
                     <h3 className="font-semibold text-gray-900 dark:text-white">Email Us</h3>
-                    <a 
-                      href={`mailto:${COMPANY_EMAIL}`} 
+                    <a
+                      href={`mailto:${COMPANY_EMAIL}`}
                       onClick={() => trackEmail(COMPANY_EMAIL, 'Contact Page')}
-                      className="text-gray-600 dark:text-gray-300 hover:text-brand-blue dark:hover:text-brand-cyan"
+                      className="text-gray-600 hover:text-brand-blue break-all"
                     >
                       {COMPANY_EMAIL}
                     </a>
@@ -170,8 +172,8 @@ export const Contact: React.FC = () => {
             </div>
 
             {/* Form */}
-            <div className="bg-white dark:bg-slate-800 p-8 rounded-2xl shadow-lg transition-colors duration-300">
-              <form onSubmit={handleSubmit} className="space-y-6">
+            <div className="bg-white p-5 sm:p-8 rounded-2xl shadow-lg border border-gray-100">
+              <form onSubmit={handleSubmit} className="space-y-5 sm:space-y-6">
                 {error && (
                   <div className="bg-red-50 text-red-600 p-3 rounded-lg text-sm flex items-center gap-2">
                     <AlertCircle size={16} /> {error}
@@ -179,49 +181,49 @@ export const Contact: React.FC = () => {
                 )}
                 
                 <div>
-                  <label htmlFor="name" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Full Name</label>
-                  <input 
-                    type="text" 
+                  <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1.5">Full Name</label>
+                  <input
+                    type="text"
                     id="name"
                     name="name"
                     required
-                    className="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-slate-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-brand-blue dark:focus:ring-brand-cyan focus:border-transparent outline-none transition-all"
+                    className="w-full px-4 py-3 text-base rounded-lg border border-gray-300 bg-white text-gray-900 focus:ring-2 focus:ring-brand-blue focus:border-transparent outline-none transition-all"
                     placeholder="John Doe"
                     value={formData.name}
                     onChange={handleChange}
                   />
                 </div>
                 <div>
-                  <label htmlFor="email" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Email Address</label>
-                  <input 
-                    type="email" 
+                  <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1.5">Email Address</label>
+                  <input
+                    type="email"
                     id="email"
                     name="email"
                     required
-                    className="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-slate-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-brand-blue dark:focus:ring-brand-cyan focus:border-transparent outline-none transition-all"
+                    className="w-full px-4 py-3 text-base rounded-lg border border-gray-300 bg-white text-gray-900 focus:ring-2 focus:ring-brand-blue focus:border-transparent outline-none transition-all"
                     placeholder="john@company.com"
                     value={formData.email}
                     onChange={handleChange}
                   />
                 </div>
                 <div>
-                  <label htmlFor="phone" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Telephone</label>
-                  <input 
-                    type="tel" 
+                  <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-1.5">Telephone</label>
+                  <input
+                    type="tel"
                     id="phone"
                     name="phone"
-                    className="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-slate-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-brand-blue dark:focus:ring-brand-cyan focus:border-transparent outline-none transition-all"
+                    className="w-full px-4 py-3 text-base rounded-lg border border-gray-300 bg-white text-gray-900 focus:ring-2 focus:ring-brand-blue focus:border-transparent outline-none transition-all"
                     placeholder="+44 7000 000000"
                     value={formData.phone}
                     onChange={handleChange}
                   />
                 </div>
                 <div>
-                  <label htmlFor="service" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Service Interested In</label>
-                  <select 
+                  <label htmlFor="service" className="block text-sm font-medium text-gray-700 mb-1.5">Service Interested In</label>
+                  <select
                     id="service"
                     name="service"
-                    className="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-slate-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-brand-blue dark:focus:ring-brand-cyan focus:border-transparent outline-none transition-all"
+                    className="w-full px-4 py-3 text-base rounded-lg border border-gray-300 bg-white text-gray-900 focus:ring-2 focus:ring-brand-blue focus:border-transparent outline-none transition-all"
                     value={formData.service}
                     onChange={handleChange}
                   >
@@ -232,30 +234,30 @@ export const Contact: React.FC = () => {
                   </select>
                 </div>
                 <div>
-                  <label htmlFor="message" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Message</label>
-                  <textarea 
+                  <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-1.5">Message</label>
+                  <textarea
                     id="message"
                     name="message"
                     required
                     rows={4}
-                    className="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-slate-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-brand-blue dark:focus:ring-brand-cyan focus:border-transparent outline-none transition-all resize-none"
+                    className="w-full px-4 py-3 text-base rounded-lg border border-gray-300 bg-white text-gray-900 focus:ring-2 focus:ring-brand-blue focus:border-transparent outline-none transition-all resize-none"
                     placeholder="Tell us about your project..."
                     value={formData.message}
                     onChange={handleChange}
                   ></textarea>
                 </div>
 
-                <div className="flex items-start gap-2">
-                  <input 
-                    type="checkbox" 
-                    id="consent" 
+                <div className="flex items-start gap-3">
+                  <input
+                    type="checkbox"
+                    id="consent"
                     name="consent"
                     required
-                    className="mt-1 w-4 h-4 text-brand-blue rounded border-gray-300 focus:ring-brand-blue"
+                    className="mt-0.5 w-5 h-5 shrink-0 text-brand-blue rounded border-gray-300 focus:ring-brand-blue"
                     checked={formData.consent}
                     onChange={handleChange}
                   />
-                  <label htmlFor="consent" className="text-xs text-gray-500 dark:text-gray-400">
+                  <label htmlFor="consent" className="text-xs sm:text-sm text-gray-600 leading-relaxed">
                     I agree to OptiScale Digital storing my data for the purpose of this enquiry. See our Privacy Policy for more details.
                   </label>
                 </div>

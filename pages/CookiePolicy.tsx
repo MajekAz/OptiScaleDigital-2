@@ -12,9 +12,9 @@ export const CookiePolicy: React.FC = () => {
         description="Learn how OptiScale Digital uses cookies to improve your website experience and manage your preferences."
       />
 
-      <div className="container mx-auto px-6 max-w-4xl">
-        <div className="bg-white p-8 md:p-12 rounded-2xl shadow-sm border border-gray-100">
-          <h1 className="text-3xl md:text-4xl font-bold text-brand-navy mb-2">Cookie Policy</h1>
+      <div className="container mx-auto px-4 sm:px-6 max-w-4xl">
+        <div className="bg-white p-5 sm:p-8 md:p-12 rounded-2xl shadow-sm border border-gray-100 break-words">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-brand-navy mb-2">Cookie Policy</h1>
           <p className="text-gray-500 mb-8">Last Updated: {new Date().toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}</p>
 
           <div className="prose prose-slate max-w-none text-gray-600">
@@ -36,25 +36,25 @@ export const CookiePolicy: React.FC = () => {
 
             <h2 className="text-xl font-bold text-brand-navy mt-8 mb-4">3. Types of Cookies We Use</h2>
             <div className="overflow-x-auto">
-              <table className="min-w-full text-left text-sm whitespace-nowrap mb-6 border-collapse">
+              <table className="min-w-full text-left text-sm mb-6 border-collapse">
                 <thead>
                   <tr className="border-b border-gray-200 bg-gray-50">
-                    <th className="p-4 font-bold text-brand-navy">Type</th>
-                    <th className="p-4 font-bold text-brand-navy">Description</th>
+                    <th className="p-3 sm:p-4 font-bold text-brand-navy whitespace-nowrap">Type</th>
+                    <th className="p-3 sm:p-4 font-bold text-brand-navy">Description</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr className="border-b border-gray-100">
-                    <td className="p-4 font-semibold">Strictly Necessary</td>
-                    <td className="p-4">Essential for the website to function correctly, maintain security, and store your cookie choices. These cannot be disabled.</td>
+                    <td className="p-3 sm:p-4 font-semibold align-top">Strictly Necessary</td>
+                    <td className="p-3 sm:p-4">Essential for the website to function correctly, maintain security, and store your cookie choices. These cannot be disabled.</td>
                   </tr>
                   <tr className="border-b border-gray-100">
-                    <td className="p-4 font-semibold">Analytics & Performance</td>
-                    <td className="p-4">Help us understand how visitors interact with our website via Google Analytics 4 (anonymised traffic data and page metrics). Only loaded with your consent.</td>
+                    <td className="p-3 sm:p-4 font-semibold align-top">Analytics & Performance</td>
+                    <td className="p-3 sm:p-4">Help us understand how visitors interact with our website via Google Analytics 4 (anonymised traffic data and page metrics). Only loaded with your consent.</td>
                   </tr>
                   <tr className="border-b border-gray-100">
-                    <td className="p-4 font-semibold">Marketing & Advertising</td>
-                    <td className="p-4">Measure marketing campaigns and deliver relevant agency services on Meta/Facebook. Strictly blocked until explicit consent is granted.</td>
+                    <td className="p-3 sm:p-4 font-semibold align-top">Marketing & Advertising</td>
+                    <td className="p-3 sm:p-4">Measure marketing campaigns and deliver relevant agency services on Meta/Facebook. Strictly blocked until explicit consent is granted.</td>
                   </tr>
                 </tbody>
               </table>

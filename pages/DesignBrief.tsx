@@ -122,23 +122,23 @@ export const DesignBrief: React.FC = () => {
   const progress = (step / 4) * 100;
 
   return (
-    <div className="min-h-screen bg-white text-gray-900 py-24 lg:py-32 selection:bg-brand-primary/10">
+    <div className="min-h-screen bg-white text-gray-900 py-12 sm:py-20 lg:py-28 selection:bg-brand-primary/10">
       <SEO 
         title="Design Brief | Start Your Project | OptiScale Digital"
         description="Tell us about your project. Our high-completion design brief helps us align with your brand DNA and goals."
       />
 
       <div className="container max-w-3xl">
-        <div className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-primary/10 text-brand-primary text-xs font-bold uppercase tracking-widest mb-6 border border-brand-primary/20">
+        <div className="text-center mb-8 sm:mb-12">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-primary/10 text-brand-primary text-xs font-bold uppercase tracking-widest mb-5 border border-brand-primary/20">
             <Sparkles size={14} /> Step {step} of 4
           </div>
-          <h1 className="text-4xl lg:text-5xl font-black mb-4 tracking-tighter text-gray-900">The OptiScale Project Brief</h1>
+          <h1 className="text-h2 mb-3 tracking-tighter text-gray-900">The OptiScale Project Brief</h1>
           <p className="text-gray-600 font-light">Structured for high-impact results and 2x faster delivery.</p>
         </div>
 
         {/* Progress Bar */}
-        <div className="w-full h-1.5 bg-gray-100 rounded-full mb-16 overflow-hidden">
+        <div className="w-full h-1.5 bg-gray-100 rounded-full mb-10 sm:mb-14 overflow-hidden">
           <motion.div 
             className="h-full bg-brand-primary"
             initial={{ width: 0 }}
@@ -173,7 +173,7 @@ export const DesignBrief: React.FC = () => {
                           required
                           value={formData.contactName}
                           onChange={handleInputChange}
-                          className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 focus:border-brand-primary focus:ring-1 focus:ring-brand-primary outline-none transition-all text-gray-900 placeholder:text-gray-400"
+                          className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 text-base focus:border-brand-primary focus:ring-1 focus:ring-brand-primary outline-none transition-all text-gray-900 placeholder:text-gray-400"
                         />
                       </div>
                       <div className="space-y-2">
@@ -185,7 +185,7 @@ export const DesignBrief: React.FC = () => {
                           required
                           value={formData.contactEmail}
                           onChange={handleInputChange}
-                          className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 focus:border-brand-primary focus:ring-1 focus:ring-brand-primary outline-none transition-all text-gray-900 placeholder:text-gray-400"
+                          className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 text-base focus:border-brand-primary focus:ring-1 focus:ring-brand-primary outline-none transition-all text-gray-900 placeholder:text-gray-400"
                         />
                       </div>
                       <div className="space-y-2">
@@ -196,7 +196,7 @@ export const DesignBrief: React.FC = () => {
                           placeholder="+44 7000 000000"
                           value={formData.contactPhone}
                           onChange={handleInputChange}
-                          className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 focus:border-brand-primary focus:ring-1 focus:ring-brand-primary outline-none transition-all text-gray-900 placeholder:text-gray-400"
+                          className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 text-base focus:border-brand-primary focus:ring-1 focus:ring-brand-primary outline-none transition-all text-gray-900 placeholder:text-gray-400"
                         />
                       </div>
                     </div>
@@ -208,7 +208,7 @@ export const DesignBrief: React.FC = () => {
                         required
                         value={formData.selectedPackage}
                         onChange={handleInputChange}
-                        className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 focus:border-brand-primary focus:ring-1 focus:ring-brand-primary outline-none transition-all appearance-none text-gray-900"
+                        className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 text-base focus:border-brand-primary focus:ring-1 focus:ring-brand-primary outline-none transition-all text-gray-900"
                       >
                         <option value="" disabled className="bg-white">Select an option...</option>
                         <optgroup label="Creative Services" className="bg-white font-bold">
@@ -239,7 +239,7 @@ export const DesignBrief: React.FC = () => {
                         required
                         value={formData.goal}
                         onChange={handleInputChange}
-                        className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 focus:border-brand-primary focus:ring-1 focus:ring-brand-primary outline-none transition-all h-24 resize-none text-gray-900 placeholder:text-gray-400"
+                        className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 text-base focus:border-brand-primary focus:ring-1 focus:ring-brand-primary outline-none transition-all h-24 resize-none text-gray-900 placeholder:text-gray-400"
                       />
                     </div>
 
@@ -252,7 +252,7 @@ export const DesignBrief: React.FC = () => {
                         required
                         value={formData.projectUrgency}
                         onChange={handleInputChange}
-                        className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 focus:border-brand-primary focus:ring-1 focus:ring-brand-primary outline-none transition-all text-gray-900 placeholder:text-gray-400"
+                        className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 text-base focus:border-brand-primary focus:ring-1 focus:ring-brand-primary outline-none transition-all text-gray-900 placeholder:text-gray-400"
                       />
                     </div>
                   </div>
@@ -274,7 +274,7 @@ export const DesignBrief: React.FC = () => {
                         required
                         value={formData.brand}
                         onChange={handleInputChange}
-                        className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 focus:border-brand-primary focus:ring-1 focus:ring-brand-primary outline-none transition-all text-gray-900 placeholder:text-gray-400"
+                        className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 text-base focus:border-brand-primary focus:ring-1 focus:ring-brand-primary outline-none transition-all text-gray-900 placeholder:text-gray-400"
                       />
                     </div>
 
@@ -282,7 +282,7 @@ export const DesignBrief: React.FC = () => {
                       <label className="text-sm font-bold text-gray-600 uppercase tracking-widest block">Brand Guidelines & Assets</label>
                       <div 
                         onClick={() => fileInputRef.current?.click()}
-                        className="w-full border-2 border-dashed border-gray-200 rounded-[2rem] p-12 text-center hover:border-brand-primary/50 transition-all cursor-pointer bg-gray-50 group"
+                        className="w-full border-2 border-dashed border-gray-200 rounded-3xl p-6 sm:p-10 text-center hover:border-brand-primary/50 transition-all cursor-pointer bg-gray-50 group"
                       >
                         <input 
                           type="file" 
@@ -291,7 +291,7 @@ export const DesignBrief: React.FC = () => {
                           multiple
                           className="hidden" 
                         />
-                        <div className="w-16 h-16 rounded-2xl bg-brand-primary/10 text-brand-primary flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                        <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-brand-primary/10 text-brand-primary flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
                           <Upload size={24} />
                         </div>
                         <p className="font-bold mb-1 text-gray-900">Click to upload assets</p>
@@ -299,12 +299,12 @@ export const DesignBrief: React.FC = () => {
                       </div>
 
                       {files.length > 0 && (
-                        <div className="grid grid-cols-2 gap-3">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                           {files.map((file, index) => (
-                            <div key={index} className="flex items-center justify-between p-3 bg-white rounded-xl border border-gray-200">
-                              <span className="text-xs truncate max-w-[150px] text-gray-900">{file.name}</span>
-                              <button type="button" onClick={() => removeFile(index)} className="text-gray-400 hover:text-red-500">
-                                <X size={14} />
+                            <div key={index} className="flex items-center justify-between gap-2 p-3 bg-white rounded-xl border border-gray-200 min-w-0">
+                              <span className="text-xs truncate text-gray-900 min-w-0">{file.name}</span>
+                              <button type="button" onClick={() => removeFile(index)} aria-label={`Remove ${file.name}`} className="text-gray-400 hover:text-red-500 p-1 shrink-0">
+                                <X size={16} />
                               </button>
                             </div>
                           ))}
@@ -320,7 +320,7 @@ export const DesignBrief: React.FC = () => {
                         placeholder="e.g. No yellow, avoid neon green"
                         value={formData.brandColour}
                         onChange={handleInputChange}
-                        className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 focus:border-brand-primary focus:ring-1 focus:ring-brand-primary outline-none transition-all text-gray-900 placeholder:text-gray-400"
+                        className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 text-base focus:border-brand-primary focus:ring-1 focus:ring-brand-primary outline-none transition-all text-gray-900 placeholder:text-gray-400"
                       />
                       <div className="flex items-center gap-2 text-[10px] text-brand-accent italic">
                         <Info size={10} /> This question saves hours of revision time.
@@ -344,7 +344,7 @@ export const DesignBrief: React.FC = () => {
                         required
                         value={formData.targetAudience}
                         onChange={handleInputChange}
-                        className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 focus:border-brand-primary focus:ring-1 focus:ring-brand-primary outline-none transition-all h-24 resize-none text-gray-900 placeholder:text-gray-400"
+                        className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 text-base focus:border-brand-primary focus:ring-1 focus:ring-brand-primary outline-none transition-all h-24 resize-none text-gray-900 placeholder:text-gray-400"
                       />
                     </div>
 
@@ -357,18 +357,18 @@ export const DesignBrief: React.FC = () => {
                         required
                         value={formData.deadline}
                         onChange={handleInputChange}
-                        className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 focus:border-brand-primary focus:ring-1 focus:ring-brand-primary outline-none transition-all text-gray-900 placeholder:text-gray-400"
+                        className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 text-base focus:border-brand-primary focus:ring-1 focus:ring-brand-primary outline-none transition-all text-gray-900 placeholder:text-gray-400"
                       />
                     </div>
                   </div>
                 )}
 
-                <div className="flex items-center justify-between pt-8 border-t border-gray-100">
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-6 sm:pt-8 border-t border-gray-100">
                   <button 
                     type="button"
                     onClick={prevStep}
                     disabled={step === 1}
-                    className={`flex items-center gap-2 text-sm font-bold transition-all ${step === 1 ? 'opacity-0 pointer-events-none' : 'text-gray-500 hover:text-gray-900'}`}
+                    className={`flex items-center gap-2 text-sm font-bold min-h-[44px] transition-all ${step === 1 ? 'opacity-0 pointer-events-none' : 'text-gray-500 hover:text-gray-900'}`}
                   >
                     <ChevronLeft size={18} /> Previous Step
                   </button>
@@ -378,7 +378,7 @@ export const DesignBrief: React.FC = () => {
                       type="button"
                       onClick={nextStep}
                       variant="primary" 
-                      className="rounded-full px-8 py-3 gap-2 group"
+                      className="rounded-full px-7 py-3 min-h-[48px] gap-2 group"
                     >
                       Next Step <ChevronRight size={18} className="group-hover:translate-x-1 transition-transform" />
                     </Button>
@@ -387,7 +387,7 @@ export const DesignBrief: React.FC = () => {
                       type="submit"
                       variant="primary" 
                       disabled={isSubmitting}
-                      className="rounded-full px-10 py-3 gap-2 shadow-[0_0_30px_rgba(37,99,235,0.3)]"
+                      className="rounded-full px-8 py-3 min-h-[48px] gap-2 shadow-[0_0_30px_rgba(37,99,235,0.3)]"
                     >
                       {isSubmitting ? (
                         <span className="flex items-center gap-2">

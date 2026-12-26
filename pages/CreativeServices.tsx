@@ -83,26 +83,27 @@ export const CreativeServices: React.FC = () => {
       />
 
       {/* Hero Section */}
-      <section className="relative min-h-[90vh] flex items-center bg-brand-secondary text-white py-section overflow-hidden">
+      <section className="relative flex items-center bg-brand-secondary text-white py-14 sm:py-20 lg:py-28 overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <img 
+          <img
             src={IMAGES.services.heroBg}
-            alt="Design Studio Background"
-            className="w-full h-full object-cover scale-105 animate-slow-zoom"
+            alt=""
+            aria-hidden="true"
+            className="w-full h-full object-cover scale-105 animate-slow-zoom opacity-40"
             referrerPolicy="no-referrer"
           />
-          <div className="absolute inset-0 bg-brand-secondary/70"></div>
-          <div className="absolute inset-0 bg-gradient-to-r from-brand-secondary via-brand-secondary/40 to-transparent"></div>
+          <div className="absolute inset-0 bg-brand-secondary/75"></div>
+          <div className="absolute inset-0 bg-gradient-to-r from-brand-secondary via-brand-secondary/50 to-transparent"></div>
           <div className="absolute inset-0 bg-gradient-to-t from-brand-secondary via-transparent to-transparent"></div>
         </div>
-        
+
         <div className="container relative z-10 text-center">
-          <div className="max-w-[1000px] mx-auto">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-primary/10 border border-brand-primary/20 text-brand-primary text-xs font-bold uppercase tracking-widest mb-8">
-              <Sparkles size={14} className="fill-brand-primary" /> New: Professional Creative Suite
-            </div>
-            <h1 className="text-h1 mb-8 max-w-4xl mx-auto leading-tight">
-              High-Impact Design for a <br />
+          <div className="max-w-4xl mx-auto">
+            <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] text-brand-accent mb-4">
+              Professional Creative Suite
+            </p>
+            <h1 className="text-h1 mb-5 sm:mb-6 max-w-4xl mx-auto leading-tight">
+              High-Impact Design for a{' '}
               <span className="gradient-text">Digital-First World.</span>
             </h1>
             <p className="text-xl text-brand-textGrey mb-12 max-w-[65ch] mx-auto leading-relaxed">
@@ -141,13 +142,13 @@ export const CreativeServices: React.FC = () => {
                     referrerPolicy="no-referrer"
                   />
                 </div>
-                <div className="p-10">
-                  <div className="mb-6">
-                    <div className="w-14 h-14 rounded-2xl bg-brand-primary/10 text-brand-primary flex items-center justify-center border border-brand-primary/20">
+                <div className="p-6 sm:p-8 lg:p-10">
+                  <div className="mb-5">
+                    <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-brand-primary/10 text-brand-primary flex items-center justify-center border border-brand-primary/20">
                       {service.icon}
                     </div>
                   </div>
-                  <h3 className="text-2xl font-bold mb-2 group-hover:text-brand-primary transition-colors tracking-tight text-gray-900">{service.title}</h3>
+                  <h3 className="text-xl sm:text-2xl font-bold mb-2 group-hover:text-brand-primary transition-colors tracking-tight text-gray-900">{service.title}</h3>
                   <p className="text-brand-accent font-bold text-sm mb-4 italic">"{service.hook}"</p>
                   <p className="text-gray-600 leading-relaxed font-light text-sm lg:text-base">{service.description}</p>
                 </div>
@@ -219,44 +220,44 @@ export const CreativeServices: React.FC = () => {
         </div>
       </section>
 
-      {/* Sticky Footer Bar */}
-      <div className="fixed bottom-0 left-0 w-full bg-brand-primary py-5 px-8 z-50 shadow-[0_-10px_40px_rgba(37,99,235,0.2)]">
-        <div className="container flex flex-col sm:flex-row items-center justify-between gap-6">
-          <div className="flex items-center gap-4">
-            <div className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center">
+      {/* Bottom CTA Section (in-flow so it never overlaps mobile footer/floating widgets) */}
+      <section className="bg-brand-primary py-12 sm:py-16">
+        <div className="container flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+          <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4">
+            <div className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center shrink-0">
               <Sparkles size={20} className="text-white" />
             </div>
-            <p className="text-white font-bold text-lg lg:text-xl tracking-tight">Ready to start your creative project?</p>
+            <p className="text-white font-bold text-lg sm:text-xl tracking-tight">Ready to start your creative project?</p>
           </div>
-          <div className="flex items-center gap-4 w-full sm:w-auto">
-            <Link 
-              to="/booking" 
-              onClick={() => trackPricingCta('Book a Call', 'Creative Services Sticky Bar')}
-              className="flex-1 sm:flex-none"
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full md:w-auto">
+            <Link
+              to="/booking"
+              onClick={() => trackPricingCta('Book a Call', 'Creative Services CTA')}
+              className="w-full sm:w-auto"
             >
-              <Button variant="secondary" className="w-full sm:w-auto px-8 py-3 rounded-full !bg-white !text-brand-primary hover:!bg-gray-100 shadow-none border-none">Book a Call</Button>
+              <Button variant="secondary" className="w-full sm:w-auto px-7 py-3 !bg-white !text-brand-primary hover:!bg-gray-100 shadow-none border-none min-h-[44px]">Book a Call</Button>
             </Link>
-            <Link 
-              to="/contact" 
-              onClick={() => trackPricingCta('Get a Quote', 'Creative Services Sticky Bar')}
-              className="flex-1 sm:flex-none"
+            <Link
+              to="/contact"
+              onClick={() => trackPricingCta('Get a Quote', 'Creative Services CTA')}
+              className="w-full sm:w-auto"
             >
-              <Button variant="ghost" className="w-full sm:w-auto px-8 py-3 rounded-full text-white hover:bg-white/10 border border-white/30">Get a Quote</Button>
+              <Button variant="outline" className="w-full sm:w-auto px-7 py-3 text-white hover:bg-white/10 hover:text-white border-white/40 min-h-[44px]">Get a Quote</Button>
             </Link>
           </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 };
 
-const ProcessCard: React.FC<{step: string, title: string, description: string, icon: any}> = ({ step, title, description, icon }) => (
-  <div className="relative z-10 bg-gray-50 p-12 rounded-[3rem] border border-gray-100 text-center hover:border-brand-primary/50 transition-all duration-500 group">
-    <div className="text-9xl font-black text-gray-100 absolute -top-10 left-1/2 -translate-x-1/2 group-hover:text-brand-primary/10 transition-colors duration-700">{step}</div>
-    <div className="w-24 h-24 bg-brand-primary/10 rounded-[2rem] mx-auto mb-10 flex items-center justify-center text-brand-primary group-hover:scale-110 group-hover:rotate-6 transition-all duration-500 border border-brand-primary/20">
+const ProcessCard: React.FC<{step: string, title: string, description: string, icon: React.ReactNode}> = ({ step, title, description, icon }) => (
+  <div className="relative z-10 bg-gray-50 p-6 sm:p-10 rounded-2xl sm:rounded-3xl border border-gray-100 text-center hover:border-brand-primary/50 transition-all duration-300 group overflow-hidden">
+    <p className="text-xs font-bold uppercase tracking-widest text-brand-primary mb-4 tabular-nums">Step {step}</p>
+    <div className="w-16 h-16 sm:w-20 sm:h-20 bg-brand-primary/10 rounded-2xl mx-auto mb-6 flex items-center justify-center text-brand-primary group-hover:scale-105 transition-transform duration-300 border border-brand-primary/20">
       {icon}
     </div>
-    <h3 className="text-3xl font-bold mb-6 tracking-tight text-gray-900">{title}</h3>
-    <p className="text-gray-600 leading-relaxed font-light text-lg">{description}</p>
+    <h3 className="text-2xl font-bold mb-3 tracking-tight text-gray-900">{title}</h3>
+    <p className="text-gray-600 leading-relaxed text-sm sm:text-base">{description}</p>
   </div>
 );

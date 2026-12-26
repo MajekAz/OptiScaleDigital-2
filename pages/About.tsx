@@ -20,7 +20,7 @@ export const About: React.FC = () => {
       />
 
       {/* 1. Hero Section */}
-      <section className="relative py-24 lg:py-40 bg-brand-secondary text-white overflow-hidden">
+      <section className="relative py-14 sm:py-20 lg:py-32 bg-brand-secondary text-white overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img 
             src={IMAGES.about.heroBg} 
@@ -32,21 +32,21 @@ export const About: React.FC = () => {
         
         <div className="container relative z-10">
           <div className="max-w-3xl mx-auto text-center">
-            <span className="inline-block px-4 py-1 rounded-full bg-brand-primary/20 border border-brand-primary/30 text-brand-primary text-xs font-bold uppercase tracking-widest mb-6">
+            <span className="inline-block px-4 py-1.5 rounded-full bg-brand-primary/20 border border-brand-primary/30 text-blue-200 text-xs font-bold uppercase tracking-widest mb-5">
               Our Identity
             </span>
-            <h1 className="text-h1 mb-6 max-w-2xl mx-auto">
-              Engineering the <br /><span className="text-brand-primary">Growth Engines</span> of Tomorrow.
+            <h1 className="text-h1 mb-5 max-w-2xl mx-auto">
+              Engineering the <br className="hidden sm:block" /><span className="text-brand-primary">Growth Engines</span> of Tomorrow.
             </h1>
-            <p className="text-xl text-brand-textGrey mb-10 leading-relaxed max-w-[65ch] mx-auto">
+            <p className="text-base sm:text-xl text-slate-200 mb-8 leading-relaxed max-w-[65ch] mx-auto">
               OptiScale Digital helps ambitious UK businesses bridge the gap between manual operations and automated, high-performance scale. We don't just build websites; we build digital assets that yield measurable returns.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link to="/booking" onClick={() => trackLeadGeneration('Book a Strategy Call', 'About Hero')}>
-                <Button variant="primary" className="px-10 py-5">Book a Strategy Call</Button>
+            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
+              <Link to="/booking" className="w-full sm:w-auto" onClick={() => trackLeadGeneration('Book a Strategy Call', 'About Hero')}>
+                <Button variant="primary" className="w-full sm:w-auto px-8 py-4 min-h-[48px]">Book a Strategy Call</Button>
               </Link>
-              <Link to="/services">
-                <Button variant="outline" className="px-10 py-5 border-white/20 text-white hover:bg-white/10 hover:border-white">
+              <Link to="/services" className="w-full sm:w-auto">
+                <Button variant="outline" className="w-full sm:w-auto px-8 py-4 min-h-[48px] border-white/25 text-white hover:bg-white/10 hover:border-white">
                   View Our Services
                 </Button>
               </Link>
@@ -58,19 +58,19 @@ export const About: React.FC = () => {
       {/* 2. Our Story */}
       <section className="py-section bg-white">
         <div className="container">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
+          <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
             <div className="relative">
               <img 
                 src={IMAGES.about.mission} 
                 alt="Strategic planning session" 
-                className="rounded-[2.5rem] shadow-2xl relative z-10"
+                className="w-full h-auto rounded-3xl sm:rounded-[2.5rem] shadow-2xl relative z-10"
               />
-              <div className="absolute -top-6 -left-6 w-32 h-32 bg-brand-accent/10 rounded-full blur-3xl"></div>
+              <div className="absolute -top-6 -left-6 w-32 h-32 bg-brand-accent/10 rounded-full blur-3xl pointer-events-none"></div>
             </div>
             <div>
               <span className="text-brand-primary font-bold uppercase tracking-widest text-xs">The Origin</span>
-              <h2 className="text-h2 text-brand-secondary mt-2 mb-6">Born from a Need for Precision.</h2>
-              <div className="space-y-6 text-brand-textGrey text-lg leading-relaxed max-w-[65ch]">
+              <h2 className="text-h2 text-brand-secondary mt-2 mb-5">Born from a Need for Precision.</h2>
+              <div className="space-y-5 text-brand-textGrey text-base sm:text-lg leading-relaxed max-w-[65ch]">
                 <p>
                   OptiScale Digital was founded in London with a single conviction: most digital agencies focus on aesthetics while ignoring the underlying systems that actually drive business growth.
                 </p>
@@ -89,29 +89,29 @@ export const About: React.FC = () => {
       {/* 3. Mission & Vision */}
       <section className="py-section bg-brand-lightGrey">
         <div className="container">
-          <div className="grid md:grid-cols-2 gap-8">
-            <div className="bg-white p-12 rounded-[2rem] border border-brand-borderGrey shadow-sm">
-              <div className="w-14 h-14 bg-brand-primary/10 rounded-2xl flex items-center justify-center text-brand-primary mb-8">
-                <Target size={32} />
+          <div className="grid md:grid-cols-2 gap-6 sm:gap-8">
+            <div className="bg-white p-6 sm:p-10 rounded-3xl border border-brand-borderGrey shadow-sm">
+              <div className="w-14 h-14 bg-brand-primary/10 rounded-2xl flex items-center justify-center text-brand-primary mb-6">
+                <Target size={30} />
               </div>
-              <h3 className="text-h3 text-brand-secondary mb-4">Our Mission</h3>
+              <h3 className="text-h3 text-brand-secondary mb-3">Our Mission</h3>
               <p className="text-brand-textGrey leading-relaxed max-w-[65ch]">
                 To empower 500+ UK businesses by 2030 with autonomous systems and conversion-focused design, effectively doubling their operational capacity without increasing overhead.
               </p>
             </div>
-            <div className="bg-white p-12 rounded-[2rem] border border-brand-borderGrey shadow-sm">
-              <div className="w-14 h-14 bg-brand-accent/10 rounded-full flex items-center justify-center text-brand-accent mb-8">
-                <Globe size={32} />
+            <div className="bg-white p-6 sm:p-10 rounded-3xl border border-brand-borderGrey shadow-sm">
+              <div className="w-14 h-14 bg-brand-accent/10 rounded-full flex items-center justify-center text-brand-accent mb-6">
+                <Globe size={30} />
               </div>
-              <h3 className="text-h3 text-brand-secondary mb-4">Our Vision</h3>
+              <h3 className="text-h3 text-brand-secondary mb-3">Our Vision</h3>
               <p className="text-brand-textGrey leading-relaxed max-w-[65ch]">
                 To become the premier UK partner for digital transformation—where "OptiScale" becomes synonymous with precision engineering and ethical AI business scaling.
               </p>
             </div>
           </div>
-          <div className="mt-16 text-center">
-            <Link to="/booking" onClick={() => trackLeadGeneration('Start Your Transformation', 'About Mission Section')}>
-              <Button variant="primary" className="px-10 py-5">
+          <div className="mt-10 sm:mt-14 text-center">
+            <Link to="/booking" className="inline-block w-full sm:w-auto" onClick={() => trackLeadGeneration('Start Your Transformation', 'About Mission Section')}>
+              <Button variant="primary" className="w-full sm:w-auto px-8 py-4 min-h-[48px]">
                 Start Your Transformation
               </Button>
             </Link>
@@ -155,20 +155,20 @@ export const About: React.FC = () => {
       <section className="py-section bg-brand-secondary text-white overflow-hidden relative">
         <div className="absolute top-0 right-0 w-64 h-64 bg-brand-primary/5 rounded-full blur-3xl"></div>
         <div className="container relative z-10">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
+          <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
             <div>
-              <h2 className="text-h2 mb-8 max-w-xl">The Strategic Advantage.</h2>
-              <p className="text-lg text-brand-textGrey mb-10 max-w-[65ch]">
-                Most agencies stop at the frontend. We go deep into your operations. By integrating **Systems Thinking** with **AI Intelligence**, we create a compounding effect of growth.
+              <h2 className="text-h2 mb-6 max-w-xl">The Strategic Advantage.</h2>
+              <p className="text-base sm:text-lg text-slate-200 mb-8 max-w-[65ch]">
+                Most agencies stop at the frontend. We go deep into your operations. By integrating <strong className="text-white">Systems Thinking</strong> with <strong className="text-white">AI Intelligence</strong>, we create a compounding effect of growth.
               </p>
-              <ul className="space-y-6">
+              <ul className="space-y-5">
                 <li className="flex gap-4">
                   <div className="shrink-0 w-8 h-8 bg-brand-accent/20 rounded-full flex items-center justify-center text-brand-accent">
                     <CheckCircle2 size={18} />
                   </div>
                   <div>
                     <h4 className="font-bold text-lg">Integrated Systems</h4>
-                    <p className="text-sm text-brand-textGrey">Your website, CRM, and AI agents work as one cohesive unit.</p>
+                    <p className="text-sm text-slate-300">Your website, CRM, and AI agents work as one cohesive unit.</p>
                   </div>
                 </li>
                 <li className="flex gap-4">
@@ -177,20 +177,20 @@ export const About: React.FC = () => {
                   </div>
                   <div>
                     <h4 className="font-bold text-lg">UK Domain Expertise</h4>
-                    <p className="text-sm text-brand-textGrey">We understand the UK legal, compliance, and market nuances perfectly.</p>
+                    <p className="text-sm text-slate-300">We understand the UK legal, compliance, and market nuances perfectly.</p>
                   </div>
                 </li>
               </ul>
             </div>
-            <div className="bg-white/5 p-10 rounded-[3rem] border border-white/10 backdrop-blur-sm">
-               <h3 className="text-2xl font-bold mb-8 flex items-center gap-2">
-                 <HeartHandshake className="text-brand-primary" /> Our Commitment to You
+            <div className="bg-white/5 p-6 sm:p-10 rounded-3xl sm:rounded-[2.5rem] border border-white/10 backdrop-blur-sm">
+               <h3 className="text-xl sm:text-2xl font-bold mb-6 flex items-center gap-2">
+                 <HeartHandshake className="text-brand-primary shrink-0" /> Our Commitment to You
                </h3>
-               <p className="text-brand-textGrey mb-8 leading-relaxed max-w-[65ch]">
+               <p className="text-slate-200 mb-6 leading-relaxed max-w-[65ch]">
                  When you partner with us, you aren't just hiring a service provider. You are investing in a technical partner committed to your long-term success. We treat your data with bank-grade security and your growth as our own.
                </p>
                <div className="flex items-center gap-4 py-4 border-t border-white/10">
-                 <div className="w-12 h-12 bg-brand-primary/20 rounded-xl flex items-center justify-center text-brand-primary">
+                 <div className="w-12 h-12 shrink-0 bg-brand-primary/20 rounded-xl flex items-center justify-center text-brand-primary">
                     <Award size={24} />
                  </div>
                  <p className="font-bold">Award-Nominated Technical Team</p>
@@ -203,19 +203,19 @@ export const About: React.FC = () => {
       {/* 6. Process Overview */}
       <section className="py-section bg-brand-lightGrey">
         <div className="container">
-          <div className="text-center mb-24">
+          <div className="text-center mb-12 sm:mb-16">
             <h2 className="text-h2 text-brand-secondary mb-4">Structured & Repeatable Success</h2>
             <p className="text-brand-textGrey max-w-[65ch] mx-auto">Our 4-step framework for taking you from static to scalable.</p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
             <ProcessCard num="01" title="Discovery" desc="Identifying bottlenecks and growth levers through a 360° digital audit." icon={<Search />} />
             <ProcessCard num="02" title="Strategy" desc="Architecting a bespoke roadmap focused on your unique KPIs." icon={<FileText />} />
             <ProcessStep num="03" title="Execution" desc="Rapid, clean development and integration of AI agents." icon={<Rocket />} />
             <ProcessStep num="04" title="Optimisation" desc="Data-driven refinement to maximize ROI month-over-month." icon={<BarChart3 />} />
           </div>
-          <div className="mt-20 text-center">
-            <Link to="/contact">
-              <Button variant="outline" className="px-10 py-5 border-brand-primary text-brand-primary hover:bg-brand-primary hover:text-white">
+          <div className="mt-12 sm:mt-16 text-center">
+            <Link to="/contact" className="inline-block w-full sm:w-auto">
+              <Button variant="outline" className="w-full sm:w-auto px-8 py-4 min-h-[48px] border-brand-primary text-brand-primary hover:bg-brand-primary hover:text-white">
                 Discuss Your Roadmap
               </Button>
             </Link>
@@ -226,53 +226,53 @@ export const About: React.FC = () => {
       {/* 7. Why Choose OptiScale Section */}
       <section className="py-section bg-white">
         <div className="container">
-          <div className="text-center mb-16">
+          <div className="text-center mb-12 sm:mb-16">
             <h2 className="text-h2 text-brand-secondary mb-4">Why Choose OptiScale?</h2>
             <p className="text-brand-textGrey max-w-[65ch] mx-auto">We deliver high-performance digital infrastructure that outpaces the competition.</p>
           </div>
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="p-10 bg-brand-lightGrey rounded-[2.5rem] border border-brand-borderGrey hover:border-brand-primary transition-all group shadow-sm hover:shadow-xl">
-              <div className="w-14 h-14 bg-brand-primary/10 rounded-2xl flex items-center justify-center text-brand-primary mb-8 group-hover:bg-brand-primary group-hover:text-white transition-all">
-                <Zap size={32} />
+          <div className="grid md:grid-cols-3 gap-6 sm:gap-8">
+            <div className="p-6 sm:p-8 lg:p-10 bg-brand-lightGrey rounded-3xl border border-brand-borderGrey hover:border-brand-primary transition-all group shadow-sm hover:shadow-xl">
+              <div className="w-14 h-14 bg-brand-primary/10 rounded-2xl flex items-center justify-center text-brand-primary mb-6 group-hover:bg-brand-primary group-hover:text-white transition-all">
+                <Zap size={30} />
               </div>
-              <h3 className="text-2xl font-bold text-brand-secondary mb-4">Speed & Performance</h3>
-              <p className="text-brand-textGrey leading-relaxed mb-6">Our React-based architectures ensure your site loads in milliseconds, providing a superior user experience and boosting SEO rankings.</p>
-              <ul className="space-y-3">
+              <h3 className="text-xl sm:text-2xl font-bold text-brand-secondary mb-3">Speed & Performance</h3>
+              <p className="text-brand-textGrey leading-relaxed mb-5">Our React-based architectures ensure your site loads in milliseconds, providing a superior user experience and boosting SEO rankings.</p>
+              <ul className="space-y-2.5">
                 <li className="flex items-center gap-2 text-sm font-medium text-brand-secondary">
-                  <CheckCircle2 size={18} className="text-brand-accent" /> Blazing Fast Load Times
+                  <CheckCircle2 size={18} className="text-brand-accent shrink-0" /> Blazing Fast Load Times
                 </li>
                 <li className="flex items-center gap-2 text-sm font-medium text-brand-secondary">
-                  <CheckCircle2 size={18} className="text-brand-accent" /> Optimized for Core Web Vitals
+                  <CheckCircle2 size={18} className="text-brand-accent shrink-0" /> Optimized for Core Web Vitals
                 </li>
               </ul>
             </div>
-            <div className="p-10 bg-brand-lightGrey rounded-[2.5rem] border border-brand-borderGrey hover:border-brand-primary transition-all group shadow-sm hover:shadow-xl">
-              <div className="w-14 h-14 bg-brand-accent/10 rounded-full flex items-center justify-center text-brand-accent mb-8 group-hover:bg-brand-accent group-hover:text-white transition-all">
-                <Bot size={32} />
+            <div className="p-6 sm:p-8 lg:p-10 bg-brand-lightGrey rounded-3xl border border-brand-borderGrey hover:border-brand-primary transition-all group shadow-sm hover:shadow-xl">
+              <div className="w-14 h-14 bg-brand-accent/10 rounded-full flex items-center justify-center text-brand-accent mb-6 group-hover:bg-brand-accent group-hover:text-white transition-all">
+                <Bot size={30} />
               </div>
-              <h3 className="text-2xl font-bold text-brand-secondary mb-4">AI-First Strategy</h3>
-              <p className="text-brand-textGrey leading-relaxed mb-6">We don't just add AI; we build it into your core operations to automate lead capture, qualification, and customer engagement.</p>
-              <ul className="space-y-3">
+              <h3 className="text-xl sm:text-2xl font-bold text-brand-secondary mb-3">AI-First Strategy</h3>
+              <p className="text-brand-textGrey leading-relaxed mb-5">We don't just add AI; we build it into your core operations to automate lead capture, qualification, and customer engagement.</p>
+              <ul className="space-y-2.5">
                 <li className="flex items-center gap-2 text-sm font-medium text-brand-secondary">
-                  <CheckCircle2 size={18} className="text-brand-accent" /> Custom AI Agents
+                  <CheckCircle2 size={18} className="text-brand-accent shrink-0" /> Custom AI Agents
                 </li>
                 <li className="flex items-center gap-2 text-sm font-medium text-brand-secondary">
-                  <CheckCircle2 size={18} className="text-brand-accent" /> Automated Workflows
+                  <CheckCircle2 size={18} className="text-brand-accent shrink-0" /> Automated Workflows
                 </li>
               </ul>
             </div>
-            <div className="p-10 bg-brand-lightGrey rounded-[2.5rem] border border-brand-borderGrey hover:border-brand-primary transition-all group shadow-sm hover:shadow-xl">
-              <div className="w-14 h-14 bg-brand-primary/10 rounded-2xl flex items-center justify-center text-brand-primary mb-8 group-hover:bg-brand-primary group-hover:text-white transition-all">
-                <TrendingUp size={32} />
+            <div className="p-6 sm:p-8 lg:p-10 bg-brand-lightGrey rounded-3xl border border-brand-borderGrey hover:border-brand-primary transition-all group shadow-sm hover:shadow-xl">
+              <div className="w-14 h-14 bg-brand-primary/10 rounded-2xl flex items-center justify-center text-brand-primary mb-6 group-hover:bg-brand-primary group-hover:text-white transition-all">
+                <TrendingUp size={30} />
               </div>
-              <h3 className="text-2xl font-bold text-brand-secondary mb-4">ROI-Driven Results</h3>
-              <p className="text-brand-textGrey leading-relaxed mb-6">Every project is measured by its impact on your bottom line. We focus on conversion rates and revenue growth, not vanity metrics.</p>
-              <ul className="space-y-3">
+              <h3 className="text-xl sm:text-2xl font-bold text-brand-secondary mb-3">ROI-Driven Results</h3>
+              <p className="text-brand-textGrey leading-relaxed mb-5">Every project is measured by its impact on your bottom line. We focus on conversion rates and revenue growth, not vanity metrics.</p>
+              <ul className="space-y-2.5">
                 <li className="flex items-center gap-2 text-sm font-medium text-brand-secondary">
-                  <CheckCircle2 size={18} className="text-brand-accent" /> Conversion Optimization
+                  <CheckCircle2 size={18} className="text-brand-accent shrink-0" /> Conversion Optimization
                 </li>
                 <li className="flex items-center gap-2 text-sm font-medium text-brand-secondary">
-                  <CheckCircle2 size={18} className="text-brand-accent" /> Measurable Growth
+                  <CheckCircle2 size={18} className="text-brand-accent shrink-0" /> Measurable Growth
                 </li>
               </ul>
             </div>
@@ -281,18 +281,18 @@ export const About: React.FC = () => {
       </section>
 
       {/* 8. CTA Section */}
-      <section className="py-24 bg-brand-primary relative overflow-hidden">
+      <section className="py-16 sm:py-24 bg-brand-primary relative overflow-hidden">
         <div className="container relative z-10 text-center">
-          <h2 className="text-h2 text-white mb-8 max-w-2xl mx-auto">Ready to Scale Your Success?</h2>
-          <p className="text-xl text-white/80 mb-12 max-w-[65ch] mx-auto">
+          <h2 className="text-h2 text-white mb-6 max-w-2xl mx-auto">Ready to Scale Your Success?</h2>
+          <p className="text-base sm:text-xl text-white/90 mb-9 max-w-[65ch] mx-auto">
             Our discovery calls aren't sales pitches. They are deep-dives into your current systems to find hidden revenue.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link to="/booking" onClick={() => trackLeadGeneration('Book Discovery Call', 'About Final CTA')}>
-              <Button variant="secondary" className="px-12 py-5 text-lg">Book Discovery Call</Button>
+          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
+            <Link to="/booking" className="w-full sm:w-auto" onClick={() => trackLeadGeneration('Book Discovery Call', 'About Final CTA')}>
+              <Button variant="secondary" className="w-full sm:w-auto px-10 py-4 text-base sm:text-lg min-h-[48px]">Book Discovery Call</Button>
             </Link>
-            <Link to="/services">
-              <Button variant="outline" className="px-12 py-5 text-lg border-white text-white hover:bg-white hover:text-brand-primary">Explore Solutions</Button>
+            <Link to="/services" className="w-full sm:w-auto">
+              <Button variant="outline" className="w-full sm:w-auto px-10 py-4 text-base sm:text-lg min-h-[48px] border-white text-white hover:bg-white hover:text-brand-primary">Explore Solutions</Button>
             </Link>
           </div>
         </div>

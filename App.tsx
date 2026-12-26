@@ -26,6 +26,8 @@ import { DesignBrief } from './pages/DesignBrief';
 import { BrandAssets } from './pages/BrandAssets';
 import { Portfolio } from './pages/Portfolio';
 import { ClientOnboarding } from './pages/ClientOnboarding';
+import { Careers } from './pages/Careers';
+import { NotFound } from './pages/NotFound';
 
 const App: React.FC = () => {
   return (
@@ -52,12 +54,16 @@ const App: React.FC = () => {
           <Route path="/fix-my-logo" element={<FixLogo />} />
           <Route path="/onboarding" element={<ClientOnboarding />} />
           <Route path="/client-onboarding" element={<ClientOnboarding />} />
+          <Route path="/careers" element={<Careers />} />
           
           {/* Legal & Security Routes */}
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="/terms" element={<Terms />} />
           <Route path="/cookie-policy" element={<CookiePolicy />} />
           <Route path="/data-security" element={<DataSecurity />} />
+
+          {/* 404 Fallback */}
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </Layout>
     </Router>

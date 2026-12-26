@@ -37,7 +37,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
         and centered. We keep the layout wrapper full-width to allow 
         full-width backgrounds, but page content will respect the 1200px limit.
       */}
-      <main className="flex-grow pt-16">
+      <main className="flex-grow pt-16 lg:pt-[72px]">
         {children}
       </main>
       <Footer />

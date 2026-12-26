@@ -116,7 +116,7 @@ export const GDPRBanner: React.FC = () => {
           id="optiscale-cookie-banner"
           aria-label="Cookie consent management"
           role="region"
-          className="fixed bottom-4 left-4 right-4 md:left-6 md:right-auto md:max-w-xl z-[999999] bg-slate-900/95 backdrop-blur-md text-white border border-slate-700/80 rounded-2xl shadow-2xl p-5 md:p-6 transition-all duration-300 animate-in fade-in slide-in-from-bottom-5"
+          className="fixed bottom-3 left-3 right-3 sm:bottom-5 sm:left-5 sm:right-auto sm:max-w-lg z-[140] bg-slate-900/95 backdrop-blur-md text-white border border-slate-700/80 rounded-2xl shadow-2xl p-4 sm:p-5 transition-all duration-300 animate-in"
         >
           <div className="flex items-start gap-3">
             <div className="p-2 bg-brand-blue/20 rounded-xl text-brand-cyan shrink-0 mt-0.5">
@@ -268,7 +268,7 @@ export const GDPRBanner: React.FC = () => {
                   Allows OptiScale Digital to measure visitor traffic, popular pages, and referral sources using Google Analytics 4 with Google Consent Mode v2. All insights are aggregated anonymously to optimize our agency services.
                 </p>
                 <p className="text-[11px] text-slate-400 font-mono">
-                  Provider: Google LLC (_ga, _ga_*, G-V4SM3069P2)
+                  Provider: Google LLC (_ga, _ga_*, G-QFYBNQCTYD)
                 </p>
               </div>
 
@@ -352,7 +352,7 @@ export const GDPRBanner: React.FC = () => {
           onClick={() => setShowPreferences(true)}
           aria-label="Open Cookie Preferences"
           title="Cookie & Privacy Preferences"
-          className="fixed bottom-5 left-5 z-40 bg-slate-900 text-brand-cyan border border-slate-700/80 hover:border-brand-cyan/50 hover:bg-slate-800 p-2.5 rounded-full shadow-lg transition-all duration-300 hover:scale-105 group flex items-center gap-2 text-xs font-medium cursor-pointer"
+          className="fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-40 bg-slate-900 text-brand-cyan border border-slate-700/80 hover:border-brand-cyan/50 hover:bg-slate-800 p-3 rounded-full shadow-lg transition-all duration-200 hover:scale-105 group flex items-center gap-2 text-xs font-medium min-h-[44px] min-w-[44px] justify-center"
         >
           <Cookie className="w-4 h-4 text-brand-cyan group-hover:rotate-12 transition-transform duration-300" />
           <span className="hidden md:inline text-slate-300 group-hover:text-white pr-1">

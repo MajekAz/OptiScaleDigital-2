@@ -36,19 +36,19 @@ export const CaseStudyPage: React.FC = () => {
       />
 
       {/* Hero Section */}
-      <section className="relative py-24 bg-brand-secondary text-white overflow-hidden">
+      <section className="relative py-14 sm:py-20 bg-brand-secondary text-white overflow-hidden">
         <div className="absolute inset-0 opacity-20">
           <img src={study.image} alt="" className="w-full h-full object-cover" />
-          <div className="absolute inset-0 bg-brand-secondary"></div>
+          <div className="absolute inset-0 bg-brand-secondary/80"></div>
         </div>
         <div className="container relative z-10">
-          <Link to="/" className="inline-flex items-center gap-2 text-brand-primary hover:text-white transition-colors mb-8">
+          <Link to="/" className="inline-flex items-center gap-2 text-blue-200 hover:text-white transition-colors mb-6 min-h-[44px]">
             <ArrowLeft size={20} /> Back to Home
           </Link>
           <div className="max-w-3xl">
-            <p className="text-brand-primary font-bold uppercase tracking-widest mb-4">{study.category}</p>
-            <h1 className="text-h2 mb-6">{study.title}</h1>
-            <p className="text-xl text-brand-textGrey leading-relaxed">
+            <p className="text-blue-200 font-bold uppercase tracking-widest text-xs sm:text-sm mb-3">{study.category}</p>
+            <h1 className="text-h2 mb-5">{study.title}</h1>
+            <p className="text-base sm:text-xl text-slate-200 leading-relaxed">
               Client: <span className="text-white font-semibold">{study.client}</span>
             </p>
           </div>
@@ -58,31 +58,31 @@ export const CaseStudyPage: React.FC = () => {
       {/* Main Content */}
       <section className="py-section bg-white">
         <div className="container">
-          <div className="grid lg:grid-cols-3 gap-16">
+          <div className="grid lg:grid-cols-3 gap-10 lg:gap-16">
             {/* Left Column: Results & Stats */}
             <div className="lg:col-span-1">
-              <div className="sticky top-24 space-y-8">
-                <div className="p-8 bg-brand-lightGrey rounded-3xl border border-brand-borderGrey">
-                  <h3 className="text-2xl font-bold text-brand-secondary mb-6 flex items-center gap-2">
-                    <TrendingUp className="text-brand-primary" /> Key Results
+              <div className="lg:sticky lg:top-24 space-y-6 sm:space-y-8">
+                <div className="p-6 sm:p-8 bg-brand-lightGrey rounded-3xl border border-brand-borderGrey">
+                  <h3 className="text-xl sm:text-2xl font-bold text-brand-secondary mb-5 flex items-center gap-2">
+                    <TrendingUp className="text-brand-primary shrink-0" /> Key Results
                   </h3>
-                  <ul className="space-y-6">
+                  <ul className="space-y-4 sm:space-y-6">
                     {study.results.map((result, idx) => (
-                      <li key={idx} className="flex items-start gap-4">
-                        <div className="w-8 h-8 rounded-full bg-brand-accent/10 flex items-center justify-center shrink-0 mt-1">
+                      <li key={idx} className="flex items-start gap-3">
+                        <div className="w-8 h-8 rounded-full bg-brand-accent/10 flex items-center justify-center shrink-0 mt-0.5">
                           <CheckCircle2 size={18} className="text-brand-accent" />
                         </div>
-                        <span className="text-lg font-bold text-brand-secondary">{result}</span>
+                        <span className="text-base sm:text-lg font-bold text-brand-secondary">{result}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
                 
-                <div className="p-8 bg-brand-primary text-white rounded-3xl shadow-xl shadow-brand-primary/20">
-                  <h4 className="text-xl font-bold mb-4">Ready for similar results?</h4>
-                  <p className="text-white/80 mb-8">Book a free strategy call to discuss your growth infrastructure.</p>
+                <div className="p-6 sm:p-8 bg-brand-primary text-white rounded-3xl shadow-xl shadow-brand-primary/20">
+                  <h4 className="text-xl font-bold mb-3">Ready for similar results?</h4>
+                  <p className="text-white/90 mb-6">Book a free strategy call to discuss your growth infrastructure.</p>
                   <Link to="/booking">
-                    <Button variant="secondary" className="w-full">Book Free Audit</Button>
+                    <Button variant="secondary" className="w-full min-h-[48px]">Book Free Audit</Button>
                   </Link>
                 </div>
               </div>
@@ -126,11 +126,11 @@ export const CaseStudyPage: React.FC = () => {
       </section>
 
       {/* CTA Section */}
-      <section className="py-24 bg-brand-lightGrey">
+      <section className="py-16 sm:py-24 bg-brand-lightGrey">
         <div className="container text-center">
-          <h2 className="text-h2 text-brand-secondary mb-8">Want to be our next success story?</h2>
-          <Link to="/booking">
-            <Button variant="primary" className="px-12 py-5 text-lg">Start Your Journey</Button>
+          <h2 className="text-h2 text-brand-secondary mb-6">Want to be our next success story?</h2>
+          <Link to="/booking" className="inline-block w-full sm:w-auto">
+            <Button variant="primary" className="w-full sm:w-auto px-10 py-4 text-base sm:text-lg min-h-[48px]">Start Your Journey</Button>
           </Link>
         </div>
       </section>

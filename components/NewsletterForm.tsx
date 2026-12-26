@@ -66,17 +66,18 @@ export const NewsletterForm: React.FC<NewsletterFormProps> = ({
 
   if (isSuccess) {
     return (
-      <div className={`bg-brand-navy p-10 rounded-[2.5rem] text-center border border-brand-primary/20 shadow-2xl animate-fade-in ${className}`}>
-        <div className="w-20 h-20 bg-brand-accent/10 rounded-full flex items-center justify-center mx-auto mb-6">
-          <CheckCircle size={40} className="text-brand-accent" />
+      <div className={`bg-brand-navy p-6 sm:p-10 rounded-2xl sm:rounded-3xl text-center border border-brand-primary/20 shadow-xl animate-fade-in ${className}`}>
+        <div className="w-16 h-16 bg-brand-accent/15 rounded-full flex items-center justify-center mx-auto mb-5">
+          <CheckCircle size={32} className="text-brand-accent" />
         </div>
-        <h3 className="text-2xl font-bold text-white mb-2">You're In!</h3>
-        <p className="text-gray-400 max-w-md mx-auto">
-          Welcome to the circle. We'll be in touch soon with high-performance insights.
+        <h3 className="text-2xl font-bold text-white mb-2">You&apos;re In!</h3>
+        <p className="text-slate-300 max-w-md mx-auto text-sm sm:text-base">
+          Welcome to the circle. We&apos;ll be in touch soon with high-performance insights.
         </p>
-        <button 
+        <button
+          type="button"
           onClick={() => setIsSuccess(false)}
-          className="mt-8 text-brand-cyan text-sm font-bold uppercase tracking-widest hover:text-white transition-colors"
+          className="mt-6 text-brand-cyan text-sm font-semibold hover:text-white transition-colors min-h-[44px] px-4"
         >
           Subscribe another email
         </button>
@@ -85,71 +86,75 @@ export const NewsletterForm: React.FC<NewsletterFormProps> = ({
   }
 
   return (
-    <div className={`bg-brand-navy/80 backdrop-blur-xl p-10 lg:p-16 rounded-[2.5rem] border border-white/10 shadow-2xl relative overflow-hidden ${className}`}>
+    <div className={`bg-brand-navy p-6 sm:p-10 lg:p-14 rounded-2xl sm:rounded-3xl border border-white/10 shadow-xl relative overflow-hidden ${className}`}>
       {/* Decorative background elements */}
-      <div className="absolute top-0 right-0 w-64 h-64 bg-brand-primary/10 rounded-full blur-3xl -mr-32 -mt-32"></div>
-      <div className="absolute bottom-0 left-0 w-64 h-64 bg-brand-accent/10 rounded-full blur-3xl -ml-32 -mb-32"></div>
+      <div className="absolute top-0 right-0 w-56 h-56 bg-brand-primary/15 rounded-full blur-3xl -mr-28 -mt-28 pointer-events-none"></div>
+      <div className="absolute bottom-0 left-0 w-56 h-56 bg-brand-accent/10 rounded-full blur-3xl -ml-28 -mb-28 pointer-events-none"></div>
 
-      <div className="relative z-10 max-w-3xl mx-auto text-center">
-        <h2 className="text-3xl lg:text-4xl font-bold text-white mb-6">{title}</h2>
-        <p className="text-lg text-gray-400 mb-10 leading-relaxed">
+      <div className="relative z-10 max-w-2xl mx-auto text-center">
+        <h2 className="text-h3 lg:text-4xl font-bold text-white mb-3 sm:mb-4">{title}</h2>
+        <p className="text-sm sm:text-base lg:text-lg text-slate-300 mb-7 sm:mb-8 leading-relaxed">
           {description}
         </p>
 
-        <form onSubmit={handleSubmit} className="flex flex-col gap-4 max-w-xl mx-auto">
+        <form onSubmit={handleSubmit} className="flex flex-col gap-3.5 max-w-xl mx-auto text-left">
           <input type="hidden" name="formType" value="newsletter" />
-          <div className="flex flex-col sm:flex-row gap-4 w-full">
-            <div className="flex-1 relative">
-              <input 
-                type="text" 
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 w-full">
+            <div>
+              <label htmlFor="newsletter-name" className="sr-only">Your Name</label>
+              <input
+                id="newsletter-name"
+                type="text"
                 required
                 placeholder="Your Name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full px-6 py-4 rounded-xl bg-white/5 border border-white/10 text-white outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/50 transition-all"
+                className="w-full px-4 py-3.5 text-base rounded-xl bg-white/10 border border-white/15 text-white placeholder:text-slate-400 outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/50 transition-all"
               />
             </div>
-            <div className="flex-1 relative">
-              <input 
-                type="email" 
+            <div>
+              <label htmlFor="newsletter-email" className="sr-only">Work Email</label>
+              <input
+                id="newsletter-email"
+                type="email"
                 required
                 placeholder="Work Email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full px-6 py-4 rounded-xl bg-white/5 border border-white/10 text-white outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/50 transition-all"
+                className="w-full px-4 py-3.5 text-base rounded-xl bg-white/10 border border-white/15 text-white placeholder:text-slate-400 outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/50 transition-all"
               />
             </div>
           </div>
-          <div className="flex flex-col sm:flex-row gap-4 w-full">
-            <div className="flex-1 relative">
-              <input 
-                type="tel" 
-                placeholder="Telephone"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                className="w-full px-6 py-4 rounded-xl bg-white/5 border border-white/10 text-white outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/50 transition-all"
-              />
-            </div>
+          <div>
+            <label htmlFor="newsletter-phone" className="sr-only">Telephone (optional)</label>
+            <input
+              id="newsletter-phone"
+              type="tel"
+              placeholder="Telephone (optional)"
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+              className="w-full px-4 py-3.5 text-base rounded-xl bg-white/10 border border-white/15 text-white placeholder:text-slate-400 outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/50 transition-all"
+            />
           </div>
-          <Button 
-            type="submit" 
-            variant="primary" 
+          <Button
+            type="submit"
+            variant="primary"
             disabled={isSubmitting}
-            className="w-full sm:w-auto px-12 py-5 whitespace-nowrap group self-center text-lg shadow-xl shadow-brand-primary/20"
+            className="w-full sm:w-auto px-10 py-3.5 mt-1 whitespace-nowrap group self-center text-base min-h-[48px]"
           >
             {isSubmitting ? (
               <Loader2 className="animate-spin" size={20} />
             ) : (
               <>
-                Get Insights <Send size={18} className="ml-2 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+                Get Insights <Send size={18} className="ml-2 group-hover:translate-x-0.5 transition-transform" />
               </>
             )}
           </Button>
         </form>
-        
-        {error && <p className="text-rose-500 text-sm mt-4">{error}</p>}
-        
-        <p className="text-[10px] text-gray-500 mt-6 uppercase tracking-widest font-bold">
+
+        {error && <p role="alert" className="text-rose-400 text-sm mt-4">{error}</p>}
+
+        <p className="text-xs text-slate-400 mt-5">
           No spam. Just engineering-grade growth strategies.
         </p>
       </div>

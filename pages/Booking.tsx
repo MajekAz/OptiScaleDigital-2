@@ -132,7 +132,7 @@ export const Booking: React.FC = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!selectedDate || !selectedTime) {
-      alert("Please select a date and time.");
+      setError("Please select a date and time before confirming.");
       return;
     }
     
@@ -190,41 +190,41 @@ export const Booking: React.FC = () => {
       />
 
       {/* Enhanced Hero */}
-      <section className="relative pt-32 pb-24 bg-brand-navy overflow-hidden">
+      <section className="relative pt-14 pb-16 sm:pt-20 sm:pb-20 lg:pt-24 lg:pb-24 bg-brand-navy overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <img src={IMAGES.contact.heroBg} alt="Booking Background" className="w-full h-full object-cover opacity-10" />
-          <div className="absolute inset-0 bg-gradient-to-b from-brand-navy/95 via-brand-navy/80 to-brand-light/10 dark:to-brand-dark/10"></div>
-          
-          <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-brand-blue/20 rounded-full blur-[120px] animate-pulse"></div>
-          <div className="absolute bottom-1/4 right-1/4 w-64 h-64 bg-brand-cyan/20 rounded-full blur-[80px] animate-pulse delay-700"></div>
+          <img src={IMAGES.contact.heroBg} alt="" aria-hidden="true" referrerPolicy="no-referrer" className="w-full h-full object-cover opacity-15" />
+          <div className="absolute inset-0 bg-gradient-to-b from-brand-navy/95 via-brand-navy/85 to-brand-navy"></div>
+
+          <div className="absolute top-1/4 left-1/4 w-64 sm:w-96 h-64 sm:h-96 bg-brand-blue/20 rounded-full blur-[100px] pointer-events-none"></div>
+          <div className="absolute bottom-1/4 right-1/4 w-48 sm:w-64 h-48 sm:h-64 bg-brand-cyan/15 rounded-full blur-[80px] pointer-events-none"></div>
         </div>
 
-        <div className="container mx-auto px-6 relative z-10">
-          <div className="max-w-4xl mx-auto text-center mb-16">
+        <div className="container relative z-10">
+          <div className="max-w-4xl mx-auto text-center mb-10 sm:mb-14">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
+              transition={{ duration: 0.45 }}
             >
-              <h1 className="text-5xl lg:text-7xl font-bold text-white mb-6 tracking-tight leading-tight">
-                Scale Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-blue to-brand-cyan">Potential</span>
+              <h1 className="text-h1 text-white mb-4 sm:mb-6">
+                Scale Your <span className="gradient-text">Potential</span>
               </h1>
-              <p className="text-xl text-gray-300 max-w-2xl mx-auto mb-10 leading-relaxed">
-                Book a free discovery call to explore how our specialized digital services can accelerate your business growth. 
+              <p className="text-base sm:text-lg lg:text-xl text-slate-300 max-w-2xl mx-auto leading-relaxed">
+                Book a free discovery call to explore how our specialized digital services can accelerate your business growth.
               </p>
             </motion.div>
           </div>
 
           {/* Service Cards as Quick-Select */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             {SERVICES.map((s, idx) => (
               <motion.div
                 key={s.id}
-                initial={{ opacity: 0, y: 30 }}
+                initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: idx * 0.1, duration: 0.5 }}
+                transition={{ delay: idx * 0.08, duration: 0.4 }}
                 onClick={() => handleServiceSelect(s.title)}
-                className="group relative bg-white/5 backdrop-blur-md border border-white/10 p-8 rounded-3xl hover:bg-white/10 hover:border-brand-cyan/50 transition-all duration-300 cursor-pointer"
+                className="group relative bg-white/5 backdrop-blur-md border border-white/10 p-5 sm:p-6 rounded-2xl hover:bg-white/10 hover:border-brand-cyan/50 transition-all duration-200 cursor-pointer"
               >
                 <div className={`w-14 h-14 rounded-2xl bg-white/5 flex items-center justify-center mb-6 ${s.color} group-hover:scale-110 transition-transform`}>
                   <s.icon size={28} />
@@ -243,41 +243,51 @@ export const Booking: React.FC = () => {
       </section>
 
       {/* Booking Tool Section */}
-      <div ref={bookingRef} className="container mx-auto px-6 py-20 -mt-8 relative z-20">
-        <div className="bg-white dark:bg-slate-800 rounded-3xl shadow-2xl overflow-hidden border border-gray-100 dark:border-gray-700 flex flex-col lg:flex-row min-h-[700px]">
-          
+      <div ref={bookingRef} className="container py-10 sm:py-16 lg:py-20 -mt-6 relative z-20">
+        <div className="bg-white rounded-2xl sm:rounded-3xl shadow-xl overflow-hidden border border-gray-200 flex flex-col lg:flex-row">
+
           {/* Left Panel: Calendar & Time */}
-          <div className="lg:w-3/5 p-8 lg:p-12 border-b lg:border-b-0 lg:border-r border-gray-200 dark:border-gray-700">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10">
+          <div className="lg:w-3/5 p-5 sm:p-8 lg:p-10 border-b lg:border-b-0 lg:border-r border-gray-200">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
               <div>
-                <h2 className="text-3xl font-bold text-brand-navy dark:text-white flex items-center gap-3">
-                  <CalendarIcon className="text-brand-blue dark:text-brand-cyan" size={32} /> 
+                <h2 className="text-2xl sm:text-3xl font-bold text-brand-navy flex items-center gap-2.5">
+                  <CalendarIcon className="text-brand-blue shrink-0" size={26} />
                   Discovery Call
                 </h2>
-                <p className="text-gray-500 dark:text-gray-400 mt-1">30 Minutes Discovery Session</p>
+                <p className="text-gray-500 text-sm mt-1">30 Minutes Discovery Session</p>
               </div>
 
               {/* Month Selector */}
-              <div className="flex items-center gap-4 bg-gray-100 dark:bg-slate-700/50 p-2 rounded-2xl">
-                <button onClick={handlePrevMonth} className="p-2 hover:bg-white dark:hover:bg-slate-600 rounded-xl transition-all" type="button shadow-sm">
-                  <ChevronLeft className="text-gray-600 dark:text-gray-300" size={20} />
+              <div className="flex items-center justify-between sm:justify-start gap-2 bg-gray-100 p-1.5 rounded-xl w-full sm:w-auto">
+                <button
+                  onClick={handlePrevMonth}
+                  className="p-2 min-w-[40px] min-h-[40px] flex items-center justify-center hover:bg-white rounded-lg transition-all shadow-sm"
+                  type="button"
+                  aria-label="Previous month"
+                >
+                  <ChevronLeft className="text-gray-700" size={20} />
                 </button>
-                <span className="font-bold text-brand-navy dark:text-white min-w-[140px] text-center">
+                <span className="font-bold text-sm sm:text-base text-brand-navy min-w-[130px] text-center">
                   {currentDate.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}
                 </span>
-                <button onClick={handleNextMonth} className="p-2 hover:bg-white dark:hover:bg-slate-600 rounded-xl transition-all" type="button shadow-sm">
-                  <ChevronRight className="text-gray-600 dark:text-gray-300" size={20} />
+                <button
+                  onClick={handleNextMonth}
+                  className="p-2 min-w-[40px] min-h-[40px] flex items-center justify-center hover:bg-white rounded-lg transition-all shadow-sm"
+                  type="button"
+                  aria-label="Next month"
+                >
+                  <ChevronRight className="text-gray-700" size={20} />
                 </button>
               </div>
             </div>
 
             {/* Calendar Grid */}
             <div className="max-w-md mx-auto lg:mx-0">
-              <div className="grid grid-cols-7 gap-2 mb-6 text-center">
+              <div className="grid grid-cols-7 gap-1 sm:gap-2 mb-4 text-center">
                 {['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].map(d => (
-                  <div key={d} className="text-xs font-bold text-gray-400 uppercase py-2 tracking-widest">{d}</div>
+                  <div key={d} className="text-[11px] sm:text-xs font-bold text-gray-400 uppercase py-1.5">{d}</div>
                 ))}
-                
+
                 {Array.from({ length: startOffset }).map((_, i) => (
                   <div key={`empty-${i}`} />
                 ))}
@@ -294,10 +304,10 @@ export const Booking: React.FC = () => {
                       disabled={disabled}
                       onClick={() => handleDateClick(day)}
                       className={`
-                        h-12 w-12 rounded-2xl flex items-center justify-center text-sm font-bold transition-all duration-300 mx-auto
-                        ${isSelected ? 'bg-brand-blue text-white shadow-xl scale-110' : ''}
-                        ${!disabled && !isSelected ? 'hover:bg-brand-light dark:hover:bg-slate-700 text-brand-navy dark:text-gray-200 hover:shadow-md' : ''}
-                        ${disabled ? 'text-gray-300 dark:text-gray-600 cursor-not-allowed' : ''}
+                        h-10 w-10 sm:h-12 sm:w-12 rounded-xl flex items-center justify-center text-xs sm:text-sm font-bold transition-all duration-200 mx-auto tabular-nums
+                        ${isSelected ? 'bg-brand-blue text-white shadow-md scale-105' : ''}
+                        ${!disabled && !isSelected ? 'hover:bg-brand-light text-brand-navy' : ''}
+                        ${disabled ? 'text-gray-300 cursor-not-allowed' : ''}
                       `}
                     >
                       {day}
@@ -341,8 +351,8 @@ export const Booking: React.FC = () => {
           </div>
 
           {/* Right Panel: Form */}
-          <div className="lg:w-2/5 p-8 lg:p-12 bg-gray-50 dark:bg-slate-900/50">
-            <h2 className="text-2xl font-bold text-brand-navy dark:text-white mb-8">Confirm Details</h2>
+          <div className="lg:w-2/5 p-5 sm:p-8 lg:p-10 bg-gray-50">
+            <h2 className="text-2xl font-bold text-brand-navy mb-6">Confirm Details</h2>
             
             <form onSubmit={handleSubmit} className="space-y-6">
               <input type="hidden" name="formType" value="booking" />
@@ -387,7 +397,7 @@ export const Booking: React.FC = () => {
                     <div className="w-10 h-10 rounded-xl bg-brand-blue/10 flex items-center justify-center">
                       <Mail size={20} />
                     </div>
-                    <span className="text-sm">
+                    <span className="text-sm break-all">
                       {formData.email}
                     </span>
                   </div>
@@ -414,7 +424,7 @@ export const Booking: React.FC = () => {
                       type="text" 
                       id="name"
                       required
-                      className="w-full pl-12 pr-4 py-4 rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-slate-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-brand-blue dark:focus:ring-brand-cyan outline-none transition-all placeholder:text-gray-400"
+                      className="w-full pl-12 pr-4 py-3.5 text-base rounded-xl border border-gray-200 bg-white text-gray-900 focus:ring-2 focus:ring-brand-blue outline-none transition-all placeholder:text-gray-400"
                       placeholder="Enter your full name"
                       value={formData.name}
                       onChange={e => setFormData({...formData, name: e.target.value})}
@@ -423,14 +433,14 @@ export const Booking: React.FC = () => {
                 </div>
 
                 <div>
-                  <label htmlFor="email" className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-2 ml-1">Work Email</label>
+                  <label htmlFor="email" className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5 ml-1">Work Email</label>
                   <div className="relative">
                     <Mail className="absolute left-4 top-3.5 text-gray-400" size={18} />
-                    <input 
-                      type="email" 
+                    <input
+                      type="email"
                       id="email"
                       required
-                      className="w-full pl-12 pr-4 py-4 rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-slate-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-brand-blue dark:focus:ring-brand-cyan outline-none transition-all placeholder:text-gray-400"
+                      className="w-full pl-12 pr-4 py-3.5 text-base rounded-xl border border-gray-200 bg-white text-gray-900 focus:ring-2 focus:ring-brand-blue outline-none transition-all placeholder:text-gray-400"
                       placeholder="email@company.com"
                       value={formData.email}
                       onChange={e => setFormData({...formData, email: e.target.value})}
@@ -439,13 +449,13 @@ export const Booking: React.FC = () => {
                 </div>
 
                 <div>
-                  <label htmlFor="phone" className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-2 ml-1">Telephone</label>
+                  <label htmlFor="phone" className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5 ml-1">Telephone</label>
                   <div className="relative">
                     <Phone className="absolute left-4 top-3.5 text-gray-400" size={18} />
-                    <input 
-                      type="tel" 
+                    <input
+                      type="tel"
                       id="phone"
-                      className="w-full pl-12 pr-4 py-4 rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-slate-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-brand-blue dark:focus:ring-brand-cyan outline-none transition-all placeholder:text-gray-400"
+                      className="w-full pl-12 pr-4 py-3.5 text-base rounded-xl border border-gray-200 bg-white text-gray-900 focus:ring-2 focus:ring-brand-blue outline-none transition-all placeholder:text-gray-400"
                       placeholder="+44 7000 000000"
                       value={formData.phone}
                       onChange={e => setFormData({...formData, phone: e.target.value})}
@@ -454,12 +464,12 @@ export const Booking: React.FC = () => {
                 </div>
 
                 <div>
-                  <label htmlFor="service" className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-2 ml-1">Service Topic</label>
+                  <label htmlFor="service" className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5 ml-1">Service Topic</label>
                   <div className="relative">
                     <MessageSquare className="absolute left-4 top-3.5 text-gray-400" size={18} />
-                    <select 
+                    <select
                       id="service"
-                      className="w-full pl-12 pr-4 py-4 rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-slate-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-brand-blue dark:focus:ring-brand-cyan outline-none transition-all appearance-none"
+                      className="w-full pl-12 pr-4 py-3.5 text-base rounded-xl border border-gray-200 bg-white text-gray-900 focus:ring-2 focus:ring-brand-blue outline-none transition-all appearance-none"
                       value={formData.service}
                       onChange={e => setFormData({...formData, service: e.target.value})}
                     >
@@ -488,12 +498,11 @@ export const Booking: React.FC = () => {
                 </label>
               </div>
 
-              <Button 
-                type="submit" 
-                fullWidth 
-                size="lg"
+              <Button
+                type="submit"
+                fullWidth
                 disabled={!selectedDate || !selectedTime || isSubmitting}
-                className="rounded-2xl py-4 shadow-xl shadow-brand-blue/20"
+                className="rounded-xl py-4 text-base min-h-[48px] shadow-md"
               >
                 {isSubmitting ? (
                   <span className="flex items-center gap-2"><Loader2 className="animate-spin" size={20}/> Processing...</span>

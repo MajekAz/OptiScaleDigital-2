@@ -1,19 +1,49 @@
 <?php
-require_once 'db_connect.php';
+/**
+ * OptiScale Digital V4.0 — Newsletter Subscribe Endpoint
+ * Uses prepared statements, email validation, and rate limiting.
+ */
 
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    send_json(405, ['success' => false, 'message' => 'Method not allowed']);
+require_once __DIR__ . '/db_connect.php';
+
+if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+    optiscale_json(['success' => false, 'message' => 'Method not allowed'], 405);
 }
-rate_limit('form', 10, 900);
 
-$email = text_field(read_json_body(), 'email', 255);
-if (!$email || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
-    send_json(400, ['success' => false, 'message' => 'A valid email is required']);
+$ip = optiscale_client_ip();
+$wait = optiscale_check_rate_limit(
+    $conn,
+    'subscribe_form',
+    $ip,
+    (int)($__optiscaleConfig['form_max_attempts'] ?? 10),
+    (int)($__optiscaleConfig['form_window_seconds'] ?? 600),
+    false,
+    optiscale_rate_limit_retention_seconds($__optiscaleConfig)
+);
+if ($wait > 0) {
+    header('Retry-After: ' . $wait);
+    optiscale_json(['success' => false, 'message' => 'Too many requests. Please try again later.'], 429);
 }
 
-// INSERT IGNORE prevents duplicates
-$stmt = db()->prepare('INSERT IGNORE INTO subscribers (email) VALUES (?)');
-$stmt->bind_param('s', $email);
-$stmt->execute();
+$data  = optiscale_get_json_body(8192);
+$email = strtolower(trim((string)($data['email'] ?? '')));
 
-echo json_encode(['success' => true, 'message' => 'Subscribed']);
+if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 255) {
+    optiscale_json(['success' => false, 'message' => 'A valid email address is required'], 400);
+}
+
+try {
+    $stmt = $conn->prepare('INSERT IGNORE INTO subscribers (email) VALUES (?)');
+    $stmt->bind_param('s', $email);
+    $stmt->execute();
+    $stmt->close();
+
+    optiscale_record_rate_attempt($conn, 'subscribe_form', $ip);
+
+    optiscale_json(['success' => true, 'message' => 'Subscribed'], 201);
+} catch (Throwable $e) {
+    error_log('[OptiScale Subscribe] ' . $e->getMessage());
+    optiscale_json(['success' => false, 'message' => 'Unable to process subscription'], 500);
+} finally {
+    $conn->close();
+}

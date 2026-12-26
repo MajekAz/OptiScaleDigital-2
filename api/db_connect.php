@@ -1,22 +1,24 @@
 <?php
 /**
- * OptiScale Digital - Database Connection
- * Credentials are read by app_config(); see README.md. Do not write them here.
+ * OptiScale Digital V4.0 — Database Connection
+ *
+ * Reads credentials strictly from optiscale_config.php (outside public_html)
+ * or api/config.php. Never exposes connection errors to clients.
  */
-require_once __DIR__ . '/security.php';
-send_api_headers();
+
+require_once __DIR__ . '/bootstrap.php';
 
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
-set_exception_handler(function ($e) {
-    error_log('OptiScale API error: ' . get_class($e) . ' code ' . $e->getCode());
-    send_json(500, ['success' => false, 'message' => 'Server error. Please try again later.']);
-});
 
-function db() {
-    static $conn = null;
-    if ($conn === null) {
-        $conn = new mysqli(app_config('DB_HOST') ?: 'localhost', app_config('DB_USER'), app_config('DB_PASS'), app_config('DB_NAME'));
-        $conn->set_charset('utf8mb4');
-    }
-    return $conn;
+try {
+    $conn = new mysqli(
+        (string)($__optiscaleConfig['db_host'] ?? 'localhost'),
+        (string)($__optiscaleConfig['db_user'] ?? ''),
+        (string)($__optiscaleConfig['db_pass'] ?? ''),
+        (string)($__optiscaleConfig['db_name'] ?? '')
+    );
+    $conn->set_charset('utf8mb4');
+} catch (Throwable $e) {
+    error_log('[OptiScale DB Connect] ' . $e->getMessage());
+    optiscale_json(['success' => false, 'message' => 'Database service temporarily unavailable'], 500);
 }

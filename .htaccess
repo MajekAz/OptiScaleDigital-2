@@ -1,6 +1,57 @@
+# Prevent directory listing on Hostinger Apache/LiteSpeed
+Options -Indexes
+
+# Explicit MIME types for Vite production assets and static media
+<IfModule mod_mime.c>
+  AddType text/css .css
+  AddType application/javascript .js .mjs
+  AddType image/svg+xml .svg
+  AddType image/png .png
+  AddType image/jpeg .jpg .jpeg
+  AddType image/webp .webp
+  AddType image/x-icon .ico
+  AddType application/json .json
+  AddType font/woff .woff
+  AddType font/woff2 .woff2
+  AddType application/xml .xml
+  AddType text/plain .txt
+</IfModule>
+
+# Baseline safe headers compatible with GA4, Meta Pixel, Google Fonts, and Apps Script
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+
+  # Prevent stale HTML so browsers always request current hashed CSS/JS
+  <FilesMatch "\.(html|htm)$">
+    Header set Cache-Control "no-cache, no-store, must-revalidate, max-age=0"
+    Header set Pragma "no-cache"
+    Header set Expires "0"
+  </FilesMatch>
+
+  # Long-term immutable caching for Vite content-hashed assets (index-XXXXXXXX.css/js and chunks)
+  <FilesMatch "-[A-Za-z0-9_-]{8}\.(css|js|mjs|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>
+
+# Compression for faster mobile delivery (if enabled on Hostinger LiteSpeed)
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css application/javascript application/json image/svg+xml application/xml
+</IfModule>
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
+
+  # Never rewrite missing static assets or PHP API endpoints to index.html
+  # (prevents HTML responses with wrong MIME types or broken JSON API handling)
+  RewriteRule ^assets/ - [L]
+  RewriteRule ^images/ - [L]
+  RewriteRule ^uploads/ - [L]
+  RewriteRule ^api/ - [L]
+
+  # SPA history fallback for React Router
   RewriteRule ^index\.html$ - [L]
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d

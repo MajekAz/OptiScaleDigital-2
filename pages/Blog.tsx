@@ -15,39 +15,49 @@ export const Blog: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    let active = true;
     const fetchPosts = async () => {
       try {
-        const response = await fetch('./api/blog.php');
-        const contentType = response.headers.get("content-type");
-        if (!response.ok || (contentType && !contentType.includes("application/json"))) {
-           throw new Error('API unavailable');
+        const response = await fetch('/api/blog.php', { cache: 'no-store' });
+        const contentType = response.headers.get('content-type') || '';
+        if (!response.ok || !contentType.includes('application/json')) {
+          throw new Error('API unavailable');
         }
         const data = await response.json();
-        setPosts(Array.isArray(data) ? data : []);
-      } catch (err) {
-        console.warn("Blog API unavailable, loading fallback data."); 
-        setPosts(BLOG_POSTS);
+        if (active) {
+          setPosts(Array.isArray(data) ? data : []);
+          setError(null);
+        }
+      } catch {
+        if (active) {
+          setPosts(BLOG_POSTS);
+        }
       } finally {
-        setIsLoading(false);
+        if (active) {
+          setIsLoading(false);
+        }
       }
     };
     fetchPosts();
+    return () => {
+      active = false;
+    };
   }, []);
 
   return (
-    <div className="w-full bg-brand-light dark:bg-brand-dark min-h-screen">
+    <div className="w-full bg-brand-lightGrey min-h-screen">
       <SEO 
         title="Insights & Tech News | UK Digital Business Blog"
         description="Latest trends in web design, AI, and marketing for the UK market."
       />
 
-      <section className="relative py-24 lg:py-32 bg-brand-navy overflow-hidden">
+      <section className="relative py-14 sm:py-20 lg:py-28 bg-brand-navy overflow-hidden">
         <div className="absolute inset-0 z-0 opacity-20">
           <img src={IMAGES.blog.heroBg} alt="Blog Background" className="w-full h-full object-cover" />
         </div>
         <div className="container relative z-10 text-center">
-          <h1 className="text-h1 text-white mb-6">Insights & <span className="text-brand-cyan">News</span></h1>
-          <p className="text-lead text-gray-200 max-w-3xl mx-auto">Latest thoughts on technology, design, and business growth.</p>
+          <h1 className="text-h1 text-white mb-4">Insights & <span className="text-brand-cyan">News</span></h1>
+          <p className="text-lead text-slate-200 max-w-3xl mx-auto">Latest thoughts on technology, design, and business growth.</p>
         </div>
       </section>
 
@@ -79,7 +89,7 @@ export const Blog: React.FC = () => {
                         </div>
                      )}
                   </div>
-                  <div className="p-8 flex-grow">
+                  <div className="p-5 sm:p-8 flex-grow">
                     <div className="flex justify-between items-center mb-4">
                       <span className="text-[10px] font-black uppercase tracking-[0.2em] text-brand-blue py-1 px-2 bg-brand-blue/5 rounded">
                         {post.category}

@@ -22,7 +22,7 @@ export const ServiceWebDesign: React.FC = () => {
       />
 
       {/* 1. Hero with Service Promise */}
-      <section className="relative py-24 lg:py-48 bg-brand-secondary text-white overflow-hidden">
+      <section className="relative py-14 sm:py-20 lg:py-32 bg-brand-secondary text-white overflow-hidden">
         {/* Background Image with Overlay */}
         <div className="absolute inset-0 z-0">
           <img 
@@ -31,25 +31,25 @@ export const ServiceWebDesign: React.FC = () => {
             className="w-full h-full object-cover opacity-20"
             referrerPolicy="no-referrer"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-brand-secondary/90 via-brand-secondary/70 to-brand-secondary"></div>
+          <div className="absolute inset-0 bg-gradient-to-b from-brand-secondary/90 via-brand-secondary/75 to-brand-secondary"></div>
         </div>
 
         <div className="container relative z-10 text-center">
-          <div className="inline-block px-4 py-1.5 rounded-full bg-brand-primary/10 border border-brand-primary/20 text-brand-primary text-xs font-bold uppercase tracking-widest mb-8">
+          <div className="inline-block px-4 py-1.5 rounded-full bg-brand-primary/15 border border-brand-primary/30 text-blue-200 text-xs font-bold uppercase tracking-widest mb-6">
             The Digital Flagship Store
           </div>
-          <h1 className="text-h1 mb-6 max-w-4xl mx-auto leading-tight">
+          <h1 className="text-h1 mb-5 max-w-4xl mx-auto leading-tight">
             Engineering <span className="text-brand-primary">Digital Dominance.</span>
           </h1>
-          <p className="text-2xl font-medium text-white/90 mb-6 max-w-3xl mx-auto">
+          <p className="text-lg sm:text-2xl font-medium text-white/95 mb-5 max-w-3xl mx-auto">
             High-Performance Websites for High-Growth Brands.
           </p>
-          <p className="text-lg text-brand-textGrey mb-12 max-w-[65ch] mx-auto leading-relaxed">
+          <p className="text-base sm:text-lg text-slate-200 mb-9 max-w-[65ch] mx-auto leading-relaxed">
             We don't just build websites; we engineer scalable digital assets that capture market share, secure your data, and turn browsers into lifelong clients.
           </p>
           <div className="flex justify-center">
-            <Link to="/booking">
-              <Button variant="primary" className="px-12 py-5 text-lg shadow-2xl shadow-brand-primary/20 hover:shadow-brand-primary/40 transition-all">
+            <Link to="/booking" className="w-full sm:w-auto">
+              <Button variant="primary" className="w-full sm:w-auto px-10 py-4 text-base sm:text-lg min-h-[48px] shadow-2xl shadow-brand-primary/20 hover:shadow-brand-primary/40 transition-all">
                 Start Your Digital Evolution
               </Button>
             </Link>
@@ -60,7 +60,7 @@ export const ServiceWebDesign: React.FC = () => {
       {/* 2. Problem → Solution Narrative */}
       <section className="py-section bg-white">
         <div className="container max-w-5xl">
-          <div className="grid md:grid-cols-2 gap-20 items-center">
+          <div className="grid md:grid-cols-2 gap-10 lg:gap-16 items-center">
             <div>
               <span className="text-brand-primary font-bold uppercase tracking-widest text-xs">The Friction</span>
               <h2 className="text-h3 text-brand-secondary mt-2 mb-6 max-w-md">Your Website is Leaking Revenue.</h2>
@@ -79,7 +79,7 @@ export const ServiceWebDesign: React.FC = () => {
                 </li>
               </ul>
             </div>
-            <div className="bg-brand-lightGrey p-12 rounded-[2.5rem] border border-brand-primary/20 shadow-xl">
+            <div className="bg-brand-lightGrey p-6 sm:p-10 rounded-3xl sm:rounded-[2.5rem] border border-brand-primary/20 shadow-xl">
               <span className="text-brand-accent font-bold uppercase tracking-widest text-xs">The Growth Engine</span>
               <h2 className="text-h3 text-brand-secondary mt-2 mb-6 max-w-md">OptiScale Performance Architecture.</h2>
               <p className="text-brand-textGrey mb-8 leading-relaxed max-w-[65ch]">
@@ -155,39 +155,39 @@ export const ServiceWebDesign: React.FC = () => {
 
           <div className="grid lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
             {/* WordPress Card */}
-            <div className="p-10 bg-brand-lightGrey rounded-[2.5rem] border border-brand-borderGrey hover:border-brand-primary hover:-translate-y-1 hover:shadow-xl transition-all duration-300 flex flex-col">
-              <div className="w-16 h-16 bg-white rounded-2xl flex items-center justify-center text-brand-primary shadow-sm mb-8">
-                <Globe size={32} />
+            <div className="p-6 sm:p-10 bg-brand-lightGrey rounded-3xl sm:rounded-[2.5rem] border border-brand-borderGrey hover:border-brand-primary hover:-translate-y-1 hover:shadow-xl transition-all duration-300 flex flex-col">
+              <div className="w-16 h-16 bg-white rounded-2xl flex items-center justify-center text-brand-primary shadow-sm mb-6">
+                <Globe size={30} />
               </div>
-              <h3 className="text-3xl font-bold text-brand-secondary mb-4">High-Performance WordPress</h3>
-              <p className="text-brand-textGrey mb-8 leading-relaxed">
+              <h3 className="text-2xl sm:text-3xl font-bold text-brand-secondary mb-4">High-Performance WordPress</h3>
+              <p className="text-brand-textGrey mb-6 leading-relaxed">
                 Perfect for marketing sites and SMEs who need a powerful, scalable presence with a familiar interface.
               </p>
-              <ul className="space-y-4 mb-10 flex-grow">
+              <ul className="space-y-3.5 mb-8 flex-grow">
                 <li className="flex items-center gap-3 text-brand-secondary font-medium">
-                  <CheckCircle2 size={20} className="text-brand-accent" /> Easy Content Management
+                  <CheckCircle2 size={20} className="text-brand-accent shrink-0" /> Easy Content Management
                 </li>
                 <li className="flex items-center gap-3 text-brand-secondary font-medium">
-                  <CheckCircle2 size={20} className="text-brand-accent" /> SEO-Optimized Architecture
+                  <CheckCircle2 size={20} className="text-brand-accent shrink-0" /> SEO-Optimized Architecture
                 </li>
                 <li className="flex items-center gap-3 text-brand-secondary font-medium">
-                  <CheckCircle2 size={20} className="text-brand-accent" /> Custom-Coded (No Bloated Themes)
+                  <CheckCircle2 size={20} className="text-brand-accent shrink-0" /> Custom-Coded (No Bloated Themes)
                 </li>
                 <li className="flex items-center gap-3 text-brand-secondary font-medium">
-                  <CheckCircle2 size={20} className="text-brand-accent" /> Rapid Launch Timelines
+                  <CheckCircle2 size={20} className="text-brand-accent shrink-0" /> Rapid Launch Timelines
                 </li>
               </ul>
               <Link to="/booking" onClick={() => trackLeadGeneration('Discuss Your Project', 'WordPress Card')}>
-                <Button variant="primary" fullWidth className="py-4">Discuss Your Project</Button>
+                <Button variant="primary" fullWidth className="py-4 min-h-[48px]">Discuss Your Project</Button>
               </Link>
             </div>
 
             {/* React Card */}
-            <div className="p-10 bg-brand-secondary text-white rounded-[2.5rem] border border-white/5 hover:border-brand-primary hover:-translate-y-1 hover:shadow-xl transition-all duration-300 flex flex-col">
-              <div className="w-16 h-16 bg-brand-primary/20 rounded-2xl flex items-center justify-center text-brand-primary shadow-sm mb-8">
-                <Code size={32} />
+            <div className="p-6 sm:p-10 bg-brand-secondary text-white rounded-3xl sm:rounded-[2.5rem] border border-white/5 hover:border-brand-primary hover:-translate-y-1 hover:shadow-xl transition-all duration-300 flex flex-col">
+              <div className="w-16 h-16 bg-brand-primary/20 rounded-2xl flex items-center justify-center text-brand-primary shadow-sm mb-6">
+                <Code size={30} />
               </div>
-              <h3 className="text-3xl font-bold mb-4">Custom Web Apps (React)</h3>
+              <h3 className="text-2xl sm:text-3xl font-bold mb-4">Custom Web Apps (React)</h3>
               <p className="text-brand-textGrey mb-8 leading-relaxed">
                 For businesses requiring bespoke functionality, extreme performance, and a unique competitive edge.
               </p>
@@ -225,49 +225,49 @@ export const ServiceWebDesign: React.FC = () => {
               </p>
             </div>
 
-            <div className="grid md:grid-cols-2 gap-8">
-              <div className="flex gap-6 p-8 bg-white dark:bg-slate-800 rounded-3xl shadow-sm border border-brand-borderGrey hover:border-brand-primary transition-colors group">
+            <div className="grid md:grid-cols-2 gap-6 sm:gap-8">
+              <div className="flex gap-4 sm:gap-6 p-6 sm:p-8 bg-white rounded-3xl shadow-sm border border-brand-borderGrey hover:border-brand-primary transition-colors group">
                 <div className="shrink-0 w-12 h-12 bg-brand-primary/10 rounded-xl flex items-center justify-center text-brand-primary group-hover:bg-brand-primary group-hover:text-white transition-all">
                   <Zap size={24} />
                 </div>
                 <div>
-                  <h4 className="text-xl font-bold text-brand-secondary dark:text-white mb-2">Lightning Fast</h4>
+                  <h4 className="text-lg sm:text-xl font-bold text-brand-secondary mb-2">Lightning Fast</h4>
                   <p className="text-sm text-brand-textGrey leading-relaxed">
                     We eliminate "WordPress bloat" by avoiding heavy page builders and unnecessary plugins. Our sites are engineered for perfect Core Web Vitals scores and sub-second load times.
                   </p>
                 </div>
               </div>
 
-              <div className="flex gap-6 p-8 bg-white dark:bg-slate-800 rounded-3xl shadow-sm border border-brand-borderGrey hover:border-brand-primary transition-colors group">
+              <div className="flex gap-4 sm:gap-6 p-6 sm:p-8 bg-white rounded-3xl shadow-sm border border-brand-borderGrey hover:border-brand-primary transition-colors group">
                 <div className="shrink-0 w-12 h-12 bg-brand-primary/10 rounded-xl flex items-center justify-center text-brand-primary group-hover:bg-brand-primary group-hover:text-white transition-all">
                   <ShieldCheck size={24} />
                 </div>
                 <div>
-                  <h4 className="text-xl font-bold text-brand-secondary dark:text-white mb-2">Bank-Grade Security</h4>
+                  <h4 className="text-lg sm:text-xl font-bold text-brand-secondary mb-2">Bank-Grade Security</h4>
                   <p className="text-sm text-brand-textGrey leading-relaxed">
                     We deploy a multi-layered security stack, including server-side hardening, custom login paths, and automated threat detection to keep your business data safe.
                   </p>
                 </div>
               </div>
 
-              <div className="flex gap-6 p-8 bg-white dark:bg-slate-800 rounded-3xl shadow-sm border border-brand-borderGrey hover:border-brand-primary transition-colors group">
+              <div className="flex gap-4 sm:gap-6 p-6 sm:p-8 bg-white rounded-3xl shadow-sm border border-brand-borderGrey hover:border-brand-primary transition-colors group">
                 <div className="shrink-0 w-12 h-12 bg-brand-primary/10 rounded-xl flex items-center justify-center text-brand-primary group-hover:bg-brand-primary group-hover:text-white transition-all">
                   <Search size={24} />
                 </div>
                 <div>
-                  <h4 className="text-xl font-bold text-brand-secondary dark:text-white mb-2">SEO Ready</h4>
+                  <h4 className="text-lg sm:text-xl font-bold text-brand-secondary mb-2">SEO Ready</h4>
                   <p className="text-sm text-brand-textGrey leading-relaxed">
                     Built from the ground up to rank. Every site includes semantic HTML5 markup and JSON-LD schema to ensure Google understands your content from day one.
                   </p>
                 </div>
               </div>
 
-              <div className="flex gap-6 p-8 bg-white dark:bg-slate-800 rounded-3xl shadow-sm border border-brand-borderGrey hover:border-brand-primary transition-colors group">
+              <div className="flex gap-4 sm:gap-6 p-6 sm:p-8 bg-white rounded-3xl shadow-sm border border-brand-borderGrey hover:border-brand-primary transition-colors group">
                 <div className="shrink-0 w-12 h-12 bg-brand-primary/10 rounded-xl flex items-center justify-center text-brand-primary group-hover:bg-brand-primary group-hover:text-white transition-all">
                   <Layers size={24} />
                 </div>
                 <div>
-                  <h4 className="text-xl font-bold text-brand-secondary dark:text-white mb-2">Bespoke Scalability</h4>
+                  <h4 className="text-lg sm:text-xl font-bold text-brand-secondary mb-2">Bespoke Scalability</h4>
                   <p className="text-sm text-brand-textGrey leading-relaxed">
                     Our WordPress builds are modular. As your business grows, your site can evolve with custom post types and API integrations without needing a total rebuild.
                   </p>
@@ -344,28 +344,28 @@ export const ServiceWebDesign: React.FC = () => {
 };
 
 const Deliverable = ({ icon, title, desc }: any) => (
-  <div className="p-10 bg-white rounded-3xl border border-brand-borderGrey hover:border-brand-primary transition-all shadow-sm hover:shadow-xl group">
-    <div className="text-brand-primary mb-6 transition-transform group-hover:scale-110">{React.cloneElement(icon, { size: 36 })}</div>
-    <h4 className="text-xl font-bold mb-3 text-brand-secondary">{title}</h4>
+  <div className="p-6 sm:p-8 lg:p-10 bg-white rounded-3xl border border-brand-borderGrey hover:border-brand-primary transition-all shadow-sm hover:shadow-xl group">
+    <div className="text-brand-primary mb-5 transition-transform group-hover:scale-110">{React.cloneElement(icon, { size: 32 })}</div>
+    <h4 className="text-lg sm:text-xl font-bold mb-3 text-brand-secondary">{title}</h4>
     <p className="text-brand-textGrey text-sm leading-relaxed max-w-[65ch]">{desc}</p>
   </div>
 );
 
 const Step = ({ n, t, d }: any) => (
   <div className="text-center">
-    <div className="text-5xl font-black text-white/10 mb-6">{n}</div>
-    <h4 className="text-xl font-bold mb-3">{t}</h4>
-    <p className="text-sm text-gray-400 leading-relaxed">{d}</p>
+    <div className="text-5xl font-black text-white/15 mb-4">{n}</div>
+    <h4 className="text-xl font-bold mb-2">{t}</h4>
+    <p className="text-sm text-slate-300 leading-relaxed">{d}</p>
   </div>
 );
 
 const Benefit = ({ icon, title, desc }: any) => (
-  <div className="text-center p-8 bg-brand-lightGrey rounded-3xl border border-brand-borderGrey">
-    <div className="w-20 h-20 bg-white rounded-2xl flex items-center justify-center mx-auto mb-8 text-brand-primary shadow-md">
-      {React.cloneElement(icon, { size: 36 })}
+  <div className="text-center p-6 sm:p-8 bg-brand-lightGrey rounded-3xl border border-brand-borderGrey">
+    <div className="w-16 h-16 sm:w-20 sm:h-20 bg-white rounded-2xl flex items-center justify-center mx-auto mb-6 text-brand-primary shadow-md">
+      {React.cloneElement(icon, { size: 32 })}
     </div>
-    <h4 className="text-2xl font-bold mb-3 text-brand-secondary">{title}</h4>
-    <p className="text-brand-textGrey leading-relaxed max-w-[65ch]">{desc}</p>
+    <h4 className="text-xl sm:text-2xl font-bold mb-3 text-brand-secondary">{title}</h4>
+    <p className="text-brand-textGrey leading-relaxed max-w-[65ch] mx-auto">{desc}</p>
   </div>
 );
 
@@ -375,22 +375,22 @@ const FAQItem = ({ question, answer }: { question: string; answer: string }) => 
   return (
     <div className="bg-white rounded-2xl border border-brand-borderGrey overflow-hidden transition-all duration-300">
       <button 
+        type="button"
+        aria-expanded={isOpen}
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full px-8 py-6 flex items-center justify-between text-left hover:bg-brand-lightGrey/50 transition-colors"
+        className="w-full px-5 sm:px-8 py-5 flex items-center justify-between gap-4 text-left hover:bg-brand-lightGrey/50 transition-colors min-h-[56px]"
       >
-        <span className="text-lg font-bold text-brand-secondary">{question}</span>
+        <span className="text-base sm:text-lg font-bold text-brand-secondary">{question}</span>
         <ChevronDown 
-          className={`text-brand-primary transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} 
-          size={24} 
+          className={`text-brand-primary shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} 
+          size={22} 
         />
       </button>
-      <div 
-        className={`transition-all duration-300 ease-in-out ${isOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'}`}
-      >
-        <div className="px-8 pb-6 text-brand-textGrey leading-relaxed">
+      {isOpen && (
+        <div className="px-5 sm:px-8 pb-5 text-sm sm:text-base text-brand-textGrey leading-relaxed">
           {answer}
         </div>
-      </div>
+      )}
     </div>
   );
 };

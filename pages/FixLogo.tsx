@@ -64,7 +64,7 @@ export const FixLogo: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-indigo-50 flex items-center justify-center p-4">
-      <div className="max-w-md w-full bg-white rounded-2xl shadow-xl p-8 border-t-4 border-indigo-600">
+      <div className="max-w-md w-full bg-white rounded-2xl shadow-xl p-5 sm:p-8 border-t-4 border-indigo-600">
         <div className="text-center mb-8">
           <h1 className="text-2xl font-bold text-slate-900 mb-2">Social Sharing Fixer v1.3</h1>
           <p className="text-slate-600 italic">Freshly updated to bypass cache issues.</p>

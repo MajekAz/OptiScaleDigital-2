@@ -10,9 +10,9 @@ export const Terms: React.FC = () => {
         description="Review the terms and conditions for using OptiScale Digital's website and services. Governed by UK law."
       />
 
-      <div className="container mx-auto px-6 max-w-4xl">
-        <div className="bg-white p-8 md:p-12 rounded-2xl shadow-sm border border-gray-100">
-          <h1 className="text-3xl md:text-4xl font-bold text-brand-navy mb-2">Terms and Conditions</h1>
+      <div className="container mx-auto px-4 sm:px-6 max-w-4xl">
+        <div className="bg-white p-5 sm:p-8 md:p-12 rounded-2xl shadow-sm border border-gray-100 break-words">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-brand-navy mb-2">Terms and Conditions</h1>
           <p className="text-gray-500 mb-8">Last Updated: {new Date().toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}</p>
 
           <div className="prose prose-slate max-w-none text-gray-600">

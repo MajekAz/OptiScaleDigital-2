@@ -11,13 +11,13 @@ export const DataSecurity: React.FC = () => {
         description="Learn about the industry-standard security measures OptiScale Digital employs to protect your data."
       />
 
-      <div className="container mx-auto px-6 max-w-4xl">
-        <div className="bg-white p-8 md:p-12 rounded-2xl shadow-sm border border-gray-100">
-          <div className="flex items-center gap-4 mb-6">
-            <div className="p-3 bg-brand-blue/10 rounded-xl text-brand-blue">
-              <ShieldCheck size={32} />
+      <div className="container mx-auto px-4 sm:px-6 max-w-4xl">
+        <div className="bg-white p-5 sm:p-8 md:p-12 rounded-2xl shadow-sm border border-gray-100 break-words">
+          <div className="flex items-center gap-3 sm:gap-4 mb-6">
+            <div className="p-2.5 sm:p-3 bg-brand-blue/10 rounded-xl text-brand-blue shrink-0">
+              <ShieldCheck size={28} />
             </div>
-            <h1 className="text-3xl md:text-4xl font-bold text-brand-navy">Data Security</h1>
+            <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-brand-navy">Data Security</h1>
           </div>
           
           <p className="text-gray-600 mb-8 text-lg leading-relaxed">
